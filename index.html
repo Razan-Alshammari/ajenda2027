@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أجندتي 2027</title>
+<title>أجندة 2027</title>
 <meta name="theme-color" content="#7B5CFA">
 <meta name="description" content="خطط أهدافك لسنة 2027 وتابع إنجازك يوم بيوم">
 <link rel="manifest" href="manifest.json">
@@ -11,11 +11,11 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أجندتي">
+<meta name="apple-mobile-web-app-title" content="أجندة">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FFF7F2; --card:#FFFFFF; --soft:#FBF6FF; --ink:#2B2140; --muted:#8A7F99; --line:#F1E7F0;
@@ -27,6 +27,8 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+html{overflow-x:hidden}
+body{overflow-x:clip;min-height:100vh}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(circle at 100% 0,rgba(182,92,240,.10),transparent 40%),radial-gradient(circle at 0 30%,rgba(255,201,60,.10),transparent 35%);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -37,14 +39,15 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.25;font-weight:700}
 
 /* ===== Header ===== */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,247,242,.94);padding-top:env(safe-area-inset-top)}
-.top .wrap{display:flex;align-items:center;gap:10px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:21px}
-.brand img{width:38px;height:38px;border-radius:12px;box-shadow:0 4px 12px rgba(123,92,250,.3)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Noto Kufi Arabic",var(--head);font-weight:800;font-size:25px;letter-spacing:-.3px}
+.brand .yr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(123,92,250,.3)}
 .trial{font-family:var(--body);font-size:10.5px;font-weight:600;background:#FFF3D1;color:#B07A00;padding:2px 8px;border-radius:99px}
 .sp{flex:1}
 .ibtn{position:relative;width:42px;height:42px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:18px}
 .badge{position:absolute;top:-5px;left:-5px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
-main{padding:6px 0 120px}
+main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 
 /* ===== Bottom nav ===== */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
@@ -92,7 +95,8 @@ main{padding:6px 0 120px}
 .hero::before{width:180px;height:180px;top:-60px;left:-50px}
 .hero::after{width:110px;height:110px;bottom:-40px;right:30%}
 .hero .row{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
-.hero .hi{font-size:14px;opacity:.9}
+.hero .hi{font-size:16px;font-weight:600}
+.hero .hd{font-size:12.5px;opacity:.85;margin-top:1px}
 .hero .msg{font-family:var(--head);font-size:21px;font-weight:700;margin-top:4px;line-height:1.45}
 .hero .lvl{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:99px;margin-top:10px}
 .ring{position:relative;flex-shrink:0;display:grid;place-items:center}
@@ -123,7 +127,7 @@ main{padding:6px 0 120px}
 .t-year{background:linear-gradient(135deg,#1FC7A4,#1E9BD0)}
 
 /* ===== Plan tabs ===== */
-.ptabs{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0 10px;margin-bottom:6px;background:linear-gradient(var(--bg) 80%,rgba(255,247,242,0))}
+.ptabs{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0 10px;margin-bottom:6px;background:linear-gradient(var(--bg) 80%,rgba(255,247,242,0))}
 .pt{border:0;border-radius:20px;padding:10px 4px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .15s}
 .pt:active{transform:scale(.96)}
 .pt .pi{font-size:22px;line-height:1.2}
@@ -168,6 +172,8 @@ main{padding:6px 0 120px}
 .dchip{flex:1 0 42px;min-width:0;border:0;background:var(--card);border-radius:18px;padding:10px 4px 8px;text-align:center;box-shadow:var(--shadow);scroll-snap-align:center;position:relative}
 .dchip .dn{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}
 .dchip .dd{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.2}
+.dchip .dh{font-size:10px;color:var(--muted);line-height:1}
+.dchip.on .dh{color:#fff;opacity:.85}
 .dchip .dp{height:4px;background:#F1EAF6;border-radius:99px;margin:4px 8px 0;overflow:hidden}
 .dchip .dp i{display:block;height:100%;background:var(--good)}
 .dchip.on{background:var(--grad);color:#fff}
@@ -343,8 +349,8 @@ textarea.inp{min-height:90px;resize:vertical}
    الإعدادات العامة
    ========================================================================= */
 const CONFIG = {
-  APP_NAME: 'أجندتي',
-  YEAR: 2027,                  // سنة الأجندة
+  APP_NAME: 'أجندة',            // يظهر بعده رقم السنة: «أجندة 2027»
+  YEAR: 2026,                  // سنة الأجندة — النسخة التجريبية على 2026، وللبيع غيّريها إلى 2027
   TRIAL_MODE: true,            // true = تجريبية بدون رقم طلب | false = يطلب رقم الطلب وكلمة المرور
   ALLOW_PREVIEW: true,         // يسمح بـ«وضع المعاينة» من الإعدادات لتجربة أي تاريخ من 2027 (اجعليها false قبل البيع)
   STORE_URL: 'https://your-store.example',
@@ -418,6 +424,11 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const catOf = k => CATS.find(c => c.k === k) || CATS[0];
 const pct = v => v == null ? '—' : v + '%';
 const inY = s => s >= Y0 && s <= Y1;
+const HF = (() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return null; } })();
+const hp = s => { if (!HF) return null; const o = {}; HF.formatToParts(parse(s)).forEach(x => o[x.type] = x.value); return o; };
+const hijri = s => { const o = hp(s); return o ? `${o.day} ${o.month} ${o.year} هـ` : ''; };
+const hDay = s => { const o = hp(s); return o ? o.day : ''; };
+const hMonthsOf = ym => { const a = hp(ym + '-01'), b = hp(ym + '-' + pad(daysInMonth(ym))); if (!a) return ''; return a.month === b.month ? `${a.month} ${a.year} هـ` : `${a.month}${a.year !== b.year ? ' ' + a.year : ''} – ${b.month} ${b.year} هـ`; };
 
 /* ========================= الدخول (النسخة النهائية) =========================
    التحقق الحقيقي لازم يكون على خادم؛ أي تحقق داخل المتصفح يمكن تجاوزه.        */
@@ -425,7 +436,7 @@ const Auth = {
   user: null,
   userId() { return CONFIG.TRIAL_MODE ? 'trial' : (this.user || 'anon'); },
   start(ready) {
-    document.querySelectorAll('.app-name').forEach(e => e.textContent = CONFIG.APP_NAME);
+    document.querySelectorAll('.app-name').forEach(e => e.innerHTML = esc(CONFIG.APP_NAME) + ' <span class="yr">' + Y + '</span>'); document.title = CONFIG.APP_NAME + ' ' + Y;
     if (CONFIG.TRIAL_MODE) return ready();
     try { this.user = localStorage.getItem('ajenda:user'); } catch (e) {}
     if (this.user) return ready();
@@ -606,6 +617,7 @@ function vPlan() {
   return `${banner}
   <section class="hero"><div class="row"><div style="flex:1">
     <div class="hi">${hi}</div>
+    <div class="hd">${dateLabel(f)} · ${hijri(f)}${(hp(f) || {}).month === 'رمضان' ? ' · 🌙 رمضان كريم' : ''}</div>
     <div class="msg">${esc(ph === 'before' ? gt(`أجندة ${Y} جاهزة لك! [خطط|خططي] من الحين وأول ما تبدأ السنة تنفتح لك تلقائي ✨`) : quote(p.level))}</div>
     <div class="lvl">${ph === 'before' ? '🗓️ وضع التخطيط' : LEVELS[p.level].i + ' ' + LEVELS[p.level].n}${p.r7 != null && p.rp != null && p.r7 !== p.rp ? ` · ${p.r7 > p.rp ? '↑' : '↓'} ${Math.abs(p.r7 - p.rp)}%` : ''}</div>
   </div>${heroRight}</div></section>
@@ -620,7 +632,7 @@ function vToday() {
   const wkT = sortItems(yTasks().filter(t => t.kind === 'week' && t.week === ws));
   const od = yTasks().filter(isLateTask).sort((a, b) => dueEnd(a) < dueEnd(b) ? -1 : 1);
   const done = dayT.filter(t => t.status === 'done').length;
-  return `${head(dateLabel(f), ph === 'before' ? 'أول يوم في السنة — جهّز مهامه من الحين' : gt('وش [عندك|عندك] اليوم؟'))}
+  return `${head(dateLabel(f), hijri(f) + (ph === 'before' ? ' — أول يوم في السنة' : ''))}
   ${ph === 'in' ? `<div class="card" style="padding:14px 16px"><div class="card-h" style="margin-bottom:8px"><h3 style="font-size:16px">كيف مزاجك اليوم؟</h3></div>
     <div class="mood">${MOODS.map((m, i) => `<button class="${S.mood[NOW()] === i + 1 ? 'on' : ''}" data-act="mood" data-m="${i + 1}">${m.e}<small>${m.n}</small></button>`).join('')}</div></div>` : ''}
   <div class="card"><div class="card-h"><h3>مهام اليوم</h3><span class="cnt">${done} من ${dayT.length}</span></div>
@@ -653,8 +665,8 @@ function vWeek() {
     <button data-act="navW" data-d="1" ${ws >= maxW ? 'disabled' : ''}>←</button></div>
   <div class="hstrip">${days.map(d => { const ts = yTasks().filter(t => t.kind === 'day' && t.date === d), k = ts.filter(t => t.status === 'done').length;
     return `<button class="dchip ${d === sel ? 'on' : ''} ${d === NOW() ? 'today' : ''}" data-act="pickDay" data-d="${d}" ${inY(d) ? '' : 'disabled'}>
-      <div class="dn">${DAYS[parse(d).getDay()].replace(/^ال/, "")}</div><div class="dd">${parse(d).getDate()}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
-  <div class="card"><div class="card-h"><h3>${dateLabel(sel)}</h3>${sel === NOW() ? '<span class="pill now">اليوم</span>' : ''}<span class="cnt">${dayT.filter(t => t.status === 'done').length}/${dayT.length}</span></div>
+      <div class="dn">${DAYS[parse(d).getDay()].replace(/^ال/, "")}</div><div class="dd">${parse(d).getDate()}</div><div class="dh">${hDay(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
+  <div class="card"><div class="card-h"><h3>${dateLabel(sel)} <span class="small muted" style="font-family:var(--body);font-weight:400">· ${hijri(sel)}</span></h3>${sel === NOW() ? '<span class="pill now">اليوم</span>' : ''}<span class="cnt">${dayT.filter(t => t.status === 'done').length}/${dayT.length}</span></div>
     ${listOr(dayT.map(t => row('task', t)), '🌤️', 'ما فيه مهام لهذا اليوم')}
     <button class="add-line" data-act="addTask" data-kind="day" data-date="${sel}">＋ مهمة ليوم ${DAYS[parse(sel).getDay()]}</button></div>
   <div class="card"><div class="card-h"><h3>📌 مهام عامة للأسبوع</h3><span class="cnt">${wkT.filter(t => t.status === 'done').length}/${wkT.length}</span></div>
@@ -675,7 +687,7 @@ function vMonth() {
   <div class="card" style="display:flex;align-items:center;gap:14px">
     ${ring(mg.length ? Math.round(mg.filter(g => g.status === 'done').length / mg.length * 100) : null, 74, 8, '#9A6BFF', '#F1EAF6', `<div style="font-size:17px">${mg.filter(g => g.status === 'done').length}/${mg.length}</div>`)}
     <div style="flex:1"><h3 style="font-size:22px">${mName(ym)} ${Y} ${st === 0 ? '<span class="pill now">الحالي</span>' : st > 0 ? '<span class="pill future">قادم</span>' : '<span class="pill past">منتهي</span>'}</h3>
-    <div class="small muted">إنجاز المهام ${pct(ts.rate)} · الالتزام بالعادات ${pct(hs.rate)}</div></div></div>
+    <div class="small" style="color:var(--primary);font-weight:500">🌙 ${hMonthsOf(ym)}</div><div class="small muted">إنجاز المهام ${pct(ts.rate)} · الالتزام بالعادات ${pct(hs.rate)}</div></div></div>
   <div class="card"><div class="card-h"><h3>🎯 أهداف ${mName(ym)}</h3></div>
     ${listOr(mg.map(g => row('month', g)), '🎯', gt('ما فيه أهداف لهذا الشهر'))}
     <button class="add-line" data-act="addMonth" data-ym="${ym}">＋ هدف جديد لشهر ${mName(ym)}</button></div>
@@ -951,11 +963,35 @@ function menuAction(k, type, id) {
 function openAlerts() {
   const A = alerts(); openAlerts.list = A;
   openSheet(`<h3>🔔 التنبيهات</h3><div style="margin-top:12px">${A.length ? A.map((a, i) => `<button class="alert ${a.lv}" data-act="alertGo" data-i="${i}"><span class="ic">${a.ic}</span><span>${esc(a.text)}</span></button>`).join('')
-    : `<div class="empty"><span class="e">🎉</span>ما فيه تنبيهات — ${gt('[أنت ماشي|أنتِ ماشية]')} صح!</div>`}</div><div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+    : `<div class="empty"><span class="e">🎉</span>ما فيه تنبيهات — ${gt('[أنت ماشي|أنتِ ماشية]')} صح!</div>`}</div><button class="btn block" style="margin-top:6px" data-act="guide">📋 متى تطلع كل التنبيهات والعبارات؟</button><div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+}
+function openGuide() {
+  const lv = [
+    ['start', 'لما يكون المستخدم جديد وما سجّل شي بعد'],
+    ['great', 'لما يكون الإنجاز 75% أو أكثر في آخر 7 أيام'],
+    ['good', 'لما يكون الإنجاز بين 45% و75% ومستقر'],
+    ['down', 'لما ينزل الإنجاز تحت 45%، أو ينزل 15 نقطة أو أكثر عن الأسبوع اللي قبله'],
+    ['away', 'لما يمر 3 أيام أو أكثر بدون ما يسجّل أي إنجاز'],
+  ];
+  const al = [
+    ['bad', '⏰', 'مهام متأخرة', 'أي مهمة يومية فات يومها، أو مهمة أسبوعية خلص أسبوعها، وما انحسمت (لا ✓ ولا ✗)'],
+    ['bad', '📅', 'هدف شهري ما انحسم', 'لما يخلص الشهر وفيه هدف لسا مفتوح'],
+    ['warn', '⏳', 'قرب نهاية الشهر', 'آخر 5 أيام من الشهر إذا فيه أهداف ما انتهت'],
+    ['warn', '🔎', 'متابعة الشهر اللي فات', 'إذا الشهر السابق خلص وما انسجّلت متابعة أهداف السنة له'],
+    ['info', '🔎', 'وقت المتابعة الشهرية', 'من يوم 25 في الشهر إذا ما انسجّلت متابعة أهداف السنة'],
+    ['info', '🔁', 'العادات', 'بعد الساعة 8 بالليل إذا فيه عادات ما انسجّلت اليوم'],
+    ['warn', '🌙', 'الغياب', 'إذا مرت 3 أيام بدون أي إنجاز'],
+  ];
+  openSheet(`<h3>📋 دليل العبارات والتنبيهات</h3><div class="small muted">العبارة اللي فوق تتغير كل يوم حسب أداء آخر 7 أيام، وتنصاغ مذكر أو مؤنث حسب الإعدادات</div>
+    ${lv.map(([k, w]) => `<div class="card" style="margin:12px 0 0;box-shadow:none;background:var(--soft)"><div class="card-h" style="margin-bottom:4px"><h3 style="font-size:16px">${LEVELS[k].i} ${LEVELS[k].n}</h3></div>
+      <div class="small muted" style="margin-bottom:8px">تطلع ${w}</div>${QUOTES[k].map(q => `<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${esc(gt(q))}</div>`).join('')}</div>`).join('')}
+    <h3 style="font-size:18px;margin-top:20px">🔔 التنبيهات</h3><div class="small muted" style="margin-bottom:8px">تظهر على الجرس 🔔 فوق، ولو فعّلتي إشعارات المتصفح يجيك ملخصها مرة في اليوم</div>
+    ${al.map(([lv, ic, t, w]) => `<div class="alert ${lv}" style="cursor:default"><span class="ic">${ic}</span><span><b>${t}</b><br><span class="small">${w}</span></span></div>`).join('')}
+    <div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
 }
 function openSettings(welcome) {
   const p = S.profile;
-  form({ title: welcome ? `أهلاً فيك في ${CONFIG.APP_NAME} ✨` : 'الإعدادات', sub: welcome ? `أجندتك لسنة ${Y} — خلنا نجهزها لك` : '', submit: welcome ? 'يلا نبدأ 🚀' : 'حفظ',
+  form({ title: welcome ? `أهلاً فيك في ${CONFIG.APP_NAME} ${Y} ✨` : 'الإعدادات', sub: welcome ? `أجندتك لسنة ${Y} — خلنا نجهزها لك` : '', submit: welcome ? 'يلا نبدأ 🚀' : 'حفظ',
     fields: [
       { name: 'name', label: 'اسمك', value: p.name, ph: 'يظهر في الترحيب' },
       { name: 'gender', label: 'صيغة المخاطبة', type: 'select', options: `<option value="f" ${p.gender !== 'm' ? 'selected' : ''}>مؤنث</option><option value="m" ${p.gender === 'm' ? 'selected' : ''}>مذكر</option>` },
@@ -966,7 +1002,8 @@ function openSettings(welcome) {
     extra: welcome ? '<p class="small muted" style="margin-top:14px">بياناتك محفوظة على جهازك.</p>' : `<label class="fl">النسخ الاحتياطي</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="export">⬇ تصدير بياناتي</button>
       <label class="btn sm" style="cursor:pointer">⬆ استيراد<input type="file" accept=".json,application/json" id="imp" hidden></label>
-      <button type="button" class="btn sm danger" data-act="reset">مسح كل البيانات</button></div>`,
+      <button type="button" class="btn sm danger" data-act="reset">مسح كل البيانات</button></div>
+      <button type="button" class="btn block" style="margin-top:14px" data-act="guide">📋 دليل العبارات التحفيزية والتنبيهات</button>`,
     onSave: f => {
       const ws = +f.weekStart, ch = ws !== +p.weekStart;
       Object.assign(p, { name: f.name.trim(), gender: f.gender, weekStart: ws, setup: true });
@@ -989,7 +1026,7 @@ function openSettings(welcome) {
 const ACTS = {
   go: d => { const tab = ['today', 'week', 'month', 'year'].includes(d.v); const was = V.view;
     if (tab) { V.view = 'plan'; V.tab = d.v; } else V.view = d.v; render();
-    const pt = document.querySelector('.ptabs'); if (tab && was === 'plan' && pt && scrollY > pt.offsetTop) scrollTo(0, pt.offsetTop - 70); else if (!tab || was !== 'plan') scrollTo(0, 0); },
+    const pt = document.querySelector('.ptabs'); if (tab && was === 'plan' && pt && scrollY > pt.offsetTop) scrollTo(0, pt.offsetTop - 78); else if (!tab || was !== 'plan') scrollTo(0, 0); },
   close: () => closeSheet(),
   toggle: d => { const it = find(d.type, d.id); setStatus(d.type, d.id, it.status === 'pending' ? 'done' : 'pending'); },
   more: d => moreMenu(d.type, d.id),
@@ -1016,6 +1053,7 @@ const ACTS = {
   alerts: () => openAlerts(),
   alertGo: d => { const a = openAlerts.list[+d.i]; closeSheet(); if (['today', 'week', 'month', 'year'].includes(a.go)) { V.view = 'plan'; V.tab = a.go; } else V.view = a.go; if (a.ym) V.ym = a.ym; if (a.go === 'month') V.openReview = /متابعة/.test(a.text); render(); window.scrollTo(0, 0); },
   settings: () => openSettings(false),
+  guide: () => openGuide(),
   endPreview: () => { S.settings.preview = ''; save(); initView(); render(); },
   export: () => { const b = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ajenda-' + Y + '-backup.json'; a.click(); },
   reset: () => { if (confirm('بيتم مسح كل أهدافك ومهامك نهائياً. متأكد؟')) { S = defaults(); save(); closeSheet(); initView(); V.view = 'plan'; V.tab = 'today'; render(); openSettings(true); } },
