@@ -1,0 +1,16 @@
+{
+  "name": "أجندتي 2027",
+  "short_name": "أجندتي",
+  "description": "خطط أهدافك لسنة 2027 وتابع إنجازك يوم بيوم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7F2",
+  "theme_color": "#7B5CFA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
