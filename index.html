@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أجندة 2027</title>
-<meta name="theme-color" content="#7B5CFA">
+<meta name="theme-color" content="#1F4E89">
 <meta name="description" content="خطط أهدافك لسنة 2027 وتابع إنجازك يوم بيوم">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,35 +15,34 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFF7F2; --card:#FFFFFF; --soft:#FBF6FF; --ink:#2B2140; --muted:#8A7F99; --line:#F1E7F0;
-  --primary:#7B5CFA; --primary-soft:#EFEAFF; --pink:#FF5C9A; --yellow:#FFC93C;
-  --grad:linear-gradient(135deg,#7B5CFA 0%,#B65CF0 55%,#FF6FA3 100%);
-  --good:#14A87C; --good-soft:#E2F7EF; --bad:#F04E5E; --bad-soft:#FFE8EA; --warn:#F28C28; --warn-soft:#FFF1E2;
-  --r:24px; --shadow:0 2px 4px rgba(43,33,64,.03),0 10px 28px rgba(123,92,250,.09);
-  --head:"Baloo Bhaijaan 2","Rubik",system-ui,sans-serif; --body:"Rubik",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --bg:#F4F6FA; --card:#FFFFFF; --soft:#F4F6FA; --ink:#1E2430; --muted:#6B7280; --line:#E3E7EE; --track:#E8EBF0;
+  --primary:#1F4E89; --primary2:#2D6CB0; --primary-soft:#E8EEF7; --gold:#C9A45C; --pink:#C9A45C; --yellow:#C9A45C;
+  --grad:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);
+  --good:#1E8E5E; --good-soft:#E5F4EC; --bad:#C43D3D; --bad-soft:#FBEAEA; --warn:#C27A16; --warn-soft:#FBF1E1;
+  --r:20px; --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
+  --head:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 html{overflow-x:hidden}
 body{overflow-x:clip;min-height:100vh}
-body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(circle at 100% 0,rgba(182,92,240,.10),transparent 40%),radial-gradient(circle at 0 30%,rgba(255,201,60,.10),transparent 35%);background-attachment:fixed}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.25;font-weight:700}
+h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.35;font-weight:700}
 .hidden{display:none!important}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 
 /* ===== Header ===== */
-.top{position:sticky;top:0;z-index:30;background:rgba(255,247,242,.94);padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;gap:10px;height:72px}
 .brand{display:flex;align-items:center;gap:12px;font-family:"Noto Kufi Arabic",var(--head);font-weight:800;font-size:25px;letter-spacing:-.3px}
 .brand .yr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(123,92,250,.3)}
-.trial{font-family:var(--body);font-size:10.5px;font-weight:600;background:#FFF3D1;color:#B07A00;padding:2px 8px;border-radius:99px}
+.brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+.trial{font-family:var(--body);font-size:10.5px;font-weight:600;background:#F6EEDC;color:#8A6A2A;padding:2px 8px;border-radius:99px}
 .sp{flex:1}
 .ibtn{position:relative;width:42px;height:42px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;font-size:18px}
 .badge{position:absolute;top:-5px;left:-5px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
@@ -51,7 +50,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 
 /* ===== Bottom nav ===== */
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-.bnav .in{max-width:480px;margin:0 auto;background:var(--card);border-radius:24px;box-shadow:0 10px 40px rgba(43,33,64,.16);display:flex;padding:6px;pointer-events:auto}
+.bnav .in{max-width:480px;margin:0 auto;background:var(--card);border-radius:24px;box-shadow:0 10px 40px rgba(16,24,40,.16);display:flex;padding:6px;pointer-events:auto}
 .bnav button{flex:1;border:0;background:transparent;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:500;color:var(--muted)}
 .bnav button .ic{font-size:21px;line-height:1.1}
 .bnav button.on{background:var(--primary-soft);color:var(--primary)}
@@ -68,36 +67,36 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .pagehead .sub{font-size:13px;color:var(--muted)}
 .back{width:42px;height:42px;border-radius:14px;border:0;background:var(--card);box-shadow:var(--shadow);font-size:18px;flex-shrink:0}
 .btn{border:0;border-radius:14px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary-soft);color:var(--primary)}
-.btn.main{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(123,92,250,.3)}
+.btn.main{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(16,24,40,.18)}
 .btn.block{width:100%}
 .btn.sm{padding:6px 12px;font-size:13px;border-radius:11px}
 .btn.ghost{background:transparent;color:var(--muted)}
 .btn.danger{background:var(--bad-soft);color:var(--bad)}
-.add-line{width:100%;border:2px dashed #E4D9F7;background:transparent;border-radius:16px;padding:12px;color:var(--primary);font-weight:600;margin-top:10px}
+.add-line{width:100%;border:2px dashed var(--line);background:transparent;border-radius:16px;padding:12px;color:var(--primary);font-weight:600;margin-top:10px}
 .add-line:hover{background:var(--primary-soft)}
 .empty{text-align:center;padding:18px 10px;color:var(--muted);font-size:14px}
 .empty .e{font-size:34px;display:block;margin-bottom:4px}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
 .pill.now{background:var(--primary-soft);color:var(--primary)}
 .pill.future{background:#E6F2FF;color:#2F7FE0}
-.pill.past{background:#F1EEF4;color:var(--muted)}
+.pill.past{background:var(--track);color:var(--muted)}
 .pill.late{background:var(--warn-soft);color:var(--warn)}
-.bar{height:10px;background:#F1EAF6;border-radius:99px;overflow:hidden}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .5s}
-.banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-bottom:14px;background:#FFF3D1;font-size:14px}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;margin-bottom:14px;background:#F6EEDC;font-size:14px}
 .banner .t{flex:1}
 .banner.info{background:#E6F2FF}
-.banner.prev{background:#2B2140;color:#fff}
+.banner.prev{background:var(--ink);color:#fff}
 
 /* ===== Home ===== */
-.hero{background:var(--grad);color:#fff;border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(123,92,250,.32);margin-bottom:14px}
+.hero{background:var(--grad);color:#fff;border-radius:28px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(16,24,40,.18);margin-bottom:14px}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
 .hero::before{width:180px;height:180px;top:-60px;left:-50px}
 .hero::after{width:110px;height:110px;bottom:-40px;right:30%}
 .hero .row{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
 .hero .hi{font-size:16px;font-weight:600}
 .hero .hd{font-size:12.5px;opacity:.85;margin-top:1px}
-.hero .msg{font-family:var(--head);font-size:21px;font-weight:700;margin-top:4px;line-height:1.45}
+.hero .msg{font-family:var(--head);font-size:19px;font-weight:600;margin-top:4px;line-height:1.45}
 .hero .lvl{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:99px;margin-top:10px}
 .ring{position:relative;flex-shrink:0;display:grid;place-items:center}
 .ring svg{transform:rotate(-90deg);display:block}
@@ -107,7 +106,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .yearline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .yearline .lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
 .yearline .lbl b{font-family:var(--head);font-size:15px}
-.bar.time i{background:#CFC6DD}
+.bar.time i{background:#C3C9D3}
 .mood{display:flex;justify-content:space-between;gap:6px}
 .mood button{flex:1;border:0;background:var(--soft);border-radius:16px;padding:8px 0;font-size:26px;line-height:1.2;transition:transform .15s}
 .mood button small{display:block;font-size:10.5px;color:var(--muted)}
@@ -121,23 +120,16 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .tile .s{font-size:13px;opacity:.92;margin-top:auto;position:relative;z-index:1}
 .tile .tb{height:6px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:6px;overflow:hidden;position:relative;z-index:1}
 .tile .tb i{display:block;height:100%;background:#fff;border-radius:99px}
-.t-today{background:linear-gradient(135deg,#FF9A5A,#FF5C8A)}
-.t-week{background:linear-gradient(135deg,#45A6FF,#6C6CFF)}
-.t-month{background:linear-gradient(135deg,#9A6BFF,#D063F0)}
-.t-year{background:linear-gradient(135deg,#1FC7A4,#1E9BD0)}
 
 /* ===== Plan tabs ===== */
-.ptabs{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 0 10px;margin-bottom:6px;background:linear-gradient(var(--bg) 80%,rgba(255,247,242,0))}
+.ptabs{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0 10px;margin-bottom:6px;background:var(--bg)}
 .pt{border:0;border-radius:20px;padding:10px 4px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .15s}
 .pt:active{transform:scale(.96)}
 .pt .pi{font-size:22px;line-height:1.2}
-.pt b{font-family:var(--head);font-size:15px}
+.pt b{font-family:var(--head);font-size:14.5px;white-space:nowrap}
 .pt small{font-size:11px;color:var(--muted)}
 .pt.on{color:#fff}.pt.on small{color:#fff;opacity:.9}
-.pt-today.on{background:linear-gradient(135deg,#FF9A5A,#FF5C8A)}
-.pt-week.on{background:linear-gradient(135deg,#45A6FF,#6C6CFF)}
-.pt-month.on{background:linear-gradient(135deg,#9A6BFF,#D063F0)}
-.pt-year.on{background:linear-gradient(135deg,#1FC7A4,#1E9BD0)}
+.pt.on{background:var(--grad)}
 .sechead{margin:6px 2px 12px}
 .sechead h2{font-size:22px}
 .sechead .sub{font-size:13px;color:var(--muted)}
@@ -148,7 +140,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .it.done{background:var(--good-soft)}
 .it.failed{background:var(--bad-soft)}
 .it.late{background:var(--warn-soft)}
-.chk{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:2.5px solid #CDBFE6;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;padding:0;margin-top:1px;transition:all .2s}
+.chk{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:2.5px solid #C3C9D3;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;padding:0;margin-top:1px;transition:all .2s}
 .chk:hover{border-color:var(--primary)}
 .it.done .chk{background:var(--good);border-color:var(--good)}
 .it.failed .chk{background:var(--bad);border-color:var(--bad)}
@@ -161,9 +153,9 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .more{width:32px;height:32px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:18px;flex-shrink:0;padding:0;line-height:1}
 .more:hover{background:#fff}
 .chip{font-size:11.5px;padding:1px 9px;border-radius:99px;background:#fff;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
-.star{color:#E8A900}
+.star{color:var(--gold)}
 .strip12{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px}
-.strip12 span{height:8px;border-radius:4px;background:#EEE6F3}
+.strip12 span{height:8px;border-radius:4px;background:var(--track)}
 .it .bar{height:8px;margin-top:8px}
 
 /* ===== Strips (days / months) ===== */
@@ -174,7 +166,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .dchip .dd{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.2}
 .dchip .dh{font-size:10px;color:var(--muted);line-height:1}
 .dchip.on .dh{color:#fff;opacity:.85}
-.dchip .dp{height:4px;background:#F1EAF6;border-radius:99px;margin:4px 8px 0;overflow:hidden}
+.dchip .dp{height:4px;background:var(--track);border-radius:99px;margin:4px 8px 0;overflow:hidden}
 .dchip .dp i{display:block;height:100%;background:var(--good)}
 .dchip.on{background:var(--grad);color:#fff}
 .dchip.on .dn{color:#fff;opacity:.9}
@@ -213,10 +205,10 @@ details.fold .in{padding:0 18px 18px}
 .rv .row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .rv input[type=range]{flex:1;accent-color:var(--primary);min-width:150px}
 .rv output{font-family:var(--head);font-weight:800;color:var(--primary);min-width:48px;font-size:17px}
-.seg{display:flex;background:#F1EAF6;border-radius:14px;padding:4px;gap:4px}
+.seg{display:flex;background:var(--track);border-radius:14px;padding:4px;gap:4px}
 .seg label,.seg button{flex:1;text-align:center;border:0;background:transparent;border-radius:11px;padding:7px 6px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
 .seg input{display:none}
-.seg label:has(input:checked),.seg button.on{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(43,33,64,.08)}
+.seg label:has(input:checked),.seg button.on{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(16,24,40,.08)}
 
 /* ===== Habits & ideas ===== */
 .hab{background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
@@ -226,18 +218,40 @@ details.fold .in{padding:0 18px 18px}
 .hab .hs{font-size:12px;color:var(--muted);font-weight:400}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
 .wk button{border:0;border-radius:12px;background:var(--soft);padding:6px 0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
-.wk button .o{width:24px;height:24px;border-radius:50%;border:2px solid #DCCFF0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.wk button .o{width:24px;height:24px;border-radius:50%;border:2px solid #C3C9D3;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
 .wk button.on .o{background:var(--good);border-color:var(--good)}
 .wk button.today{box-shadow:inset 0 0 0 2px var(--primary)}
-.wk button:disabled{opacity:.35;cursor:default}
+.wk button .dn{font-weight:600;color:var(--ink);font-size:11.5px}
+.wk button.fut{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.wk button.fut .o{border-style:dashed;color:var(--muted)}
+.wk button:disabled{cursor:default}
+.wk button .o{color:var(--muted)}
+.wk button.on .o{color:#fff}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hmi{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center}
+.hmi b{display:block;font-size:17px;line-height:1.3}
+.hmi span{font-size:11px;color:var(--muted)}
+.legend-s{font-size:12px;color:var(--muted);margin:0 2px 12px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.themes label{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:12px;color:var(--muted)}
+.themes input{display:none}
+.themes .sw{width:44px;height:44px;border-radius:14px;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px transparent;transition:box-shadow .15s}
+.themes label:has(input:checked) .sw{box-shadow:inset 0 0 0 3px #fff,0 0 0 2.5px var(--ink)}
+.themes label:has(input:checked){color:var(--ink);font-weight:600}
+.tchip{background:#fff;border-radius:99px;padding:1px 9px;font-size:11.5px;color:var(--primary);font-weight:600;white-space:nowrap}
+.bq{background:var(--grad);color:#fff;border-radius:18px;padding:14px 16px;margin:14px 0;font-weight:600;line-height:1.6}
+.bl{display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--soft);border-radius:14px;margin-bottom:6px;font-size:14px}
+.bl .t{flex:1}
+.bsec{font-weight:700;margin:16px 0 8px;font-size:15px}
+.today-btn{border:0;background:var(--primary-soft);color:var(--primary);border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:600}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
 .mgrid button{aspect-ratio:1;border:0;border-radius:12px;background:var(--soft);font-size:13px;color:var(--muted)}
 .mgrid button.on{background:var(--good);color:#fff;font-weight:700}
-.mgrid button:disabled{opacity:.35}
+.mgrid button:disabled{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
 .mgrid .wd{font-size:11px;color:var(--muted);text-align:center}
 .notes{columns:2;column-gap:12px}
 .note{break-inside:avoid;border-radius:20px;padding:14px;margin-bottom:12px;white-space:pre-wrap;word-break:break-word;box-shadow:var(--shadow);font-size:14.5px}
-.note .nm{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:rgba(43,33,64,.55)}
+.note .nm{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:rgba(16,24,40,.55)}
 .note .nm .sp{flex:1}
 .note .nm button{border:0;background:rgba(255,255,255,.6);border-radius:9px;padding:3px 8px;font-size:12px}
 .emo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
@@ -252,7 +266,7 @@ details.fold .in{padding:0 18px 18px}
 .gauge .gs{font-size:11px;color:var(--muted)}
 .chart svg{width:100%;height:auto;display:block}
 .chart .ax{fill:var(--muted);font-size:10px;font-family:var(--body)}
-.chart .gl{stroke:#F1E7F0}
+.chart .gl{stroke:var(--line)}
 .hb{display:grid;grid-template-columns:auto 1fr 44px;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
 .hb .nm{min-width:84px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb .bar{height:12px}
@@ -269,11 +283,11 @@ table.dt td,table.dt th{padding:6px 8px;border-bottom:1px solid var(--line);text
 details.tbl summary{cursor:pointer;color:var(--primary);font-size:13px;margin-top:8px}
 
 /* ===== Sheet ===== */
-.ov{position:fixed;inset:0;background:rgba(43,33,64,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:su .25s ease}
 @media (min-width:700px){.ov{align-items:center}.sheet{border-radius:28px;padding-bottom:22px}}
 @keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.grab{width:44px;height:5px;border-radius:99px;background:#E4DCEC;margin:0 auto 12px}
+.grab{width:44px;height:5px;border-radius:99px;background:#D9DDE4;margin:0 auto 12px}
 .sheet h3{font-size:21px;margin-bottom:4px}
 .fl{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:500}
 .inp{width:100%;border:2px solid transparent;background:var(--soft);border-radius:14px;padding:11px 14px;outline:none;transition:border .15s}
@@ -360,16 +374,28 @@ const CONFIG = {
 /* ========================= ثوابت ========================= */
 const Y = CONFIG.YEAR, Y0 = Y + '-01-01', Y1 = Y + '-12-31';
 const CATS = [
-  {k:'pro', n:'المهني',    i:'💼', c:'#3D6CF0', bg:'#EAF0FF'},
-  {k:'soc', n:'الاجتماعي', i:'🤝', c:'#F07A2A', bg:'#FFF0E5'},
-  {k:'rel', n:'الديني',    i:'🕌', c:'#12A27D', bg:'#E3F8F1'},
-  {k:'psy', n:'النفسي',    i:'🌸', c:'#E0458F', bg:'#FDE8F2'},
+  {k:'pro', n:'المهني',    i:'💼', c:'#2F5D8A', bg:'#E9F0F7'},
+  {k:'soc', n:'الاجتماعي', i:'🤝', c:'#A8602A', bg:'#F7EEE6'},
+  {k:'rel', n:'الديني',    i:'🕌', c:'#2F7A5A', bg:'#E7F3ED'},
+  {k:'psy', n:'النفسي',    i:'🌿', c:'#6E4C7E', bg:'#F1EAF4'},
 ];
+const THEMES = {
+  blue:     {n:'أزرق',   p:'#1F4E89', p2:'#2D6CB0', soft:'#E8EEF7', bg:'#F4F6FA'},
+  black:    {n:'أسود',   p:'#1F1F22', p2:'#45454C', soft:'#ECECEE', bg:'#F5F5F6'},
+  gray:     {n:'رمادي',  p:'#4A5361', p2:'#6E7888', soft:'#ECEEF1', bg:'#F5F6F7'},
+  olive:    {n:'زيتي',   p:'#4F6328', p2:'#6E8540', soft:'#EDF1E4', bg:'#F6F7F1'},
+  burgundy: {n:'برغندي', p:'#7B1E3A', p2:'#A13456', soft:'#F6E8ED', bg:'#FAF5F6'},
+};
+function applyTheme(k) {
+  const t = THEMES[k] || THEMES.blue, r = document.documentElement.style;
+  r.setProperty('--primary', t.p); r.setProperty('--primary2', t.p2); r.setProperty('--primary-soft', t.soft); r.setProperty('--bg', t.bg); r.setProperty('--soft', t.bg);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.p;
+}
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const MOODS = [{e:'😢',n:'حزين'},{e:'😕',n:'متضايق'},{e:'😐',n:'عادي'},{e:'🙂',n:'مرتاح'},{e:'😄',n:'رائع'}];
-const HAB_EMOJI = ['✨','📖','💧','🏃‍♀️','🤲','🧘‍♀️','🥗','😴','✍️','📵','☀️','💊'];
-const NOTE_COLORS = ['#FFF1B8','#FFE0EC','#DFF3FF','#E5F9EE','#EEE6FF','#FFE8D6'];
+const HAB_EMOJI = ['✨','📖','💧','🏃','🤲','🧘','🥗','😴','✍️','📵','☀️','💊'];
+const NOTE_COLORS = ['#FFF6D9','#F8E8E8','#E6EFF8','#E7F3EC','#EEEAF5','#F5EDE3'];
 const QUOTES = {
   start: ['أهلاً فيك! [ابدأ|ابدئي] بكتابة أهداف سنتك، وبعدها نقسمها شهور وأيام خطوة بخطوة ✨',
           'كل إنجاز كبير بدأ بقرار.. وأنت [اتخذت|اتخذتي] القرار 🌱',
@@ -463,7 +489,7 @@ let S = null;
 function defaults() {
   return { v: 2, created: realToday(), profile: { name: '', gender: 'f', weekStart: 0, setup: false },
     yearGoals: [], monthGoals: [], tasks: [], habits: [], notes: [], activity: {}, mood: {},
-    settings: { notify: false, lastNotified: '', lastYM: '', dismissed: {}, preview: '' } };
+    settings: { notify: false, lastNotified: '', lastYM: '', dismissed: {}, preview: '', theme: 'blue', brief: true, lastBrief: '' } };
 }
 const KEY = () => 'ajenda:' + Auth.userId();
 function load() {
@@ -496,12 +522,13 @@ function taskStats(from, to) {
 function habitStats(from, to, only) {
   const T = NOW(); let done = 0, poss = 0;
   (only ? [only] : S.habits).forEach(h => {
+    const tg = (h.target || 7) / 7;
     let d = [from, Y0, h.created].sort()[2]; const end = [to, T, Y1].sort()[0];
-    while (d <= end) { const did = !!h.log[d]; if (d < T) { poss++; if (did) done++; } else if (did) { poss++; done++; } d = addDays(d, 1); }
+    while (d <= end) { const did = !!h.log[d]; if (d < T) { poss += tg; if (did) done++; } else if (did) { poss += tg; done++; } d = addDays(d, 1); }
   });
-  return { done, poss, rate: poss ? Math.round(done / poss * 100) : null };
+  return { done, poss: Math.round(poss), rate: poss ? Math.min(100, Math.round(done / poss * 100)) : null };
 }
-function periodRate(from, to) { const t = taskStats(from, to), h = habitStats(from, to), den = t.den + h.poss; return den ? Math.round((t.done + h.done) / den * 100) : null; }
+function periodRate(from, to) { const t = taskStats(from, to), h = habitStats(from, to), den = t.den + h.poss; return den ? Math.min(100, Math.round((t.done + h.done) / den * 100)) : null; }
 function yearProgress(g) { if (g.status === 'done') return 100; const ks = Object.keys(g.reviews || {}).sort(); return ks.length ? (+g.reviews[ks[ks.length - 1]].progress || 0) : 0; }
 const avgYear = gs => gs.length ? Math.round(gs.reduce((a, g) => a + yearProgress(g), 0) / gs.length) : null;
 function timeProgress() { const p = phase(); if (p === 'before') return 0; if (p === 'after') return 100; return Math.round((diffDays(Y0, NOW()) + 1) / (diffDays(Y0, Y1) + 1) * 100); }
@@ -557,7 +584,7 @@ function browserNotify() {
 let V = {};
 function initView() {
   const f = FOCUS();
-  V = { view: V.view || 'plan', tab: V.tab || 'today', ws: weekStartOf(f), day: f, ym: f.slice(0, 7), cat: V.cat || 'pro', life: V.life || 'habits', dashM: V.dashM || 'all' };
+  V = { view: V.view || 'plan', tab: V.tab || 'days', ws: weekStartOf(f), day: f, ym: f.slice(0, 7), cat: V.cat || 'pro', life: V.life || 'habits', dashM: V.dashM || 'all' };
 }
 function ring(v, size, stroke, color, track, inner) {
   const r = (size - stroke) / 2, C = 2 * Math.PI * r, val = v == null ? 0 : v;
@@ -568,6 +595,7 @@ function row(type, it, o = {}) {
   const late = isLate(type, it), cls = it.status === 'done' ? 'done' : it.status === 'failed' ? 'failed' : late ? 'late' : '';
   const mt = [];
   if (it.star && it.status === 'pending') mt.push('<span class="star">⭐ مهمة أساسية</span>');
+  if (it.time && (type === 'task' || type === 'month')) mt.push(`<span class="tchip">🕘 ${it.time}${it.remind ? ' 🔔' : ''}${type === 'month' && it.rDate ? ' · ' + shortDate(it.rDate) : type === 'task' && it.kind === 'week' && it.rDate ? ' · ' + DAYS[parse(it.rDate).getDay()] : ''}</span>`);
   if (late) mt.push('<span class="pill late">⏰ متأخر</span>');
   if (o.date && type === 'task') mt.push(`<span>${it.kind === 'day' ? dateLabel(it.date) : 'أسبوع ' + shortDate(it.week)}</span>`);
   if (type === 'task' && it.monthGoalId) { const g = find('month', it.monthGoalId); if (g) mt.push(`<span class="chip">🎯 ${esc(g.title)}</span>`); }
@@ -589,7 +617,7 @@ function row(type, it, o = {}) {
     <button class="more" data-act="more" data-type="${type}" data-id="${it.id}" aria-label="خيارات">⋯</button></div>`;
 }
 const effortLbl = e => ({ yes: 'سعيت لها 💪', some: 'سعي جزئي', no: 'ما سعيت' }[e] || '');
-const sortItems = a => a.slice().sort((x, y) => (x.status === 'pending' ? 0 : 1) - (y.status === 'pending' ? 0 : 1) || (y.star ? 1 : 0) - (x.star ? 1 : 0));
+const sortItems = a => a.slice().sort((x, y) => (x.status === 'pending' ? 0 : 1) - (y.status === 'pending' ? 0 : 1) || (y.star ? 1 : 0) - (x.star ? 1 : 0) || (x.time || '99').localeCompare(y.time || '99'));
 const listOr = (arr, e, msg) => arr.length ? `<div class="list">${arr.join('')}</div>` : `<div class="empty"><span class="e">${e}</span>${msg}</div>`;
 const head = (title, sub) => `<div class="sechead"><h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
 
@@ -609,10 +637,9 @@ function vPlan() {
     ? `<div style="text-align:center"><div class="countdown">${diffDays(T, Y0)}</div><div style="font-size:12px;opacity:.9">يوم على ${Y}</div></div>`
     : ring(p.r7, 86, 8, '#fff', 'rgba(255,255,255,.25)', `<div style="font-size:20px">${pct(p.r7)}<small>آخر 7 أيام</small></div>`);
   const tabs = [
-    ['today', '☀️', 'اليوم', ph === 'before' ? '1 يناير' : `${dd(dayT)}/${dayT.length}`],
-    ['week', '🗓️', 'الأسبوع', `${dd(wkT)}/${wkT.length}`],
+    ['days', '🗓️', 'اليوم والأسبوع', ph === 'before' ? 'يبدأ 1 يناير' : `اليوم ${dd(dayT)}/${dayT.length} · الأسبوع ${dd(wkT)}/${wkT.length}`],
     ['month', '🎯', 'الشهر', mName(fym)],
-    ['year', '🏔️', 'السنة', pct(ya)],
+    ['year', '🏔️', 'السنة', 'التقدّم ' + pct(ya)],
   ];
   return `${banner}
   <section class="hero"><div class="row"><div style="flex:1">
@@ -622,56 +649,45 @@ function vPlan() {
     <div class="lvl">${ph === 'before' ? '🗓️ وضع التخطيط' : LEVELS[p.level].i + ' ' + LEVELS[p.level].n}${p.r7 != null && p.rp != null && p.r7 !== p.rp ? ` · ${p.r7 > p.rp ? '↑' : '↓'} ${Math.abs(p.r7 - p.rp)}%` : ''}</div>
   </div>${heroRight}</div></section>
   <div class="ptabs">${tabs.map(([k, i, n, st]) => `<button class="pt pt-${k} ${V.tab === k ? 'on' : ''}" data-act="go" data-v="${k}"><span class="pi">${i}</span><b>${n}</b><small>${st}</small></button>`).join('')}</div>
-  <div class="pbody">${({ today: vToday, week: vWeek, month: vMonth, year: vYear })[V.tab]()}</div>`;
+  <div class="pbody">${({ days: vDays, month: vMonth, year: vYear })[V.tab]()}</div>`;
 }
 
-/* ========================= اليوم ========================= */
-function vToday() {
-  const f = FOCUS(), ws = weekStartOf(f), ph = phase();
-  const dayT = sortItems(yTasks().filter(t => t.kind === 'day' && t.date === f));
-  const wkT = sortItems(yTasks().filter(t => t.kind === 'week' && t.week === ws));
-  const od = yTasks().filter(isLateTask).sort((a, b) => dueEnd(a) < dueEnd(b) ? -1 : 1);
-  const done = dayT.filter(t => t.status === 'done').length;
-  return `${head(dateLabel(f), hijri(f) + (ph === 'before' ? ' — أول يوم في السنة' : ''))}
-  ${ph === 'in' ? `<div class="card" style="padding:14px 16px"><div class="card-h" style="margin-bottom:8px"><h3 style="font-size:16px">كيف مزاجك اليوم؟</h3></div>
-    <div class="mood">${MOODS.map((m, i) => `<button class="${S.mood[NOW()] === i + 1 ? 'on' : ''}" data-act="mood" data-m="${i + 1}">${m.e}<small>${m.n}</small></button>`).join('')}</div></div>` : ''}
-  <div class="card"><div class="card-h"><h3>مهام اليوم</h3><span class="cnt">${done} من ${dayT.length}</span></div>
-    <div class="bar" style="margin-bottom:14px"><i style="width:${dayT.length ? done / dayT.length * 100 : 0}%"></i></div>
-    ${listOr(dayT.map(t => row('task', t)), '📝', gt('يومك فاضي — [أضف|أضيفي] أول مهمة'))}
-    <button class="add-line" data-act="addTask" data-kind="day" data-date="${f}">＋ إضافة مهمة لليوم</button></div>
-  ${od.length ? `<details class="fold" open><summary>⏰ مهام متأخرة <span class="pill late">${od.length}</span></summary><div class="in">
-    <p class="small muted" style="margin:0 0 10px">${gt('[اضغط|اضغطي] ⋯ لكل مهمة: [أنجزتها|أنجزتيها]، ما [أنجزتها|أنجزتيها] مع السبب، أو [انقلها|انقليها] لليوم')}</p>
-    ${listOr(od.map(t => row('task', t, { date: true, compact: true })), '', '')}</div></details>` : ''}
-  <div class="card"><div class="card-h"><h3>📌 مهام الأسبوع العامة</h3><span class="cnt">${wkT.filter(t => t.status === 'done').length}/${wkT.length}</span></div>
-    ${listOr(wkT.map(t => row('task', t)), '🗂️', 'مهام تخلصها خلال الأسبوع بدون يوم محدد')}
-    <button class="add-line" data-act="addTask" data-kind="week" data-week="${ws}">＋ مهمة للأسبوع</button></div>
-  ${S.habits.length ? `<div class="card"><div class="card-h"><h3>🔁 عاداتي اليوم</h3><span class="cnt">${S.habits.filter(h => h.log[f]).length}/${S.habits.length}</span></div>
-    <div class="list">${S.habits.map(h => `<div class="it ${h.log[f] ? 'done' : ''}"><button class="chk" data-act="habit" data-id="${h.id}" data-d="${f}" ${ph !== 'in' ? 'disabled' : ''}>${h.log[f] ? '✓' : ''}</button><div class="b"><div class="tt">${h.emoji || '✨'} ${esc(h.title)}</div></div></div>`).join('')}</div></div>` : ''}`;
-}
-
-/* ========================= الأسبوع ========================= */
-function vWeek() {
-  const ws = V.ws, f = FOCUS(), minW = weekStartOf(Y0), maxW = weekStartOf(Y1);
-  const days = [...Array(7)].map((_, i) => addDays(ws, i));
-  if (!days.includes(V.day) || !inY(V.day)) V.day = days.includes(f) ? f : days.find(inY);
-  const sel = V.day, wn = Math.floor(diffDays(minW, ws) / 7) + 1;
+/* ========================= اليوم والأسبوع ========================= */
+const shortDay = d => DAYS[parse(d).getDay()].replace(/^ال/, '');
+function vDays() {
+  const f = FOCUS(), ph = phase(), T = NOW(), minW = weekStartOf(Y0), maxW = weekStartOf(Y1);
+  const ws = V.ws, days = [...Array(7)].map((_, i) => addDays(ws, i));
+  if (!V.day || !days.includes(V.day) || !inY(V.day)) V.day = days.includes(f) ? f : days.find(inY);
+  const sel = V.day, isToday = sel === T, wn = Math.floor(diffDays(minW, ws) / 7) + 1;
   const dayT = sortItems(yTasks().filter(t => t.kind === 'day' && t.date === sel));
   const wkT = sortItems(yTasks().filter(t => t.kind === 'week' && t.week === ws));
   const all = yTasks().filter(t => (t.kind === 'day' && days.includes(t.date)) || (t.kind === 'week' && t.week === ws));
-  const dn = all.filter(t => t.status === 'done').length;
-  return `${head('أسبوعي', gt('[خطط|خططي] أسبوعك مرة وحدة، وكل يوم تلقى مهامه جاهزة'))}
-  <div class="pager"><button data-act="navW" data-d="-1" ${ws <= minW ? 'disabled' : ''}>→</button>
-    <div class="l">الأسبوع ${wn}<small>${shortDate(days.find(inY))} – ${shortDate([...days].reverse().find(inY))} · منجز ${dn} من ${all.length}</small></div>
-    <button data-act="navW" data-d="1" ${ws >= maxW ? 'disabled' : ''}>←</button></div>
+  const dn = all.filter(t => t.status === 'done').length, done = dayT.filter(t => t.status === 'done').length;
+  const od = isToday ? yTasks().filter(isLateTask).sort((a, b) => dueEnd(a) < dueEnd(b) ? -1 : 1) : [];
+  const canHabit = sel <= T && inY(sel);
+  return `
+  <div class="pager"><button data-act="navW" data-d="-1" ${ws <= minW ? 'disabled' : ''} aria-label="الأسبوع السابق">→</button>
+    <div class="l">الأسبوع ${wn} · ${shortDate(days.find(inY))} – ${shortDate([...days].reverse().find(inY))}<small>منجز ${dn} من ${all.length} مهام هذا الأسبوع</small></div>
+    <button data-act="navW" data-d="1" ${ws >= maxW ? 'disabled' : ''} aria-label="الأسبوع التالي">←</button></div>
   <div class="hstrip">${days.map(d => { const ts = yTasks().filter(t => t.kind === 'day' && t.date === d), k = ts.filter(t => t.status === 'done').length;
-    return `<button class="dchip ${d === sel ? 'on' : ''} ${d === NOW() ? 'today' : ''}" data-act="pickDay" data-d="${d}" ${inY(d) ? '' : 'disabled'}>
-      <div class="dn">${DAYS[parse(d).getDay()].replace(/^ال/, "")}</div><div class="dd">${parse(d).getDate()}</div><div class="dh">${hDay(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
-  <div class="card"><div class="card-h"><h3>${dateLabel(sel)} <span class="small muted" style="font-family:var(--body);font-weight:400">· ${hijri(sel)}</span></h3>${sel === NOW() ? '<span class="pill now">اليوم</span>' : ''}<span class="cnt">${dayT.filter(t => t.status === 'done').length}/${dayT.length}</span></div>
-    ${listOr(dayT.map(t => row('task', t)), '🌤️', 'ما فيه مهام لهذا اليوم')}
-    <button class="add-line" data-act="addTask" data-kind="day" data-date="${sel}">＋ مهمة ليوم ${DAYS[parse(sel).getDay()]}</button></div>
+    return `<button class="dchip ${d === sel ? 'on' : ''} ${d === T ? 'today' : ''}" data-act="pickDay" data-d="${d}" ${inY(d) ? '' : 'disabled'}>
+      <div class="dn">${shortDay(d)}</div><div class="dd">${parse(d).getDate()}</div><div class="dh">${hDay(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
+  ${isToday && ph === 'in' ? `<div class="card" style="padding:14px 16px"><div class="card-h" style="margin-bottom:8px"><h3 style="font-size:16px">كيف مزاجك اليوم؟</h3></div>
+    <div class="mood">${MOODS.map((m, i) => `<button class="${S.mood[T] === i + 1 ? 'on' : ''}" data-act="mood" data-m="${i + 1}">${m.e}<small>${m.n}</small></button>`).join('')}</div></div>` : ''}
+  <div class="card"><div class="card-h"><div><h3>${isToday ? 'مهام اليوم' : dateLabel(sel)}</h3><div class="small muted">${isToday ? dateLabel(sel) + ' · ' : ''}${hijri(sel)}</div></div>
+      ${!isToday && ph === 'in' ? `<button class="today-btn" style="margin-inline-start:auto" data-act="backToday">↩ اليوم</button>` : `<span class="cnt">${done} من ${dayT.length}</span>`}</div>
+    <div class="bar" style="margin-bottom:14px"><i style="width:${dayT.length ? done / dayT.length * 100 : 0}%"></i></div>
+    ${listOr(dayT.map(t => row('task', t)), '📝', isToday ? gt('يومك فاضي — [أضف|أضيفي] أول مهمة') : 'ما فيه مهام لهذا اليوم')}
+    <button class="add-line" data-act="addTask" data-kind="day" data-date="${sel}">＋ مهمة ${isToday ? 'لليوم' : 'ليوم ' + DAYS[parse(sel).getDay()]}</button></div>
+  ${od.length ? `<details class="fold" open><summary>⏰ مهام متأخرة <span class="pill late">${od.length}</span></summary><div class="in">
+    <p class="small muted" style="margin:0 0 10px">${gt('[اضغط|اضغطي] ⋯ لكل مهمة: [أنجزتها|أنجزتيها]، ما [أنجزتها|أنجزتيها] مع السبب، أو [انقلها|انقليها] لليوم')}</p>
+    ${listOr(od.map(t => row('task', t, { date: true, compact: true })), '', '')}</div></details>` : ''}
   <div class="card"><div class="card-h"><h3>📌 مهام عامة للأسبوع</h3><span class="cnt">${wkT.filter(t => t.status === 'done').length}/${wkT.length}</span></div>
-    ${listOr(wkT.map(t => row('task', t)), '🗂️', 'مهام بدون يوم محدد')}
-    <button class="add-line" data-act="addTask" data-kind="week" data-week="${ws}">＋ مهمة للأسبوع</button></div>`;
+    ${listOr(wkT.map(t => row('task', t)), '🗂️', 'مهام تخلصها خلال الأسبوع بدون يوم محدد')}
+    <button class="add-line" data-act="addTask" data-kind="week" data-week="${ws}">＋ مهمة للأسبوع</button></div>
+  ${S.habits.length ? `<div class="card"><div class="card-h"><h3>🔁 العادات ${isToday ? 'اليوم' : '— ' + shortDay(sel)}</h3><span class="cnt">${S.habits.filter(h => h.log[sel]).length}/${S.habits.length}</span></div>
+    <div class="list">${S.habits.map(h => `<div class="it ${h.log[sel] ? 'done' : ''}"><button class="chk" data-act="habit" data-id="${h.id}" data-d="${sel}" ${canHabit ? '' : 'disabled'}>${h.log[sel] ? '✓' : ''}</button><div class="b"><div class="tt">${h.emoji || '✨'} ${esc(h.title)}</div></div></div>`).join('')}</div>
+    ${canHabit ? '' : '<div class="small muted" style="margin-top:8px">تقدر تسجّل العادة لما يجي يومها</div>'}</div>` : ''}`;
 }
 
 /* ========================= الشهر ========================= */
@@ -685,7 +701,7 @@ function vMonth() {
   <div class="hstrip" id="mstrip">${MONTHS.map((m, i) => { const k = Y + '-' + pad(i + 1);
     return `<button class="mchip ${k === ym ? 'on' : ''} ${k === cym && phase() === 'in' ? 'cur' : ''}" data-act="pickM" data-ym="${k}">${m}</button>`; }).join('')}</div>
   <div class="card" style="display:flex;align-items:center;gap:14px">
-    ${ring(mg.length ? Math.round(mg.filter(g => g.status === 'done').length / mg.length * 100) : null, 74, 8, '#9A6BFF', '#F1EAF6', `<div style="font-size:17px">${mg.filter(g => g.status === 'done').length}/${mg.length}</div>`)}
+    ${ring(mg.length ? Math.round(mg.filter(g => g.status === 'done').length / mg.length * 100) : null, 74, 8, 'var(--primary)', 'var(--track)', `<div style="font-size:17px">${mg.filter(g => g.status === 'done').length}/${mg.length}</div>`)}
     <div style="flex:1"><h3 style="font-size:22px">${mName(ym)} ${Y} ${st === 0 ? '<span class="pill now">الحالي</span>' : st > 0 ? '<span class="pill future">قادم</span>' : '<span class="pill past">منتهي</span>'}</h3>
     <div class="small" style="color:var(--primary);font-weight:500">🌙 ${hMonthsOf(ym)}</div><div class="small muted">إنجاز المهام ${pct(ts.rate)} · الالتزام بالعادات ${pct(hs.rate)}</div></div></div>
   <div class="card"><div class="card-h"><h3>🎯 أهداف ${mName(ym)}</h3></div>
@@ -708,7 +724,7 @@ function vYear() {
   const yg = yYear(), c = catOf(V.cat), gs = sortItems(yg.filter(g => g.cat === c.k));
   return `${head('أهداف ' + Y, 'أربعة جوانب لحياة متوازنة')}
   <div class="card" style="display:flex;align-items:center;gap:14px">
-    ${ring(avgYear(yg), 74, 8, '#1FB8A8', '#E6F6F3', `<div style="font-size:17px">${pct(avgYear(yg))}</div>`)}
+    ${ring(avgYear(yg), 74, 8, 'var(--primary)', 'var(--track)', `<div style="font-size:17px">${pct(avgYear(yg))}</div>`)}
     <div style="flex:1"><h3 style="font-size:19px">التقدّم العام</h3><div class="small muted">${yg.filter(g => g.status === 'done').length} من ${yg.length} أهداف منجزة</div>
     <div class="lbl small" style="display:flex;justify-content:space-between;margin-top:8px"><span>⏳ مضى من السنة</span><b>${timeProgress()}%</b></div><div class="bar time"><i style="width:${timeProgress()}%"></i></div>
     ${avgYear(yg) != null && phase() === 'in' ? `<div class="small muted" style="margin-top:6px">${avgYear(yg) >= timeProgress() ? '👏 تقدمك أسرع من الوقت!' : gt('💡 الوقت يمشي أسرع من تقدمك، [ركّز|ركّزي] على أهداف الشهر')}</div>` : ''}</div></div>
@@ -729,11 +745,15 @@ function vLife() {
   if (tab === 'habits') {
     const f = FOCUS(), ws = weekStartOf(f), days = [...Array(7)].map((_, i) => addDays(ws, i));
     const fym = f.slice(0, 7), T = NOW();
-    body = (S.habits.length ? S.habits.map(h => { const s = streak(h), r = habitStats(fym + '-01', fym + '-' + pad(daysInMonth(fym)), h).rate;
+    body = (S.habits.length ? `<p class="legend-s">${gt('[اضغط|اضغطي] على اليوم لتسجيل العادة ✓ — الأيام المنقّطة لسا ما جات')}</p>` + S.habits.map(h => {
+      const s = streak(h), tg = h.target || 7, wk = days.filter(d => h.log[d]).length, mr = habitStats(fym + '-01', fym + '-' + pad(daysInMonth(fym)), h).rate;
       return `<div class="hab"><div class="hh"><span class="he">${h.emoji || '✨'}</span>
-        <div class="hn">${esc(h.title)}<div class="hs">${s ? `🔥 ${s} ${s === 1 ? 'يوم' : 'أيام'} متتالية · ` : ''}هذا الشهر ${pct(r)}</div></div>
-        <button class="more" data-act="habitMore" data-id="${h.id}">⋯</button></div>
-        <div class="wk">${days.map(d => `<button class="${h.log[d] ? 'on' : ''} ${d === T ? 'today' : ''}" data-act="habit" data-id="${h.id}" data-d="${d}" ${d > T || !inY(d) ? 'disabled' : ''}>${DAYS[parse(d).getDay()].replace('ال', '').slice(0, 3)}<span class="o">${h.log[d] ? '✓' : ''}</span></button>`).join('')}</div></div>`; }).join('')
+        <div class="hn">${esc(h.title)}<div class="hs">الهدف: ${tg === 7 ? 'كل يوم' : tg + (tg <= 2 ? ' مرة' : ' مرات') + ' في الأسبوع'}</div></div>
+        <button class="more" data-act="habitMore" data-id="${h.id}" aria-label="خيارات">⋯</button></div>
+        <div class="hm"><div class="hmi"><b>${wk}/${tg}</b><span>هذا الأسبوع</span></div><div class="hmi"><b>${pct(mr)}</b><span>التزام الشهر</span></div><div class="hmi"><b>${s ? '🔥 ' + s : '0'}</b><span>أيام متتالية</span></div></div>
+        <div class="bar" style="margin-top:10px;height:8px"><i style="width:${Math.min(100, wk / tg * 100)}%;${wk >= tg ? 'background:var(--good)' : ''}"></i></div>
+        <div class="wk">${days.map(d => { const fut = d > T || !inY(d);
+          return `<button class="${h.log[d] ? 'on' : ''} ${d === T ? 'today' : ''} ${fut ? 'fut' : ''}" data-act="habit" data-id="${h.id}" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${dateLabel(d)}"><span class="dn">${shortDay(d)}</span><span class="o">${h.log[d] ? '✓' : parse(d).getDate()}</span></button>`; }).join('')}</div></div>`; }).join('')
       : `<div class="card"><div class="empty"><span class="e">🌱</span>${gt('العادات الصغيرة تصنع الفرق الكبير. [أضف|أضيفي] أول عادة')}</div></div>`)
       + `<button class="btn main block" data-act="addHabit">＋ عادة جديدة</button>`;
   } else {
@@ -741,7 +761,7 @@ function vLife() {
     body = `<button class="btn main block" data-act="addNote" data-k="${kind}" style="margin-bottom:14px">＋ ${kind === 'idea' ? 'فكرة جديدة' : 'ملاحظة جديدة'}</button>`
       + (ns.length ? `<div class="notes">${ns.map(n => `<div class="note" style="background:${n.color || NOTE_COLORS[0]}">${kind === 'idea' ? '💡 ' : ''}${esc(n.title)}
         <div class="nm"><span>${shortDate(n.created)}</span><span class="sp"></span>
-        ${kind === 'idea' ? `<button data-act="ideaToTask" data-id="${n.id}">← مهمة</button>` : ''}
+        ${kind === 'idea' ? (n.used ? `<span>✓ ${esc(n.used)}</span>` : '') + `<button data-act="ideaToTask" data-id="${n.id}">↗ تحويل لمهمة أو هدف</button>` : ''}
         <button data-act="editNote" data-id="${n.id}">✎</button></div></div>`).join('')}</div>`
       : `<div class="card"><div class="empty"><span class="e">${kind === 'idea' ? '💡' : '📝'}</span>${kind === 'idea' ? 'مساحتك لكل فكرة تخطر على بالك' : 'اكتب أي شي تبي تتذكره'}</div></div>`);
   }
@@ -754,7 +774,7 @@ function vLife() {
 function roundTop(x, y, w, h, r) { r = Math.min(r, w / 2, h); if (h <= 0) return ''; return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
 function barChart(data, every) {
   const W = Math.max(300, Math.min(680, innerWidth - 70)), H = W < 500 ? 190 : 210, pr = 34, pl = 6, pt = 10, pb = 26, iw = W - pl - pr, ih = H - pt - pb, n = data.length, step = iw / n, bw = Math.max(4, Math.min(30, step * .6));
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نسبة الإنجاز"><defs><linearGradient id="bg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7B5CFA"/><stop offset="1" stop-color="#D063F0"/></linearGradient></defs>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="نسبة الإنجاز"><defs><linearGradient id="bg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--primary2)"/></linearGradient></defs>`;
   [0, 50, 100].forEach(v => { const y = pt + ih - ih * v / 100; s += `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="ax" x="${W - pr + 6}" y="${y + 4}">${v}%</text>`; });
   data.forEach((d, i) => { const x0 = W - pr - (i + 1) * step, x = x0 + (step - bw) / 2;
     if (d.value != null) { const h = Math.max(d.value ? 3 : 0, ih * d.value / 100); s += `<path d="${roundTop(x, pt + ih - h, bw, h, 5)}" fill="url(#bg)"/>`; }
@@ -786,12 +806,12 @@ function vDash() {
   return `<div class="pagehead"><div><h2>إنجازي 📊</h2><div class="sub">${all ? 'سنة ' + Y + ' كاملة' : mName(ym) + ' ' + Y} — تُحسب تلقائياً من صفحاتك</div></div></div>
   <div class="hstrip"><button class="mchip ${all ? 'on' : ''}" data-act="dashM" data-m="all">كل السنة</button>${MONTHS.map((mn, i) => `<button class="mchip ${m === pad(i + 1) ? 'on' : ''}" data-act="dashM" data-m="${pad(i + 1)}">${mn}</button>`).join('')}</div>
   <div class="gauges">
-    ${g(overall, 'الأداء العام', 'المهام + العادات', '#7B5CFA', '#EFEAFF')}
-    ${g(ts.rate, 'إنجاز المهام', `${ts.done} من ${ts.den}`, '#FF6B8B', '#FFE8EE')}
-    ${g(mgs.length ? Math.round(mgD / mgs.length * 100) : null, 'أهداف الشهر', `${mgD} من ${mgs.length}`, '#9A6BFF', '#F1EAFF')}
-    ${g(hs.rate, 'الالتزام بالعادات', `${hs.done} من ${hs.poss}`, '#14A87C', '#E2F7EF')}
-    ${g(ya, 'أهداف السنة', `${yg.filter(x => x.status === 'done').length} من ${yg.length}`, '#1E9BD0', '#E3F3FA')}
-    ${g(mAvg == null ? null : Math.round((mAvg - 1) / 4 * 100), 'المزاج', moods.length ? `${moods.length} يوم مسجّل` : 'غير مسجّل', '#FFB020', '#FFF4D6', `<div style="font-size:30px">${mAvg == null ? '—' : MOODS[Math.round(mAvg) - 1].e}</div>`)}
+    ${g(overall, 'الأداء العام', 'المهام + العادات', 'var(--primary)', 'var(--primary-soft)')}
+    ${g(ts.rate, 'إنجاز المهام', `${ts.done} من ${ts.den}`, 'var(--primary2)', 'var(--track)')}
+    ${g(mgs.length ? Math.round(mgD / mgs.length * 100) : null, 'أهداف الشهر', `${mgD} من ${mgs.length}`, 'var(--primary)', 'var(--track)')}
+    ${g(hs.rate, 'الالتزام بالعادات', `${hs.done} من ${hs.poss}`, 'var(--good)', 'var(--good-soft)')}
+    ${g(ya, 'أهداف السنة', `${yg.filter(x => x.status === 'done').length} من ${yg.length}`, 'var(--primary2)', 'var(--track)')}
+    ${g(mAvg == null ? null : Math.round((mAvg - 1) / 4 * 100), 'المزاج', moods.length ? `${moods.length} يوم مسجّل` : 'غير مسجّل', 'var(--gold)', '#F5EEDF', `<div style="font-size:30px">${mAvg == null ? '—' : MOODS[Math.round(mAvg) - 1].e}</div>`)}
   </div>
   ${(best && best.r >= 0) || (bestHab && bestHab.s) ? `<div class="card"><div class="card-h"><h3>💡 لمحات عنك</h3></div>
     ${best && best.r >= 0 ? `<div class="ins"><span class="e">📅</span><span>أفضل يوم إنجاز عندك: <b>${DAYS[best.i]}</b> (${Math.round(best.r * 100)}% من مهامه منجزة)</span></div>` : ''}
@@ -803,7 +823,7 @@ function vDash() {
   <div class="card"><div class="card-h"><h3>📋 حالة المهام</h3><span class="cnt">${tot} مهمة</span></div>
     ${tot ? `<div class="stack">${segs.filter(s => s[2]).map(s => `<i style="width:${s[2] / tot * 100}%;background:${s[1]}" data-tip="${s[0]}: ${s[2]}"></i>`).join('')}</div>
     <div class="legend">${segs.map(s => `<span><i style="background:${s[1]}"></i>${s[0]} <b>${s[2]}</b></span>`).join('')}</div>` : '<div class="empty">لا توجد مهام في هذه الفترة</div>'}</div>
-  ${S.habits.length ? `<div class="card"><div class="card-h"><h3>🔁 الالتزام بكل عادة</h3></div>${S.habits.map(h => { const r = habitStats(from, to, h); return hb((h.emoji || '') + ' ' + esc(h.title), r.rate, r.done + ' من ' + r.poss + ' يوم', '#14A87C'); }).join('')}</div>` : ''}
+  ${S.habits.length ? `<div class="card"><div class="card-h"><h3>🔁 الالتزام بكل عادة</h3></div>${S.habits.map(h => { const r = habitStats(from, to, h); return hb((h.emoji || '') + ' ' + esc(h.title), r.rate, r.done + ' مرة من ' + r.poss + ' مستهدفة', 'var(--good)'); }).join('')}</div>` : ''}
   <div class="card"><div class="card-h"><h3>🧩 أسباب عدم الإنجاز</h3></div>
     ${fails.length ? `<p class="small muted" style="margin:-4px 0 10px">${gt('[راجع|راجعي] الأسباب المتكررة — هي مفتاح التحسين')}</p><div class="list">${fails.map(x => `<div class="it failed"><div class="b"><div class="tt">${esc(x.t)} <span class="chip">${x.k}</span></div>${x.r ? `<div class="rs">${esc(x.r)}</div>` : ''}</div></div>`).join('')}</div>` : '<div class="empty"><span class="e">👏</span>ما فيه شي لم يُنجز في هذه الفترة</div>'}</div>`;
 }
@@ -821,7 +841,7 @@ function render() {
 }
 function toast(m) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2000); }
 function confetti() {
-  const c = ['#7B5CFA', '#FF5C9A', '#FFC93C', '#14A87C', '#45A6FF'];
+  const cs = getComputedStyle(document.documentElement), c = [cs.getPropertyValue('--primary'), '#C9A45C', '#1E8E5E', cs.getPropertyValue('--primary2'), '#D9DDE4'];
   for (let i = 0; i < 30; i++) { const p = document.createElement('i'); p.className = 'cf'; p.style.left = (45 + Math.random() * 10) + 'vw'; p.style.background = c[i % 5];
     p.style.setProperty('--x', (Math.random() - .5) * 340 + 'px'); p.style.setProperty('--up', -(80 + Math.random() * 180) + 'px'); p.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
     document.body.appendChild(p); setTimeout(() => p.remove(), 1400); }
@@ -830,11 +850,13 @@ const celebrate = () => { toast(gt(PRAISE[Math.floor(Math.random() * PRAISE.leng
 
 /* ========================= الشاشات المنبثقة ========================= */
 function openSheet(html) { $('#sheet').innerHTML = html; $('#ov').classList.remove('hidden'); }
-function closeSheet() { $('#ov').classList.add('hidden'); $('#sheet').innerHTML = ''; }
-function field(f) {
+function closeSheet() { $('#ov').classList.add('hidden'); $('#sheet').innerHTML = ''; if (S) applyTheme(S.settings.theme); }
+function field(f) { const h = field0(f); return f.when ? `<div class="fw" data-when="${f.when}">${h}</div>` : h; }
+function field0(f) {
   const v = esc(f.value ?? '');
+  if (f.type === 'theme') return `<label class="fl">${f.label}</label><div class="themes">${Object.entries(THEMES).map(([k, t]) => `<label><input type="radio" name="${f.name}" value="${k}" ${f.value === k ? 'checked' : ''}><span class="sw" style="background:linear-gradient(135deg,${t.p},${t.p2})"></span>${t.n}</label>`).join('')}</div>`;
   if (f.type === 'textarea') return `<label class="fl">${f.label}</label><textarea class="inp" name="${f.name}" ${f.req ? 'required' : ''} placeholder="${f.ph || ''}">${v}</textarea>`;
-  if (f.type === 'select') return `<label class="fl">${f.label}</label><select class="inp" name="${f.name}">${f.options}</select>`;
+  if (f.type === 'select') return `<label class="fl">${f.label}</label><select class="inp" name="${f.name}" ${f.toggle ? 'data-toggle' : ''}>${f.options}</select>`;
   if (f.type === 'check') return `<label class="chkline"><input type="checkbox" name="${f.name}" ${f.value ? 'checked' : ''}>${f.label}</label>`;
   if (f.type === 'emoji') return `<label class="fl">${f.label}</label><div class="emo-grid">${f.list.map(e => `<label><input type="radio" name="${f.name}" value="${e}" ${e === f.value ? 'checked' : ''}>${e}</label>`).join('')}</div>`;
   if (f.type === 'colors') return `<label class="fl">${f.label}</label><div class="emo-grid">${f.list.map(c => `<label style="background:${c}"><input type="radio" name="${f.name}" value="${c}" ${c === f.value ? 'checked' : ''}></label>`).join('')}</div>`;
@@ -848,7 +870,12 @@ function form({ title, sub, fields, onSave, submit = 'حفظ', del, extra = '' }
   f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); if (onSave(d) !== false) { closeSheet(); save(); render(); } };
   if (del) $('#sdel').onclick = () => { if (confirm('متأكد من الحذف؟')) { del(); closeSheet(); save(); render(); } };
   const first = f.querySelector('input[type=text],textarea'); if (first && window.innerWidth > 760) first.focus();
+  f.querySelectorAll('[name=theme]').forEach(r => r.onchange = () => applyTheme(r.value));
+  const tg = f.querySelector('[data-toggle]');
+  if (tg) { const upd = () => f.querySelectorAll('.fw').forEach(w => w.style.display = w.dataset.when.split(',').includes(tg.value) ? '' : 'none'); tg.onchange = upd; upd(); }
 }
+function askNotify() { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(r => { if (r === 'granted') { S.settings.notify = true; save(); } }); }
+const weekDayOpts = (ws, sel) => `<option value="">أول يوم في الأسبوع</option>` + [...Array(7)].map((_, i) => addDays(ws, i)).filter(inY).map(d => `<option value="${d}" ${d === sel ? 'selected' : ''}>${dateLabel(d)}</option>`).join('');
 const monthGoalOpts = (ym, sel) => `<option value="">— بدون —</option>` + yMonth().filter(g => g.ym === ym).map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>🎯 ${esc(g.title)}</option>`).join('');
 const yearGoalOpts = sel => `<option value="">— بدون —</option>` + yYear().map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>${catOf(g.cat).i} ${esc(g.title)}</option>`).join('');
 const monthOpts = sel => MONTHS.map((m, i) => `<option value="${Y}-${pad(i + 1)}" ${sel === Y + '-' + pad(i + 1) ? 'selected' : ''}>${m} ${Y}</option>`).join('');
@@ -863,12 +890,16 @@ function taskForm(it, preset = {}) {
       { name: 'details', label: 'تفاصيل (اختياري)', type: 'textarea', value: it.details },
       ...(isNew ? [] : [{ name: 'kind', label: 'النوع', type: 'select', options: `<option value="day" ${it.kind === 'day' ? 'selected' : ''}>يومية — يوم محدد</option><option value="week" ${it.kind === 'week' ? 'selected' : ''}>أسبوعية — خلال الأسبوع</option>` },
         { name: 'date', label: 'التاريخ (للأسبوعية: أي يوم في الأسبوع)', type: 'date', value: d, req: true, attrs: `min="${Y0}" max="${Y1}"` }]),
+      { name: 'time', label: 'الوقت (اختياري)', type: 'time', value: it.time || '' },
+      ...(it.kind === 'week' ? [{ name: 'rday', label: 'يوم التذكير', type: 'select', options: weekDayOpts(it.week, it.rDate) }] : []),
+      { name: 'remind', label: '🔔 ذكّرني بالمهمة في وقتها', type: 'check', value: it.remind },
       { name: 'link', label: 'تخدم أي هدف شهري؟', type: 'select', options: monthGoalOpts(clampY(d).slice(0, 7), it.monthGoalId) },
       { name: 'star', label: '⭐ مهمة أساسية (تظهر أول شي)', type: 'check', value: it.star },
     ],
     onSave: f => {
       const t = isNew ? { id: uid(), status: 'pending', reason: '', kind: it.kind, date: it.date, week: it.week } : it;
       t.title = f.title.trim(); t.details = (f.details || '').trim(); t.monthGoalId = f.link; t.star = !!f.star;
+      t.remind = !!f.remind; t.time = f.time || (t.remind ? '09:00' : ''); if ('rday' in f) t.rDate = f.rday || ''; delete t.notifiedAt; if (t.remind) askNotify();
       if (!isNew) { const dt = clampY(f.date || d); t.kind = f.kind; if (f.kind === 'day') { t.date = dt; delete t.week; } else { t.week = weekStartOf(dt); delete t.date; } }
       if (t.kind === 'day') delete t.week; else delete t.date;
       if (isNew) S.tasks.push(t);
@@ -882,8 +913,12 @@ function monthForm(it, ym) {
       { name: 'details', label: 'خطة التنفيذ (اختياري)', type: 'textarea', value: it.details, ph: 'كيف بتحققه؟ قسّمه لخطوات…' },
       { name: 'ym', label: 'الشهر', type: 'select', options: monthOpts(it.ym) },
       { name: 'link', label: 'يخدم أي هدف سنوي؟', type: 'select', options: yearGoalOpts(it.yearGoalId) },
+      { name: 'rdate', label: 'موعد (اختياري) — مثلاً آخر موعد أو يوم التذكير', type: 'date', value: it.rDate || '', attrs: `min="${Y0}" max="${Y1}"` },
+      { name: 'time', label: 'الوقت (اختياري)', type: 'time', value: it.time || '' },
+      { name: 'remind', label: '🔔 ذكّرني بهذا الهدف في موعده', type: 'check', value: it.remind },
     ],
-    onSave: f => { const g = isNew ? { id: uid(), status: 'pending', reason: '' } : it; g.title = f.title.trim(); g.details = (f.details || '').trim(); g.ym = f.ym; g.yearGoalId = f.link; if (isNew) S.monthGoals.push(g); },
+    onSave: f => { const g = isNew ? { id: uid(), status: 'pending', reason: '' } : it; g.title = f.title.trim(); g.details = (f.details || '').trim(); g.ym = f.ym; g.yearGoalId = f.link;
+      g.rDate = f.rdate && inY(f.rdate) ? f.rdate : ''; g.remind = !!f.remind; g.time = f.time || (g.remind ? '09:00' : ''); delete g.notifiedAt; if (g.remind) askNotify(); if (isNew) S.monthGoals.push(g); },
     del: isNew ? null : () => { S.monthGoals.splice(S.monthGoals.indexOf(it), 1); S.tasks.forEach(t => { if (t.monthGoalId === it.id) t.monthGoalId = ''; }); } });
 }
 function yearForm(it, cat) {
@@ -900,8 +935,10 @@ function yearForm(it, cat) {
 function habitForm(it) {
   const isNew = !it; it = it || { title: '', emoji: '✨' };
   form({ title: isNew ? 'عادة جديدة' : 'تعديل العادة',
-    fields: [{ name: 'title', label: 'العادة', value: it.title, req: true, ph: 'مثال: قراءة 10 صفحات' }, { name: 'emoji', label: 'الأيقونة', type: 'emoji', list: HAB_EMOJI, value: it.emoji || '✨' }],
-    onSave: f => { const h = isNew ? { id: uid(), created: [NOW(), Y0].sort()[1], log: {} } : it; h.title = f.title.trim(); h.emoji = f.emoji || '✨'; if (isNew) S.habits.push(h); },
+    fields: [{ name: 'title', label: 'العادة', value: it.title, req: true, ph: 'مثال: قراءة 10 صفحات' },
+      { name: 'target', label: 'كم مرة تبي تسويها في الأسبوع؟ (عشان نقيس التزامك)', type: 'select', options: [7, 6, 5, 4, 3, 2, 1].map(n => `<option value="${n}" ${(it.target || 7) === n ? 'selected' : ''}>${n === 7 ? 'كل يوم (7 أيام)' : n + (n <= 2 ? ' مرة' : ' مرات') + ' في الأسبوع'}</option>`).join('') },
+      { name: 'emoji', label: 'الأيقونة', type: 'emoji', list: HAB_EMOJI, value: it.emoji || '✨' }],
+    onSave: f => { const h = isNew ? { id: uid(), created: [NOW(), Y0].sort()[1], log: {} } : it; h.title = f.title.trim(); h.emoji = f.emoji || '✨'; h.target = +f.target || 7; if (isNew) S.habits.push(h); },
     del: isNew ? null : () => { S.habits.splice(S.habits.indexOf(it), 1); } });
 }
 function noteForm(it, kind) {
@@ -913,11 +950,85 @@ function noteForm(it, kind) {
 }
 function habitMonth(h) {
   const fym = FOCUS().slice(0, 7), n = daysInMonth(fym), off = (parse(fym + '-01').getDay() - S.profile.weekStart + 7) % 7, T = NOW();
-  const wds = [...Array(7)].map((_, i) => DAYS[(S.profile.weekStart + i) % 7].replace('ال', '').slice(0, 2));
-  openSheet(`<h3>${h.emoji || '✨'} ${esc(h.title)}</h3><div class="small muted">${mName(fym)} ${Y} · ${pct(habitStats(fym + '-01', fym + '-' + pad(n), h).rate)}</div>
+  const wds = [...Array(7)].map((_, i) => DAYS[(S.profile.weekStart + i) % 7].replace(/^ال/, '').slice(0, 3));
+  openSheet(`<h3>${h.emoji || '✨'} ${esc(h.title)}</h3><div class="small muted">${mName(fym)} ${Y} · التزام الشهر ${pct(habitStats(fym + '-01', fym + '-' + pad(n), h).rate)} · الهدف ${(h.target || 7) === 7 ? 'كل يوم' : h.target + ' في الأسبوع'}</div>
     <div class="mgrid">${wds.map(w => `<div class="wd">${w}</div>`).join('')}${'<span></span>'.repeat(off)}${[...Array(n)].map((_, i) => { const d = fym + '-' + pad(i + 1); return `<button class="${h.log[d] ? 'on' : ''}" data-act="habitIn" data-id="${h.id}" data-d="${d}" ${d > T || !inY(d) ? 'disabled' : ''}>${i + 1}</button>`; }).join('')}</div>
     <div class="menu" style="margin-top:16px"><button data-act="editHabit" data-id="${h.id}">✎ تعديل أو حذف العادة</button></div>
     <div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+}
+
+function ideaForm(n) {
+  const first = n.title.split('\n')[0].slice(0, 120), f0 = FOCUS();
+  form({ title: '↗ تحويل الفكرة', sub: gt('[اختر|اختاري] وين تبي تحطها'), submit: 'تحويل',
+    fields: [
+      { name: 'to', label: 'تتحول إلى', type: 'select', toggle: true, options: `<option value="day">☀️ مهمة يومية</option><option value="week">🗓️ مهمة أسبوعية</option><option value="month">🎯 هدف شهري</option><option value="year">🏔️ هدف سنوي</option>` },
+      { name: 'title', label: 'العنوان', value: first, req: true },
+      { name: 'date', label: 'في أي يوم؟', type: 'date', value: f0, attrs: `min="${Y0}" max="${Y1}"`, when: 'day' },
+      { name: 'wdate', label: 'في أي أسبوع؟ (اختر أي يوم داخله)', type: 'date', value: f0, attrs: `min="${Y0}" max="${Y1}"`, when: 'week' },
+      { name: 'ym', label: 'في أي شهر؟', type: 'select', options: monthOpts(f0.slice(0, 7)), when: 'month' },
+      { name: 'cat', label: 'في أي جانب؟', type: 'select', options: CATS.map(c => `<option value="${c.k}">${c.i} ${c.n}</option>`).join(''), when: 'year' },
+    ],
+    onSave: f => {
+      const t = f.title.trim(), base = { id: uid(), title: t, details: n.title, status: 'pending', reason: '' };
+      if (f.to === 'day') { const d = clampY(f.date || f0); S.tasks.push({ ...base, kind: 'day', date: d, monthGoalId: '' }); n.used = 'مهمة ' + shortDate(d); }
+      if (f.to === 'week') { const w = weekStartOf(clampY(f.wdate || f0)); S.tasks.push({ ...base, kind: 'week', week: w, monthGoalId: '' }); n.used = 'مهمة أسبوع ' + shortDate(w < Y0 ? Y0 : w); }
+      if (f.to === 'month') { S.monthGoals.push({ ...base, ym: f.ym, yearGoalId: '' }); n.used = 'هدف ' + mName(f.ym); }
+      if (f.to === 'year') { S.yearGoals.push({ ...base, year: Y, cat: f.cat, reviews: {} }); n.used = 'هدف سنوي ' + catOf(f.cat).n; }
+      setTimeout(() => toast('✓ تحولت إلى ' + n.used), 50);
+    } });
+}
+
+/* ===== التذكيرات والملخص اليومي ===== */
+function remindAt(type, it) {
+  if (!it.remind || !it.time || it.status !== 'pending') return null;
+  const d = type === 'task' ? (it.kind === 'day' ? it.date : (it.rDate || (it.week < Y0 ? Y0 : it.week))) : (it.rDate || it.ym + '-01');
+  return d + 'T' + it.time;
+}
+function nowStamp() { const n = new Date(); return realToday() + 'T' + pad(n.getHours()) + ':' + pad(n.getMinutes()); }
+function dueReminders() {
+  const now = nowStamp(), old = addDays(realToday(), -1), out = [];
+  [['task', S.tasks], ['month', S.monthGoals]].forEach(([type, arr]) => arr.forEach(it => {
+    const at = remindAt(type, it); if (!at || at > now || it.notifiedAt === at) return;
+    if (at.slice(0, 10) < old) { it.notifiedAt = at; return; }
+    out.push({ type, it, at });
+  }));
+  return out;
+}
+function pushNote(title, body) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  try { new Notification(title, { body, icon: 'icon-192.png' }); } catch (e) {
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification(title, { body, icon: 'icon-192.png' })).catch(() => {});
+  }
+}
+function checkReminders() {
+  if (!S || !S.profile.setup) return;
+  const due = dueReminders(); if (!due.length) { save(); return; }
+  due.forEach(x => { x.it.notifiedAt = x.at; pushNote('⏰ ' + x.it.title, 'حان الوقت · ' + x.it.time); });
+  save();
+  if (!$('#ov').classList.contains('hidden')) { toast('⏰ تذكير: ' + due[0].it.title); return; }
+  openSheet(`<h3>⏰ تذكير</h3><div class="small muted">${gt('حان وقت [هذي|هذي] المهام')}</div><div style="margin-top:12px">
+    ${due.map(x => `<div class="bl"><span class="tchip">🕘 ${x.it.time}</span><span class="t">${esc(x.it.title)}</span><button class="btn sm main" data-act="remDone" data-type="${x.type}" data-id="${x.it.id}">✓ تم</button></div>`).join('')}</div>
+    <div class="sacts"><button class="btn" data-act="close">تمام 👍</button></div>`);
+}
+function openBrief() {
+  const T = NOW(), f = FOCUS(), p = perf(), ws = weekStartOf(f), fym = f.slice(0, 7), hour = new Date().getHours();
+  S.settings.lastBrief = realToday();
+  dueReminders().forEach(x => x.it.notifiedAt = x.at); save();
+  const dayT = sortItems(yTasks().filter(t => t.kind === 'day' && t.date === f && t.status === 'pending'));
+  const wkT = yTasks().filter(t => t.kind === 'week' && t.week === ws && t.status === 'pending');
+  const od = yTasks().filter(isLateTask), hb = S.habits.filter(h => !h.log[T]), mg = yMonth().filter(g => g.ym === fym && g.status === 'pending');
+  openSheet(`<h3>${hour < 12 ? '☀️ صباح الخير' : '🌙 مساء الخير'}${S.profile.name ? ' يا ' + esc(S.profile.name) : ''}</h3>
+    <div class="small muted">${dateLabel(f)} · ${hijri(f)}</div>
+    <div class="bq">${esc(quote(p.level))}</div>
+    <div class="bsec">📋 مهامك اليوم (${dayT.length})</div>
+    ${dayT.length ? dayT.slice(0, 6).map(t => `<div class="bl">${t.time ? `<span class="tchip">🕘 ${t.time}${t.remind ? ' 🔔' : ''}</span>` : ''}<span class="t">${t.star ? '⭐ ' : ''}${esc(t.title)}</span></div>`).join('') + (dayT.length > 6 ? `<div class="small muted">و${dayT.length - 6} مهام ثانية…</div>` : '')
+      : `<div class="bl"><span class="t muted">${gt('ما فيه مهام اليوم — [خطط|خططي] يومك من «اليوم والأسبوع»')}</span></div>`}
+    ${od.length || wkT.length || hb.length || mg.length ? '<div class="bsec">🔔 تذكير سريع</div>' : ''}
+    ${od.length ? `<div class="bl" style="background:var(--warn-soft)">⏰<span class="t">عندك ${od.length} ${od.length === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'}</span></div>` : ''}
+    ${wkT.length ? `<div class="bl">📌<span class="t">${wkT.length} مهام عامة باقية هذا الأسبوع</span></div>` : ''}
+    ${hb.length ? `<div class="bl">🔁<span class="t">${hb.length} من عاداتك تنتظرك اليوم</span></div>` : ''}
+    ${mg.length ? `<div class="bl">🎯<span class="t">${mg.length} من أهداف ${mName(fym)} لسا مفتوحة</span></div>` : ''}
+    <div class="sacts"><button class="btn main" data-act="briefGo">يلا نبدأ 🚀</button></div>`);
 }
 
 function setStatus(type, id, st) {
@@ -981,6 +1092,8 @@ function openGuide() {
     ['info', '🔎', 'وقت المتابعة الشهرية', 'من يوم 25 في الشهر إذا ما انسجّلت متابعة أهداف السنة'],
     ['info', '🔁', 'العادات', 'بعد الساعة 8 بالليل إذا فيه عادات ما انسجّلت اليوم'],
     ['warn', '🌙', 'الغياب', 'إذا مرت 3 أيام بدون أي إنجاز'],
+    ['info', '☀️', 'ملخص اليوم', 'أول ما يفتح التطبيق كل يوم (مرة وحدة): مهام اليوم بأوقاتها + المتأخرة + العادات + أهداف الشهر'],
+    ['info', '🔔', 'تذكير المهمة', 'في الوقت اللي يحدده العميل لأي مهمة أو هدف شهري فعّل له «ذكّرني»'],
   ];
   openSheet(`<h3>📋 دليل العبارات والتنبيهات</h3><div class="small muted">العبارة اللي فوق تتغير كل يوم حسب أداء آخر 7 أيام، وتنصاغ مذكر أو مؤنث حسب الإعدادات</div>
     ${lv.map(([k, w]) => `<div class="card" style="margin:12px 0 0;box-shadow:none;background:var(--soft)"><div class="card-h" style="margin-bottom:4px"><h3 style="font-size:16px">${LEVELS[k].i} ${LEVELS[k].n}</h3></div>
@@ -996,7 +1109,9 @@ function openSettings(welcome) {
       { name: 'name', label: 'اسمك', value: p.name, ph: 'يظهر في الترحيب' },
       { name: 'gender', label: 'صيغة المخاطبة', type: 'select', options: `<option value="f" ${p.gender !== 'm' ? 'selected' : ''}>مؤنث</option><option value="m" ${p.gender === 'm' ? 'selected' : ''}>مذكر</option>` },
       { name: 'weekStart', label: 'بداية الأسبوع', type: 'select', options: [0, 6, 1].map(d => `<option value="${d}" ${+p.weekStart === d ? 'selected' : ''}>${DAYS[d]}</option>`).join('') },
-      ...(welcome ? [] : [{ name: 'notify', label: '🔔 إشعار يومي بالمهام المتأخرة والتذكيرات', type: 'check', value: S.settings.notify }]),
+      { name: 'theme', label: 'لون الأجندة', type: 'theme', value: S.settings.theme || 'blue' },
+      ...(welcome ? [] : [{ name: 'brief', label: '☀️ ملخص المهام أول ما أفتح التطبيق (مرة باليوم)', type: 'check', value: S.settings.brief !== false },
+        { name: 'notify', label: '🔔 إشعارات المتصفح للتذكيرات', type: 'check', value: S.settings.notify }]),
       ...(!welcome && CONFIG.ALLOW_PREVIEW ? [{ name: 'preview', label: '🧪 وضع المعاينة (للتجربة): عيش الأجندة كأن اليوم…', type: 'date', value: S.settings.preview, attrs: `min="${Y0}" max="${Y1}"` }] : []),
     ],
     extra: welcome ? '<p class="small muted" style="margin-top:14px">بياناتك محفوظة على جهازك.</p>' : `<label class="fl">النسخ الاحتياطي</label>
@@ -1007,6 +1122,8 @@ function openSettings(welcome) {
     onSave: f => {
       const ws = +f.weekStart, ch = ws !== +p.weekStart;
       Object.assign(p, { name: f.name.trim(), gender: f.gender, weekStart: ws, setup: true });
+      S.settings.theme = f.theme || 'blue'; applyTheme(S.settings.theme);
+      if (!welcome) S.settings.brief = !!f.brief;
       if (ch) S.tasks.forEach(t => { if (t.kind === 'week') t.week = weekStartOf(t.week); });
       if (!welcome) {
         if (f.notify && 'Notification' in window && Notification.permission !== 'granted') Notification.requestPermission().then(r => { S.settings.notify = r === 'granted'; save(); });
@@ -1024,8 +1141,9 @@ function openSettings(welcome) {
 
 /* ========================= الأحداث ========================= */
 const ACTS = {
-  go: d => { const tab = ['today', 'week', 'month', 'year'].includes(d.v); const was = V.view;
-    if (tab) { V.view = 'plan'; V.tab = d.v; } else V.view = d.v; render();
+  go: d => { const v = d.v === 'today' || d.v === 'week' ? 'days' : d.v, tab = ['days', 'month', 'year'].includes(v); const was = V.view;
+    if (d.v === 'today') { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); }
+    if (tab) { V.view = 'plan'; V.tab = v; } else V.view = v; render();
     const pt = document.querySelector('.ptabs'); if (tab && was === 'plan' && pt && scrollY > pt.offsetTop) scrollTo(0, pt.offsetTop - 78); else if (!tab || was !== 'plan') scrollTo(0, 0); },
   close: () => closeSheet(),
   toggle: d => { const it = find(d.type, d.id); setStatus(d.type, d.id, it.status === 'pending' ? 'done' : 'pending'); },
@@ -1049,14 +1167,17 @@ const ACTS = {
   lifeTab: d => { V.life = d.t; render(); },
   dashM: d => { V.dashM = d.m; render(); },
   dismiss: d => { S.settings.dismissed[d.k] = 1; save(); render(); },
-  ideaToTask: d => { if (phase() !== 'in') { toast(`المهام تبدأ من 1 يناير ${Y}`); } const n = find('note', d.id); S.tasks.push({ id: uid(), title: n.title.split('\n')[0].slice(0, 120), details: n.title, kind: 'day', date: FOCUS(), monthGoalId: '', status: 'pending', reason: '', star: false }); save(); toast('انضافت لمهام ' + dateLabel(FOCUS()) + ' ✓'); },
+  ideaToTask: d => ideaForm(find('note', d.id)),
+  backToday: () => { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); render(); },
+  remDone: d => { closeSheet(); setStatus(d.type, d.id, 'done'); },
+  briefGo: () => { closeSheet(); V.view = 'plan'; V.tab = 'days'; V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); render(); scrollTo(0, 0); },
   alerts: () => openAlerts(),
-  alertGo: d => { const a = openAlerts.list[+d.i]; closeSheet(); if (['today', 'week', 'month', 'year'].includes(a.go)) { V.view = 'plan'; V.tab = a.go; } else V.view = a.go; if (a.ym) V.ym = a.ym; if (a.go === 'month') V.openReview = /متابعة/.test(a.text); render(); window.scrollTo(0, 0); },
+  alertGo: d => { const a = openAlerts.list[+d.i]; closeSheet(); if (['today', 'week', 'month', 'year'].includes(a.go)) { V.view = 'plan'; V.tab = a.go === 'today' || a.go === 'week' ? 'days' : a.go; if (a.go === 'today') { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); } } else V.view = a.go; if (a.ym) V.ym = a.ym; if (a.go === 'month') V.openReview = /متابعة/.test(a.text); render(); window.scrollTo(0, 0); },
   settings: () => openSettings(false),
   guide: () => openGuide(),
   endPreview: () => { S.settings.preview = ''; save(); initView(); render(); },
   export: () => { const b = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ajenda-' + Y + '-backup.json'; a.click(); },
-  reset: () => { if (confirm('بيتم مسح كل أهدافك ومهامك نهائياً. متأكد؟')) { S = defaults(); save(); closeSheet(); initView(); V.view = 'plan'; V.tab = 'today'; render(); openSettings(true); } },
+  reset: () => { if (confirm('بيتم مسح كل أهدافك ومهامك نهائياً. متأكد؟')) { S = defaults(); save(); closeSheet(); initView(); V.view = 'plan'; V.tab = 'days'; render(); openSettings(true); } },
 };
 function toggleHabit(id, d) {
   const h = find('habit', id); if (!h || !inY(d) || d > NOW()) return;
@@ -1078,7 +1199,7 @@ document.addEventListener('scroll', () => tip.classList.add('hidden'), true);
 
 /* ========================= التشغيل ========================= */
 Auth.start(() => {
-  load(); initView();
+  load(); applyTheme(S.settings.theme); initView();
   $('#app').classList.remove('hidden');
   if (CONFIG.TRIAL_MODE) $('#trialTag').classList.remove('hidden');
   render();
@@ -1087,7 +1208,11 @@ Auth.start(() => {
   if (!S.settings.lastYM) S.settings.lastYM = phase() === 'in' ? fym : 'pre';
   save();
   if (!S.profile.setup) openSettings(true);
+  else if (S.settings.brief !== false && S.settings.lastBrief !== realToday() && phase() === 'in') openBrief();
+  else checkReminders();
   browserNotify();
+  setInterval(checkReminders, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (S.profile.setup && S.settings.brief !== false && S.settings.lastBrief !== realToday() && phase() === 'in' && $('#ov').classList.contains('hidden')) openBrief(); else checkReminders(); } });
   let last = realToday();
   setInterval(() => { if (realToday() !== last) { last = realToday(); initView(); render(); } }, 60000);
 });
