@@ -1,9 +1,15 @@
 <!DOCTYPE html>
+<!--
+  أجندة — © جميع الحقوق محفوظة.
+  يُمنع نسخ هذا الكود أو تعديله أو إعادة بيعه أو توزيعه بدون إذن كتابي من المالك.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أجندة 2027</title>
+<meta name="copyright" content="© جميع الحقوق محفوظة — أجندة">
+<meta name="author" content="أجندة">
 <meta name="theme-color" content="#1F4E89">
 <meta name="description" content="خطط أهدافك لسنة 2027 وتابع إنجازك يوم بيوم">
 <link rel="manifest" href="manifest.json">
@@ -15,7 +21,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F4F6FA; --card:#FFFFFF; --soft:#F4F6FA; --ink:#1E2430; --muted:#6B7280; --line:#E3E7EE; --track:#E8EBF0;
@@ -23,7 +29,7 @@
   --grad:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);
   --good:#1E8E5E; --good-soft:#E5F4EC; --bad:#C43D3D; --bad-soft:#FBEAEA; --warn:#C27A16; --warn-soft:#FBF1E1;
   --r:20px; --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06);
-  --head:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --head:"Almarai",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; --body:"Almarai",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -39,7 +45,7 @@ h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.35;font-weight:700}
 /* ===== Header ===== */
 .top{position:sticky;top:0;z-index:30;background:var(--bg);padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;gap:10px;height:72px}
-.brand{display:flex;align-items:center;gap:12px;font-family:"Noto Kufi Arabic",var(--head);font-weight:800;font-size:25px;letter-spacing:-.3px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Almarai",var(--head);font-weight:800;font-size:25px}
 .brand .yr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand img{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(16,24,40,.18)}
 .trial{font-family:var(--body);font-size:10.5px;font-weight:600;background:#F6EEDC;color:#8A6A2A;padding:2px 8px;border-radius:99px}
@@ -143,6 +149,36 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .ap.done{opacity:.55}.ap.done .tt{text-decoration:line-through}
 .dgrp{font-size:13px;font-weight:700;color:var(--muted);margin:14px 2px 8px}
 .logo-svg{width:46px;height:46px;border-radius:14px;box-shadow:0 2px 10px rgba(16,24,40,.12);border:1px solid var(--line);display:block;background:#fff}
+
+/* ===== Flexible date picker / categories / goals ===== */
+.fl.red{color:#B8322A;font-weight:700}
+.whenbox{background:#FFF8F7;border:1.5px solid #F1C9C3;border-radius:16px;padding:10px}
+.whenbox .seg{background:#fff}
+.wrow{display:flex;gap:8px;margin-top:8px}
+.wrow select{flex:1;min-width:0}
+.inp.redb{border-color:#F1C9C3;background:#FFF8F7}
+.catrow{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.catrow .emo{flex:0 0 58px;width:58px;text-align:center;font-size:20px;padding:8px 4px}
+.catrow .inp{flex:1}
+.sbtn{width:40px;height:40px;border:0;border-radius:12px;background:var(--bad-soft);color:var(--bad);flex-shrink:0}
+.quick{display:flex;gap:8px;margin-top:10px}
+.quick .inp{flex:1}
+.gp{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.gp .gpv{font-size:30px;font-weight:800;color:var(--primary);min-width:76px}
+.gp .bar{flex:1;height:12px}
+.rng{display:flex;gap:10px;align-items:center}
+.rng input{flex:1;accent-color:var(--primary)}
+.rng output{font-weight:800;color:var(--primary);min-width:48px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cmpi{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center}
+.cmpi .k{font-size:12.5px;color:var(--muted)}
+.cmpi .v{font-size:26px;font-weight:800;margin:4px 0}
+.cmpi .d{font-size:11.5px;font-weight:700}
+.up{color:var(--good)}.dn{color:var(--bad)}.eq{color:var(--muted)}
+.adv{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--primary-soft);border-radius:16px;margin-bottom:8px;font-size:14px;line-height:1.7}
+.copy{text-align:center;font-size:11.5px;color:var(--muted);margin:22px 8px 0;line-height:1.7}
+.it .b.click{cursor:pointer}
+.subs-count{font-size:12px;color:var(--muted)}
 
 /* ===== Items ===== */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -373,7 +409,8 @@ textarea.inp{min-height:90px;resize:vertical}
    الإعدادات العامة
    ========================================================================= */
 const CONFIG = {
-  APP_NAME: 'أجندة',            // يظهر بعده رقم السنة: «أجندة 2027»
+  APP_NAME: 'أجندة',
+  OWNER: 'أجندة',               // اسم المالك/المتجر في سطر حقوق الملكية            // يظهر بعده رقم السنة: «أجندة 2027»
   YEAR: 2026,                  // سنة الأجندة — النسخة التجريبية على 2026، وللبيع غيّريها إلى 2027
   TRIAL_MODE: true,            // true = تجريبية بدون رقم طلب | false = يطلب رقم الطلب وكلمة المرور
   ALLOW_PREVIEW: true,         // يسمح بـ«وضع المعاينة» من الإعدادات لتجربة أي تاريخ من 2027 (اجعليها false قبل البيع)
@@ -384,12 +421,14 @@ const CONFIG = {
 
 /* ========================= ثوابت ========================= */
 const Y = CONFIG.YEAR, Y0 = Y + '-01-01', Y1 = Y + '-12-31';
-const CATS = [
+const DEFAULT_CATS = [
   {k:'pro', n:'المهني',    i:'💼', c:'#2F5D8A', bg:'#E9F0F7'},
   {k:'soc', n:'الاجتماعي', i:'🤝', c:'#A8602A', bg:'#F7EEE6'},
   {k:'rel', n:'الديني',    i:'🕌', c:'#2F7A5A', bg:'#E7F3ED'},
   {k:'psy', n:'النفسي',    i:'🌿', c:'#6E4C7E', bg:'#F1EAF4'},
 ];
+const CAT_PALETTE = [['#2F5D8A','#E9F0F7'],['#A8602A','#F7EEE6'],['#2F7A5A','#E7F3ED'],['#6E4C7E','#F1EAF4'],['#8A6D1F','#F6F0DE'],['#2B6F7A','#E3F1F3'],['#8E3B46','#F6E7E9'],['#4F5B66','#ECEEF1']];
+const GENERAL = { k: '', n: 'عام', i: '🎯', c: 'var(--primary)', bg: 'var(--primary-soft)' };
 const THEMES = {
   blue:     {n:'أزرق',   p:'#1F4E89', p2:'#2D6CB0', soft:'#E8EEF7', bg:'#F4F6FA'},
   black:    {n:'أسود',   p:'#1F1F22', p2:'#45454C', soft:'#ECECEE', bg:'#F5F5F6'},
@@ -451,22 +490,54 @@ const phase = () => NOW() < Y0 ? 'before' : NOW() > Y1 ? 'after' : 'in';
 const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
 const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
 const daysInMonth = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); };
-const mName = ym => MONTHS[+ym.slice(5, 7) - 1];
-const dateLabel = s => { const d = parse(s); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; };
-const shortDate = s => { const d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
 const weekStartOf = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() - S.profile.weekStart + 7) % 7); return ymd(d); };
 const G = (m, f) => S.profile.gender === 'm' ? m : f;
 const gt = s => s.replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, m, f) => G(m, f));
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
-const catOf = k => CATS.find(c => c.k === k) || CATS[0];
+const catOf = k => ((S && S.cats) || []).find(c => c.k === k) || GENERAL;
 const pct = v => v == null ? '—' : v + '%';
 const fmtT = t => { if (!t) return ''; let [h, m] = t.split(':').map(Number); const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12; return pad(h) + ':' + pad(m) + ' ' + ap; };
 const inY = s => s >= Y0 && s <= Y1;
-const HF = (() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return null; } })();
-const hp = s => { if (!HF) return null; const o = {}; HF.formatToParts(parse(s)).forEach(x => o[x.type] = x.value); return o; };
-const hijri = s => { const o = hp(s); return o ? `${o.day} ${o.month} ${o.year} هـ` : ''; };
-const hDay = s => { const o = hp(s); return o ? o.day : ''; };
-const hMonthsOf = ym => { const a = hp(ym + '-01'), b = hp(ym + '-' + pad(daysInMonth(ym))); if (!a) return ''; return a.month === b.month ? `${a.month} ${a.year} هـ` : `${a.month}${a.year !== b.year ? ' ' + a.year : ''} – ${b.month} ${b.year} هـ`; };
+const HMN = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HN = (() => { try { return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) { return null; } })();
+const _hc = {};
+const hParts = s => { if (_hc[s]) return _hc[s]; if (!HN) return null; const o = {}; HN.formatToParts(parse(s)).forEach(x => o[x.type] = x.value); return (_hc[s] = { d: +o.day, m: +o.month, y: parseInt(o.year, 10) }); };
+const calMode = () => (S && S.settings && S.settings.cal === 'h' && HN) ? 'h' : 'g';
+const dateLabel = s => { const d = parse(s); if (calMode() === 'h') { const h = hParts(s); return DAYS[d.getDay()] + ' ' + h.d + ' ' + HMN[h.m - 1]; } return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+const shortDate = s => { if (calMode() === 'h') { const h = hParts(s); return h.d + ' ' + HMN[h.m - 1]; } const d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+const hijriFull = s => { const h = hParts(s); return h ? `${h.d} ${HMN[h.m - 1]} ${h.y} هـ` : ''; };
+const gregFull = s => { const d = parse(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const altDate = s => calMode() === 'h' ? gregFull(s) : hijriFull(s);
+const dayNum = s => calMode() === 'h' ? hParts(s).d : parse(s).getDate();
+const altDayNum = s => calMode() === 'h' ? parse(s).getDate() : ((hParts(s) || {}).d || '');
+const _ml = {};
+function listFor(mode) {
+  if (_ml[mode]) return _ml[mode];
+  let arr = [];
+  if (mode === 'g') arr = MONTHS.map((n, i) => { const k = Y + '-' + pad(i + 1); return { key: k, name: n, from: k + '-01', to: k + '-' + pad(daysInMonth(k)) }; });
+  else {
+    const map = {}; let d = Y0;
+    while (d <= Y1) { const h = hParts(d), k = 'H' + h.y + '-' + pad(h.m); if (!map[k]) { map[k] = { key: k, name: HMN[h.m - 1], hy: h.y, from: d, to: d }; arr.push(map[k]); } else map[k].to = d; d = addDays(d, 1); }
+    arr.forEach(x => { if (arr.filter(z => z.name.startsWith(HMN[+x.key.slice(-2) - 1])).length > 1) x.name = HMN[+x.key.slice(-2) - 1] + ' ' + x.hy; });
+  }
+  return (_ml[mode] = arr);
+}
+const MLIST = () => listFor(calMode());
+const mInfo = (k, mode) => listFor(mode || calMode()).find(x => x.key === k) || null;
+const monthOf = (s, mode) => { s = clampY(s); const l = listFor(mode || calMode()); return (l.find(x => s >= x.from && s <= x.to) || l[0]).key; };
+const mName = k => { const i = mInfo(k); return i ? i.name : ''; };
+const mPrev = k => { const l = MLIST(), i = l.findIndex(x => x.key === k); return i > 0 ? l[i - 1].key : null; };
+const altMonthsOf = k => { const i = mInfo(k); if (!i) return '';
+  if (calMode() === 'h') { const a = parse(i.from), b = parse(i.to); return a.getMonth() === b.getMonth() ? MONTHS[a.getMonth()] + ' ' + a.getFullYear() : MONTHS[a.getMonth()] + ' – ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear(); }
+  const a = hParts(i.from), b = hParts(i.to); if (!a) return ''; return a.m === b.m ? HMN[a.m - 1] + ' ' + a.y + ' هـ' : HMN[a.m - 1] + ' – ' + HMN[b.m - 1] + ' ' + b.y + ' هـ'; };
+function remapKey(k, from, to) { const i = mInfo(k, from); if (!i) return k; return monthOf(addDays(i.from, Math.floor(diffDays(i.from, i.to) / 2)), to); }
+function switchCal(to) {
+  const from = calMode(); if (from === to || (to === 'h' && !HN)) return;
+  S.monthGoals.forEach(g => { g.ym = remapKey(g.ym, from, to); });
+  S.yearGoals.forEach(g => { if (g.reviews) { const r = {}; Object.keys(g.reviews).forEach(k => r[remapKey(k, from, to)] = g.reviews[k]); g.reviews = r; } if (g.due && g.due.m) g.due.m = remapKey(g.due.m, from, to); });
+  S.appts.forEach(a => { if (a.mk) a.mk = remapKey(a.mk, from, to); });
+  S.settings.cal = to; S.settings.lastYM = '';
+}
 
 /* ========================= الدخول (النسخة النهائية) =========================
    التحقق الحقيقي لازم يكون على خادم؛ أي تحقق داخل المتصفح يمكن تجاوزه.        */
@@ -500,7 +571,7 @@ const Auth = {
 let S = null;
 function defaults() {
   return { v: 2, created: realToday(), profile: { name: '', gender: 'f', weekStart: 0, setup: false },
-    yearGoals: [], monthGoals: [], tasks: [], habits: [], notes: [], appts: [], activity: {}, mood: {},
+    yearGoals: [], monthGoals: [], tasks: [], habits: [], notes: [], appts: [], activity: {}, mood: {}, cats: DEFAULT_CATS.map(c => ({ ...c })),
     settings: { notify: false, lastNotified: '', lastYM: '', dismissed: {}, preview: '', theme: 'blue', brief: true, lastBrief: '' } };
 }
 const KEY = () => 'ajenda:' + Auth.userId();
@@ -508,7 +579,7 @@ function load() {
   let s = null; try { const r = localStorage.getItem(KEY()); if (r) s = JSON.parse(r); } catch (e) {}
   const d = defaults();
   S = s ? { ...d, ...s, profile: { ...d.profile, ...s.profile }, settings: { ...d.settings, ...s.settings } } : d;
-  S.mood = S.mood || {}; S.appts = S.appts || [];
+  S.mood = S.mood || {}; S.appts = S.appts || []; if (!Array.isArray(S.cats)) S.cats = DEFAULT_CATS.map(c => ({ ...c }));
 }
 function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); } catch (e) {} if (S.settings.push) syncPush(); }
 
@@ -545,9 +616,11 @@ function pushItems() {
   [['task', S.tasks], ['month', S.monthGoals], ['appt', S.appts]].forEach(([type, arr]) => (arr || []).forEach(it => {
     if (!it.remind || !it.time || (it.status && it.status !== 'pending')) return;
     if (type === 'appt') {
-      const ev = toMs(it.date, it.time), bf = +it.before || 0;
-      if (bf) add('appt:' + it.id + ':b', ev - bf * 60000, '📍 ' + it.title, `موعدك ${({ 15: 'بعد ربع ساعة', 30: 'بعد نص ساعة', 60: 'بعد ساعة', 120: 'بعد ساعتين', 1440: 'بكرة' })[bf] || 'قريب'} · الساعة ${fmtT(it.time)}`);
-      add('appt:' + it.id, ev, '📍 ' + it.title, `حان وقت موعدك · ${fmtT(it.time)}`);
+      if (!it.remind || it.status === 'done') return;
+      const at = remindAt('appt', it); if (!at) return; const [ad, atm] = at.split('T');
+      const when = it.date ? (it.date === realToday() ? 'اليوم' : dateLabel(it.date)) : 'خلال ' + mName(it.mk);
+      add('appt:' + it.id + ':b', toMs(ad, atm), '📍 ' + it.title, `موعدك ${when}${it.time ? ' الساعة ' + fmtT(it.time) : ''}`);
+      if (it.date && it.time && +it.before) add('appt:' + it.id, toMs(it.date, it.time), '📍 ' + it.title, `حان وقت موعدك · ${fmtT(it.time)}`);
       return;
     }
     const at = remindAt(type, it); if (!at) return;
@@ -580,7 +653,8 @@ function openNotify() {
       <button class="btn ghost block" data-act="close">إغلاق</button></div>`);
 }
 const COL = { task: 'tasks', month: 'monthGoals', year: 'yearGoals', habit: 'habits', note: 'notes', appt: 'appts' };
-const yAppts = () => S.appts.filter(a => inY(a.date));
+const yAppts = () => S.appts.filter(a => a.date ? inY(a.date) : a.mk ? !!mInfo(a.mk) : true);
+const apKey = a => (a.date || (a.mk && mInfo(a.mk) ? mInfo(a.mk).from : '9999-12-31')) + (a.time || '99');
 const BEFORE = [[0, 'في نفس الوقت'], [15, 'قبلها بربع ساعة'], [30, 'قبلها بنص ساعة'], [60, 'قبلها بساعة'], [120, 'قبلها بساعتين'], [1440, 'قبلها بيوم']];
 const beforeLbl = m => (BEFORE.find(b => b[0] === +m) || BEFORE[0])[1];
 const find = (t, id) => S[COL[t]].find(x => x.id === id);
@@ -589,10 +663,12 @@ const bump = () => { const t = NOW(); S.activity[t] = (S.activity[t] || 0) + 1; 
 /* ===== بيانات السنة فقط ===== */
 const dueEnd = t => t.kind === 'day' ? t.date : addDays(t.week, 6);
 const yTasks = () => S.tasks.filter(t => t.kind === 'day' ? inY(t.date) : (dueEnd(t) >= Y0 && t.week <= Y1));
-const yMonth = () => S.monthGoals.filter(g => g.ym.startsWith(Y + '-'));
+const yMonth = () => S.monthGoals.filter(g => !!mInfo(g.ym));
 const yYear = () => S.yearGoals.filter(g => +g.year === Y);
 const isLateTask = t => t.status === 'pending' && dueEnd(t) < NOW();
-const isLate = (type, it) => type === 'task' ? isLateTask(it) : type === 'month' ? it.status === 'pending' && it.ym < NOW().slice(0, 7) : type === 'year' ? it.status === 'pending' && NOW() > Y1 : false;
+const isLate = (type, it) => type === 'task' ? isLateTask(it) : type === 'month' ? it.status === 'pending' && !!mInfo(it.ym) && mInfo(it.ym).to < NOW() : type === 'year' ? it.status === 'pending' && (NOW() > Y1 || dueEndOf(it) < NOW()) : false;
+const dueEndOf = g => !g.due ? '9999' : g.due.k === 'day' ? g.due.d : g.due.k === 'month' && mInfo(g.due.m) ? mInfo(g.due.m).to : '9999';
+const dueLbl = g => !g.due || g.due.k === 'none' ? '' : g.due.k === 'day' ? dateLabel(g.due.d) : 'خلال ' + mName(g.due.m);
 
 /* ========================= الحسابات ========================= */
 function taskStats(from, to) {
@@ -612,7 +688,8 @@ function habitStats(from, to, only) {
   return { done, poss: Math.round(poss), rate: poss ? Math.min(100, Math.round(done / poss * 100)) : null };
 }
 function periodRate(from, to) { const t = taskStats(from, to), h = habitStats(from, to), den = t.den + h.poss; return den ? Math.min(100, Math.round((t.done + h.done) / den * 100)) : null; }
-function yearProgress(g) { if (g.status === 'done') return 100; const ks = Object.keys(g.reviews || {}).sort(); return ks.length ? (+g.reviews[ks[ks.length - 1]].progress || 0) : 0; }
+function goalProgress(g) { if (g.status === 'done') return 100; if (g.subs && g.subs.length) return Math.round(g.subs.filter(x => x.done).length / g.subs.length * 100); if (g.progress != null) return +g.progress; const ks = Object.keys(g.reviews || {}).sort(); return ks.length ? (+g.reviews[ks[ks.length - 1]].progress || 0) : 0; }
+const yearProgress = goalProgress;
 const avgYear = gs => gs.length ? Math.round(gs.reduce((a, g) => a + yearProgress(g), 0) / gs.length) : null;
 function timeProgress() { const p = phase(); if (p === 'before') return 0; if (p === 'after') return 100; return Math.round((diffDays(Y0, NOW()) + 1) / (diffDays(Y0, Y1) + 1) * 100); }
 function perf() {
@@ -635,21 +712,21 @@ const quote = lv => gt(QUOTES[lv][hash(NOW() + lv) % QUOTES[lv].length]);
 
 /* ========================= التنبيهات ========================= */
 function alerts() {
-  const A = [], T = NOW(), cym = T.slice(0, 7), ph = phase();
+  const A = [], T = NOW(), cym = monthOf(T), ph = phase();
   if (ph === 'before') {
     if (!yYear().length) A.push({ lv: 'info', ic: '🏔️', go: 'year', text: gt(`باقي ${diffDays(T, Y0)} يوم على ${Y} — [ابدأ|ابدئي] بكتابة أهداف سنتك`) });
     return A;
   }
   const od = yTasks().filter(isLateTask);
   if (od.length) A.push({ lv: 'bad', ic: '⏰', go: 'today', text: gt(`عندك ${od.length} ${od.length === 1 ? 'مهمة متأخرة' : 'مهام متأخرة'} — [حدّد|حدّدي] إذا [أنجزتها|أنجزتيها] أو [اذكر|اذكري] السبب`) });
-  yMonth().filter(g => g.status === 'pending' && g.ym < cym).forEach(g => A.push({ lv: 'bad', ic: '📅', go: 'month', ym: g.ym, text: `انتهى شهر ${mName(g.ym)} والهدف ما انحسم: «${g.title}»` }));
+  yMonth().filter(g => g.status === 'pending' && mInfo(g.ym).to < T).forEach(g => A.push({ lv: 'bad', ic: '📅', go: 'month', ym: g.ym, text: `انتهى شهر ${mName(g.ym)} والهدف ما انحسم: «${g.title}»` }));
   if (ph === 'in') {
-    const left = daysInMonth(cym) - +T.slice(8), pend = yMonth().filter(g => g.ym === cym && g.status === 'pending');
+    const left = diffDays(T, mInfo(cym).to), pend = yMonth().filter(g => g.ym === cym && g.status === 'pending');
     if (left <= 5 && pend.length) A.push({ lv: 'warn', ic: '⏳', go: 'month', ym: cym, text: `باقي ${left === 0 ? 'أقل من يوم' : left + ' أيام'} على نهاية ${mName(cym)}، و${pend.length} من أهدافك لسا ما انتهت` });
     const yg = yYear().filter(g => g.status === 'pending');
-    const prevYM = cym === Y + '-01' ? null : Y + '-' + pad(+cym.slice(5) - 1);
+    const prevYM = mPrev(cym);
     if (yg.length && prevYM && yg.some(g => !(g.reviews || {})[prevYM])) A.push({ lv: 'warn', ic: '🔎', go: 'year', rev: prevYM, text: gt(`[ما سجّلت|ما سجّلتي] متابعة أهداف السنة لشهر ${mName(prevYM)}`) });
-    if (yg.length && +T.slice(8) >= 25 && yg.some(g => !(g.reviews || {})[cym])) A.push({ lv: 'info', ic: '🔎', go: 'year', rev: cym, text: gt('وقت المتابعة الشهرية: هل [أنت قاعد تسعى|أنتِ قاعدة تسعين] لأهداف سنتك؟') });
+    if (yg.length && left <= 5 && yg.some(g => !(g.reviews || {})[cym])) A.push({ lv: 'info', ic: '🔎', go: 'year', rev: cym, text: gt('وقت المتابعة الشهرية: هل [أنت قاعد تسعى|أنتِ قاعدة تسعين] لأهداف سنتك؟') });
     const hNot = S.habits.filter(h => !h.log[T]);
     if (T === realToday() && new Date().getHours() >= 20 && hNot.length) A.push({ lv: 'info', ic: '🔁', go: 'life', text: gt(`باقي ${hNot.length} من عاداتك ما [سجّلتها|سجّلتيها] اليوم`) });
     const p = perf(); if (p.level === 'away') A.push({ lv: 'warn', ic: '🌙', go: 'today', text: `صار لك ${p.inactive} أيام بدون إنجاز مسجّل` });
@@ -667,7 +744,7 @@ function browserNotify() {
 let V = {};
 function initView() {
   const f = FOCUS();
-  V = { view: V.view || 'plan', tab: V.tab || 'days', revYM: f.slice(0, 7), ws: weekStartOf(f), day: f, ym: f.slice(0, 7), cat: V.cat || 'pro', life: V.life || 'habits', dashM: V.dashM || 'all' };
+  V = { view: V.view || 'plan', tab: V.tab || 'days', revYM: monthOf(f), ws: weekStartOf(f), day: f, ym: monthOf(f), cat: V.cat != null ? V.cat : ((S.cats[0] || {}).k || ''), life: V.life || 'habits', dashM: V.dashM || 'all' };
 }
 function ring(v, size, stroke, color, track, inner) {
   const r = (size - stroke) / 2, C = 2 * Math.PI * r, val = v == null ? 0 : v;
@@ -682,18 +759,21 @@ function row(type, it, o = {}) {
   if (late) mt.push('<span class="pill late">⏰ متأخر</span>');
   if (o.date && type === 'task') mt.push(`<span>${it.kind === 'day' ? dateLabel(it.date) : 'أسبوع ' + shortDate(it.week)}</span>`);
   if (type === 'task' && it.monthGoalId) { const g = find('month', it.monthGoalId); if (g) mt.push(`<span class="chip">🎯 ${esc(g.title)}</span>`); }
-  if (type === 'month' && it.yearGoalId) { const g = find('year', it.yearGoalId); if (g) mt.push(`<span class="chip" style="color:${catOf(g.cat).c}">${catOf(g.cat).i} ${esc(g.title)}</span>`); }
+  if (type === 'year' && dueLbl(it)) mt.push(`<span class="chip">⏳ ${dueLbl(it)}</span>`);
+  if ((type === 'year' || type === 'month') && it.subs && it.subs.length) mt.push(`<span class="subs-count">🪜 ${it.subs.filter(x => x.done).length}/${it.subs.length} خطوات</span>`);
   if (type === 'month') { const ts = S.tasks.filter(t => t.monthGoalId === it.id); if (ts.length) mt.push(`<span>📋 ${ts.filter(t => t.status === 'done').length}/${ts.length} مهام</span>`); }
   let extra = '';
+  if (type === 'month' && ((it.subs && it.subs.length) || it.progress != null)) { const p = goalProgress(it);
+    extra = `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="bar" style="flex:1;margin:0;height:8px"><i style="width:${p}%"></i></div><b style="font-size:13px;color:var(--primary)">${p}%</b></div>`; }
   if (type === 'year') {
     const c = catOf(it.cat), p = yearProgress(it);
     extra = `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="bar" style="flex:1;margin:0"><i style="width:${p}%;background:${c.c}"></i></div><b style="font-family:var(--head);font-size:14px;color:${c.c}">${p}%</b></div>
-      <div class="strip12">${MONTHS.map((m, i) => { const r = (it.reviews || {})[Y + '-' + pad(i + 1)];
+      <div class="strip12" style="grid-template-columns:repeat(${MLIST().length},1fr)">${MLIST().map(mo => { const r = (it.reviews || {})[mo.key], m = mo.name;
         return `<span data-tip="${m}: ${r ? r.progress + '%' + (r.effort ? ' — ' + effortLbl(r.effort) : '') : 'بدون متابعة'}" style="${r ? `background:${c.c};opacity:${.3 + r.progress / 145}` : ''}"></span>`; }).join('')}</div>`;
   }
   return `<div class="it ${cls}">
     <button class="chk" data-act="toggle" data-type="${type}" data-id="${it.id}" aria-label="تم">${it.status === 'done' ? '✓' : it.status === 'failed' ? '✕' : ''}</button>
-    <div class="b"><div class="tt">${esc(it.title)}</div>
+    <div class="b${type === 'year' || type === 'month' ? ' click' : ''}" ${type === 'year' || type === 'month' ? `data-act="goal" data-type="${type}" data-id="${it.id}"` : ''}><div class="tt">${esc(it.title)}</div>
       ${it.details && !o.compact ? `<div class="dt">${esc(it.details)}</div>` : ''}
       ${mt.length ? `<div class="mt">${mt.join('')}</div>` : ''}${extra}
       ${it.status === 'failed' && it.reason ? `<div class="rs">السبب: ${esc(it.reason)}</div>` : ''}</div>
@@ -706,7 +786,7 @@ const head = (title, sub) => `<div class="sechead"><h2>${title}</h2>${sub ? `<di
 
 /* ========================= الرئيسية ========================= */
 function vPlan() {
-  const T = NOW(), f = FOCUS(), ph = phase(), p = perf(), fym = f.slice(0, 7), ws = weekStartOf(f);
+  const T = NOW(), f = FOCUS(), ph = phase(), p = perf(), fym = monthOf(f), ws = weekStartOf(f);
   const hour = new Date().getHours();
   const hi = (hour < 12 ? 'صباح الخير' : 'مساء الخير') + (S.profile.name ? ' يا ' + esc(S.profile.name) : '') + ' 👋';
   const dayT = yTasks().filter(t => t.kind === 'day' && t.date === f);
@@ -723,7 +803,7 @@ function vPlan() {
   ];
   return `${banner}
   <section class="hero">
-    <div class="htop"><div style="flex:1"><div class="hi">${hi}</div><div class="hd">${dateLabel(f)} · ${hijri(f)}${(hp(f) || {}).month === 'رمضان' ? ' · 🌙 رمضان كريم' : ''}</div></div>
+    <div class="htop"><div style="flex:1"><div class="hi">${hi}</div><div class="hd">${dateLabel(f)} · ${altDate(f)}${(hParts(f) || {}).m === 9 ? ' · 🌙 رمضان كريم' : ''}</div></div>
       ${ph === 'before' ? `<div style="text-align:center;line-height:1.1"><div style="font-size:26px;font-weight:800">${diffDays(T, Y0)}</div><div style="font-size:11px;opacity:.85">يوم على ${Y}</div></div>`
         : ring(p.r7, 58, 6, '#fff', 'rgba(255,255,255,.22)', `<div style="font-size:14px">${pct(p.r7)}</div>`)}</div>
     <div class="hsep"></div>
@@ -753,9 +833,9 @@ function vDays() {
     <button data-act="navW" data-d="1" ${ws >= maxW ? 'disabled' : ''} aria-label="الأسبوع التالي">←</button></div>
   <div class="hstrip">${days.map(d => { const ts = yTasks().filter(t => t.kind === 'day' && t.date === d), k = ts.filter(t => t.status === 'done').length;
     return `<button class="dchip ${d === sel ? 'on' : ''} ${d === T ? 'today' : ''}" data-act="pickDay" data-d="${d}" ${inY(d) ? '' : 'disabled'}>
-      <div class="dn">${shortDay(d)}</div><div class="dd">${parse(d).getDate()}</div><div class="dh">${hDay(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
-  ${apSection(yAppts().filter(x => x.date === sel), 'مواعيد ' + (isToday ? 'اليوم' : shortDay(sel)), sel, 'ما فيه مواعيد في هذا اليوم', false)}
-  <div class="card"><div class="card-h"><div><h3>${isToday ? 'مهام اليوم' : dateLabel(sel)}</h3><div class="small muted">${isToday ? dateLabel(sel) + ' · ' : ''}${hijri(sel)}</div></div>
+      <div class="dn">${shortDay(d)}</div><div class="dd">${dayNum(d)}</div><div class="dh">${altDayNum(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
+  ${apSection(yAppts().filter(x => x.date === sel), isToday ? 'مواعيد اليوم' : 'مواعيد يوم ' + DAYS[parse(sel).getDay()], sel, 'ما فيه مواعيد في هذا اليوم', false)}
+  <div class="card"><div class="card-h"><div><h3>${isToday ? 'مهام اليوم' : dateLabel(sel)}</h3><div class="small muted">${isToday ? dateLabel(sel) + ' · ' : ''}${altDate(sel)}</div></div>
       ${!isToday && ph === 'in' ? `<button class="today-btn" style="margin-inline-start:auto" data-act="backToday">↩ اليوم</button>` : `<span class="cnt">${done} من ${dayT.length}</span>`}</div>
     <div class="bar" style="margin-bottom:14px"><i style="width:${dayT.length ? done / dayT.length * 100 : 0}%"></i></div>
     ${listOr(dayT.map(t => row('task', t)), '📝', isToday ? gt('يومك فاضي — [أضف|أضيفي] أول مهمة') : 'ما فيه مهام لهذا اليوم')}
@@ -774,64 +854,77 @@ function vDays() {
 }
 
 /* ========================= المواعيد ========================= */
+function apRemindTxt(a) {
+  if (!a.remind || (!a.date && !a.mk)) return '🔕 بدون تذكير';
+  if (a.date && a.time) return '🔔 ' + beforeLbl(a.before);
+  if (a.date) return '🔔 الساعة 9 الصبح يوم الموعد';
+  return '🔔 أول يوم في ' + mName(a.mk);
+}
 function apRow(a) {
-  return `<div class="ap ${a.status === 'done' ? 'done' : ''}"><div class="at"><b>${fmtT(a.time).slice(0, 5)}</b><small>${fmtT(a.time).slice(6) === 'ص' ? 'صباحاً' : 'مساءً'}</small></div>
+  const t = a.time ? fmtT(a.time) : '';
+  return `<div class="ap ${a.status === 'done' ? 'done' : ''}"><div class="at">${t ? `<b>${t.slice(0, 5)}</b><small>${t.slice(6) === 'ص' ? 'صباحاً' : 'مساءً'}</small>` : `<b style="font-size:13px">${a.date ? 'بدون' : '📅'}</b><small>${a.date ? 'وقت' : a.mk ? 'شهر' : 'لاحقاً'}</small>`}</div>
     <div class="ab"><div class="tt">${esc(a.title)}</div>${a.note ? `<div class="dt small muted">${esc(a.note)}</div>` : ''}
-    <div class="mt small muted" style="margin-top:4px">${a.remind ? '🔔 ' + beforeLbl(a.before) : '🔕 بدون تذكير'}</div></div>
+    <div class="mt small muted" style="margin-top:4px">${apRemindTxt(a)}</div></div>
     <button class="more" data-act="more" data-type="appt" data-id="${a.id}" aria-label="خيارات">⋯</button></div>`;
 }
+const apGroup = a => a.date ? (a.date === NOW() ? 'اليوم' : a.date === addDays(NOW(), 1) ? 'بكرة' : dateLabel(a.date)) : a.mk ? 'خلال ' + mName(a.mk) : 'بدون تاريخ محدد';
 function apSection(list, title, addDate, emptyMsg, showDate) {
-  list = list.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  list = list.slice().sort((a, b) => apKey(a).localeCompare(apKey(b)));
+  let last = '';
   return `<div class="card"><div class="card-h"><h3>📍 ${title}</h3><button class="btn sm" style="margin-inline-start:auto" data-act="addAppt" data-date="${addDate}">＋ موعد</button></div>
-    ${list.length ? list.map(a => (showDate ? `<div class="dgrp">${a.date === NOW() ? 'اليوم' : a.date === addDays(NOW(), 1) ? 'بكرة' : dateLabel(a.date)}</div>` : '') + apRow(a)).join('')
+    ${list.length ? list.map(a => { let g = ''; if (showDate) { const l = apGroup(a); if (l !== last) { g = `<div class="dgrp">${l}</div>`; last = l; } } return g + apRow(a); }).join('')
       : `<div class="small muted" style="padding:4px 2px">${emptyMsg}</div>`}</div>`;
 }
 
 /* ========================= الشهر ========================= */
 function vMonth() {
-  const ym = V.ym, cym = FOCUS().slice(0, 7);
-  const mg = sortItems(yMonth().filter(g => g.ym === ym)), yg = yYear();
-  const from = ym + '-01', to = ym + '-' + pad(daysInMonth(ym)), ts = taskStats(from, to), hs = habitStats(from, to);
-  const st = phase() === 'before' ? 1 : ym === NOW().slice(0, 7) ? 0 : ym > NOW().slice(0, 7) ? 1 : -1;
+  const info = mInfo(V.ym) || MLIST()[0], ym = info.key, T = NOW(), cym = monthOf(FOCUS());
+  const mg = sortItems(yMonth().filter(g => g.ym === ym));
+  const ts = taskStats(info.from, info.to), hs = habitStats(info.from, info.to);
+  const st = phase() === 'before' ? 1 : (T >= info.from && T <= info.to) ? 0 : info.from > T ? 1 : -1;
   return `${head('أهداف الشهر', gt('أهداف كل شهر تنفتح لك تلقائي أول ما يبدأ'))}
-  <div class="hstrip" id="mstrip">${MONTHS.map((m, i) => { const k = Y + '-' + pad(i + 1);
-    return `<button class="mchip ${k === ym ? 'on' : ''} ${k === cym && phase() === 'in' ? 'cur' : ''}" data-act="pickM" data-ym="${k}">${m}</button>`; }).join('')}</div>
+  <div class="hstrip" id="mstrip">${MLIST().map(x => `<button class="mchip ${x.key === ym ? 'on' : ''} ${x.key === cym && phase() === 'in' ? 'cur' : ''}" data-act="pickM" data-ym="${x.key}">${x.name}</button>`).join('')}</div>
   <div class="card" style="display:flex;align-items:center;gap:14px">
     ${ring(mg.length ? Math.round(mg.filter(g => g.status === 'done').length / mg.length * 100) : null, 74, 8, 'var(--primary)', 'var(--track)', `<div style="font-size:17px">${mg.filter(g => g.status === 'done').length}/${mg.length}</div>`)}
-    <div style="flex:1"><h3 style="font-size:22px">${mName(ym)} ${Y} ${st === 0 ? '<span class="pill now">الحالي</span>' : st > 0 ? '<span class="pill future">قادم</span>' : '<span class="pill past">منتهي</span>'}</h3>
-    <div class="small" style="color:var(--primary);font-weight:500">🌙 ${hMonthsOf(ym)}</div><div class="small muted">إنجاز المهام ${pct(ts.rate)} · الالتزام بالعادات ${pct(hs.rate)}</div></div></div>
-  <div class="card"><div class="card-h"><h3>🎯 أهداف ${mName(ym)}</h3></div>
+    <div style="flex:1"><h3 style="font-size:22px">${info.name} ${st === 0 ? '<span class="pill now">الحالي</span>' : st > 0 ? '<span class="pill future">قادم</span>' : '<span class="pill past">منتهي</span>'}</h3>
+    <div class="small" style="color:var(--primary);font-weight:700">🗓️ ${altMonthsOf(ym)}</div><div class="small muted">إنجاز المهام ${pct(ts.rate)} · الالتزام بالعادات ${pct(hs.rate)}</div></div></div>
+  <div class="card"><div class="card-h"><h3>🎯 أهداف ${info.name}</h3></div>
     ${listOr(mg.map(g => row('month', g)), '🎯', gt('ما فيه أهداف لهذا الشهر'))}
-    <button class="add-line" data-act="addMonth" data-ym="${ym}">＋ هدف جديد لشهر ${mName(ym)}</button></div>
-  ${apSection(yAppts().filter(a => a.date.startsWith(ym)), 'مواعيد ' + mName(ym), ym === NOW().slice(0, 7) ? NOW() : ym + '-01', 'ما فيه مواعيد في هذا الشهر', true)}
+    <button class="add-line" data-act="addMonth" data-ym="${ym}">＋ هدف جديد لشهر ${info.name}</button></div>
+  ${apSection(yAppts().filter(a => (a.date && a.date >= info.from && a.date <= info.to) || a.mk === ym), 'مواعيد شهر ' + info.name, (T >= info.from && T <= info.to) ? T : info.from, 'ما فيه مواعيد في هذا الشهر', true)}
 `;
 }
 
 /* ========================= السنة ========================= */
 function vYear() {
-  const yg = yYear(), c = catOf(V.cat), gs = sortItems(yg.filter(g => g.cat === c.k)), ym = V.revYM || FOCUS().slice(0, 7);
+  const yg = yYear(), cl = S.cats || [], ym = mInfo(V.revYM) ? V.revYM : monthOf(FOCUS());
+  const known = g => cl.find(c => c.k === g.cat) ? g.cat : '';
+  const tiles = cl.concat(cl.length && yg.some(g => !known(g)) ? [GENERAL] : []);
+  if (cl.length && !tiles.find(t => t.k === V.cat)) V.cat = tiles[0].k;
+  const c = cl.length ? (tiles.find(t => t.k === V.cat) || GENERAL) : GENERAL;
+  const gs = sortItems(cl.length ? yg.filter(g => known(g) === c.k) : yg);
   const reviewed = yg.filter(g => (g.reviews || {})[ym]).length;
-  return `${head('أهداف ' + Y, 'أربعة جوانب لحياة متوازنة')}
+  return `<div class="sechead" style="display:flex;align-items:flex-end;gap:10px"><div style="flex:1"><h2>أهداف ${Y}</h2><div class="sub">${gt('[قسّم|قسّمي] أهدافك على الجوانب اللي تناسبك')}</div></div><button class="btn sm" data-act="cats">🗂️ ${cl.length ? 'تعديل الأقسام' : 'إضافة أقسام'}</button></div>
   <div class="card" style="display:flex;align-items:center;gap:14px">
     ${ring(avgYear(yg), 74, 8, 'var(--primary)', 'var(--track)', `<div style="font-size:17px">${pct(avgYear(yg))}</div>`)}
     <div style="flex:1"><h3 style="font-size:19px">التقدّم العام</h3><div class="small muted">${yg.filter(g => g.status === 'done').length} من ${yg.length} أهداف منجزة</div>
     <div class="lbl small" style="display:flex;justify-content:space-between;margin-top:8px"><span>⏳ مضى من السنة</span><b>${timeProgress()}%</b></div><div class="bar time"><i style="width:${timeProgress()}%"></i></div>
     ${avgYear(yg) != null && phase() === 'in' ? `<div class="small muted" style="margin-top:6px">${avgYear(yg) >= timeProgress() ? '👏 تقدمك أسرع من الوقت!' : gt('💡 الوقت يمشي أسرع من تقدمك، [ركّز|ركّزي] على أهداف الشهر')}</div>` : ''}</div></div>
-  <div class="cats">${CATS.map(k => { const g = yg.filter(x => x.cat === k.k), a = avgYear(g);
-    return `<button class="cat ${V.cat === k.k ? 'on' : ''}" style="color:${k.c};${V.cat === k.k ? `background:${k.bg}` : ''}" data-act="pickCat" data-c="${k.k}">
-      ${ring(a, 50, 6, k.c, k.bg === '#fff' ? '#eee' : (V.cat === k.k ? '#fff' : k.bg), `<span class="ci" style="font-size:20px">${k.i}</span>`)}
-      <div><h4>${k.n}</h4><div class="cs">${g.length} أهداف · ${pct(a)}</div></div></button>`; }).join('')}</div>
-  <div class="card"><div class="card-h"><h3>${c.i} أهدافي في الجانب ${c.n}</h3></div>
-    ${listOr(gs.map(g => row('year', g)), c.i, 'ما فيه أهداف في هذا الجانب بعد')}
-    <button class="add-line" data-act="addYear" data-cat="${c.k}" style="color:${c.c};border-color:${c.bg}">＋ هدف ${c.n} جديد</button></div>
-  ${(() => { const up = yAppts().filter(a => a.date >= NOW() && a.status !== 'done').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); return apSection(up.slice(0, 5), 'المواعيد القادمة' + (up.length > 5 ? ` (أول 5 من ${up.length})` : ''), FOCUS(), 'ما عندك مواعيد قادمة', true); })()}
+  ${tiles.length ? `<div class="cats">${tiles.map(k => { const g = yg.filter(x => known(x) === k.k), a = avgYear(g), on = c.k === k.k;
+    return `<button class="cat ${on ? 'on' : ''}" style="color:${k.c};${on ? `background:${k.bg}` : ''}" data-act="pickCat" data-c="${k.k}">
+      ${ring(a, 50, 6, k.c, on ? '#fff' : k.bg, `<span class="ci" style="font-size:20px">${esc(k.i)}</span>`)}
+      <div><h4>${esc(k.n)}</h4><div class="cs">${g.length} أهداف · ${pct(a)}</div></div></button>`; }).join('')}</div>` : ''}
+  <div class="card"><div class="card-h"><h3>${cl.length ? `${esc(c.i)} أهدافي — ${esc(c.n)}` : '🎯 أهدافي'}</h3></div>
+    ${listOr(gs.map(g => row('year', g)), cl.length ? esc(c.i) : '🎯', gt('ما فيه أهداف هنا بعد — [اضغط|اضغطي] على الهدف بعد ما [تضيفه|تضيفينه] عشان [تحدد|تحددين] تقدمه و[تقسمه|تقسمينه] لخطوات'))}
+    <button class="add-line" data-act="addYear" data-cat="${c.k}">＋ هدف جديد${cl.length && c.k ? ' — ' + esc(c.n) : ''}</button></div>
+  ${(() => { const T = NOW(), up = yAppts().filter(a => a.status !== 'done' && (a.date ? a.date >= T : a.mk ? mInfo(a.mk).to >= T : true)); return apSection(up.sort((a, b) => apKey(a).localeCompare(apKey(b))).slice(0, 6), 'المواعيد القادمة' + (up.length > 6 ? ` (أول 6 من ${up.length})` : ''), FOCUS(), 'ما عندك مواعيد قادمة', true); })()}
   <details class="fold" ${V.openReview ? 'open' : ''} data-fold="review"><summary>🔎 المتابعة الشهرية — ${mName(ym)} <span class="pill ${reviewed === yg.length && yg.length ? 'now' : 'late'}">${reviewed}/${yg.length}</span></summary><div class="in">
-    <div class="hstrip" id="rstrip">${MONTHS.map((m, i) => { const k = Y + '-' + pad(i + 1); return `<button class="mchip ${k === ym ? 'on' : ''}" data-act="pickRev" data-ym="${k}">${m}</button>`; }).join('')}</div>
+    <div class="hstrip" id="rstrip">${MLIST().map(x => `<button class="mchip ${x.key === ym ? 'on' : ''}" data-act="pickRev" data-ym="${x.key}">${x.name}</button>`).join('')}</div>
     <p class="small muted" style="margin:0 0 12px">${gt('كل شهر [اسأل|اسألي] نفسك: هل [أنا قاعد أسعى|أنا قاعدة أسعى] لأهداف سنتي؟')}</p>
     ${yg.length ? yg.map(g => { const r = (g.reviews || {})[ym] || {}, c = catOf(g.cat), pv = r.progress ?? yearProgress(g);
       return `<form class="rv" data-form="review" data-id="${g.id}" data-ym="${ym}">
         <div class="rh"><span>${c.i}</span><span style="flex:1">${esc(g.title)}</span>${r.progress != null ? '<span class="pill now">✓ مسجّل</span>' : ''}</div>
-        <div class="row"><input type="range" name="progress" min="0" max="100" step="5" value="${pv}" oninput="this.nextElementSibling.textContent=this.value+'%'"><output>${pv}%</output></div>
+        ${g.subs && g.subs.length ? `<div class="small muted" style="margin-top:6px">التقدم ${yearProgress(g)}% — يتحسب من الخطوات (${g.subs.filter(x => x.done).length}/${g.subs.length})</div><input type="hidden" name="progress" value="${yearProgress(g)}">` : `<div class="row"><input type="range" name="progress" min="0" max="100" step="5" value="${pv}" oninput="this.nextElementSibling.textContent=this.value+'%'"><output>${pv}%</output></div>`}
         <div class="seg" style="margin-top:8px">${['yes', 'some', 'no'].map(e => `<label><input type="radio" name="effort" value="${e}" ${r.effort === e ? 'checked' : ''}>${effortLbl(e)}</label>`).join('')}</div>
         <div class="row"><input class="inp" name="note" placeholder="وش سويت؟ وش يعيقك؟" value="${esc(r.note || '')}" style="flex:1"><button class="btn sm main" type="submit">حفظ</button></div></form>`; }).join('')
       : `<div class="empty"><span class="e">🏔️</span>${gt('[أضف|أضيفي] أهداف السنة فوق، وبعدها [تابعها|تابعيها] هنا كل شهر')}</div>`}
@@ -845,16 +938,16 @@ function vLife() {
   let body = '';
   if (tab === 'habits') {
     const f = FOCUS(), ws = weekStartOf(f), days = [...Array(7)].map((_, i) => addDays(ws, i));
-    const fym = f.slice(0, 7), T = NOW();
+    const fmi = mInfo(monthOf(f)), T = NOW();
     body = (S.habits.length ? `<p class="legend-s">${gt('[اضغط|اضغطي] على اليوم لتسجيل العادة ✓ — الأيام المنقّطة لسا ما جات')}</p>` + S.habits.map(h => {
-      const s = streak(h), tg = h.target || 7, wk = days.filter(d => h.log[d]).length, mr = habitStats(fym + '-01', fym + '-' + pad(daysInMonth(fym)), h).rate;
+      const s = streak(h), tg = h.target || 7, wk = days.filter(d => h.log[d]).length, mr = habitStats(fmi.from, fmi.to, h).rate;
       return `<div class="hab"><div class="hh"><span class="he">${h.emoji || '✨'}</span>
         <div class="hn">${esc(h.title)}<div class="hs">الهدف: ${tg === 7 ? 'كل يوم' : tg + (tg <= 2 ? ' مرة' : ' مرات') + ' في الأسبوع'}</div></div>
         <button class="more" data-act="habitMore" data-id="${h.id}" aria-label="خيارات">⋯</button></div>
         <div class="hm"><div class="hmi"><b>${wk}/${tg}</b><span>هذا الأسبوع</span></div><div class="hmi"><b>${pct(mr)}</b><span>التزام الشهر</span></div><div class="hmi"><b>${s ? '🔥 ' + s : '0'}</b><span>أيام متتالية</span></div></div>
         <div class="bar" style="margin-top:10px;height:8px"><i style="width:${Math.min(100, wk / tg * 100)}%;${wk >= tg ? 'background:var(--good)' : ''}"></i></div>
         <div class="wk">${days.map(d => { const fut = d > T || !inY(d);
-          return `<button class="${h.log[d] ? 'on' : ''} ${d === T ? 'today' : ''} ${fut ? 'fut' : ''}" data-act="habit" data-id="${h.id}" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${dateLabel(d)}"><span class="dn">${shortDay(d)}</span><span class="o">${h.log[d] ? '✓' : parse(d).getDate()}</span></button>`; }).join('')}</div></div>`; }).join('')
+          return `<button class="${h.log[d] ? 'on' : ''} ${d === T ? 'today' : ''} ${fut ? 'fut' : ''}" data-act="habit" data-id="${h.id}" data-d="${d}" ${fut ? 'disabled' : ''} aria-label="${dateLabel(d)}"><span class="dn">${shortDay(d)}</span><span class="o">${h.log[d] ? '✓' : dayNum(d)}</span></button>`; }).join('')}</div></div>`; }).join('')
       : `<div class="card"><div class="empty"><span class="e">🌱</span>${gt('العادات الصغيرة تصنع الفرق الكبير. [أضف|أضيفي] أول عادة')}</div></div>`)
       + `<button class="btn main block" data-act="addHabit">＋ عادة جديدة</button>`;
   } else {
@@ -885,18 +978,24 @@ function barChart(data, every) {
 }
 const hb = (label, v, sub, color) => `<div class="hb" data-tip="${esc(label + ': ' + pct(v) + (sub ? '\n' + sub : ''))}"><span class="nm">${label}</span><div class="bar"><i style="width:${v || 0}%;${color ? 'background:' + color : ''}"></i></div><b>${pct(v)}</b></div>`;
 function vDash() {
-  const m = V.dashM, all = m === 'all', ym = Y + '-' + m;
-  const from = all ? Y0 : ym + '-01', to = all ? Y1 : ym + '-' + pad(daysInMonth(ym)), T = NOW();
+  const m = V.dashM, all = m === 'all' || !mInfo(m), mi = all ? null : mInfo(m);
+  const from = all ? Y0 : mi.from, to = all ? Y1 : mi.to, T = NOW();
   const ts = taskStats(from, to), hs = habitStats(from, to), overall = periodRate(from, to);
-  const mgs = yMonth().filter(g => all || g.ym === ym), mgD = mgs.filter(g => g.status === 'done').length;
+  const mgs = yMonth().filter(g => all || g.ym === m), mgD = mgs.filter(g => g.status === 'done').length;
   const yg = yYear(), ya = avgYear(yg);
   const moods = Object.entries(S.mood).filter(([d]) => d >= from && d <= to), mAvg = moods.length ? moods.reduce((a, [, v]) => a + v, 0) / moods.length : null;
   const data = all
-    ? MONTHS.map((mn, i) => { const k = Y + '-' + pad(i + 1), f = k + '-01', t = k + '-' + pad(daysInMonth(k)), v = f > T ? null : periodRate(f, t); return { label: mn, value: v, tip: `${mn}\n${v == null ? 'لا توجد بيانات' : 'الإنجاز ' + v + '%'}` }; })
-    : [...Array(daysInMonth(ym))].map((_, i) => { const d = ym + '-' + pad(i + 1), v = d > T ? null : periodRate(d, d); return { label: i + 1, value: v, tip: `${dateLabel(d)}\n${v == null ? 'لا توجد بيانات' : 'الإنجاز ' + v + '%'}` }; });
+    ? MLIST().map(x => { const v = x.from > T ? null : periodRate(x.from, x.to); return { label: x.name.split(' ')[0], value: v, tip: `${x.name}\n${v == null ? 'لا توجد بيانات' : 'الإنجاز ' + v + '%'}` }; })
+    : (() => { const out = []; for (let d = mi.from; d <= mi.to; d = addDays(d, 1)) { const v = d > T ? null : periodRate(d, d); out.push({ label: dayNum(d), value: v, tip: `${dateLabel(d)}\n${v == null ? 'لا توجد بيانات' : 'الإنجاز ' + v + '%'}` }); } return out; })();
+  // مقارنات الأداء
+  const fw = weekStartOf(FOCUS()), we = addDays(fw, 6), cmk = monthOf(FOCUS()), cmi = mInfo(cmk), pmk = mPrev(cmk), pmi = pmk && mInfo(pmk);
+  const C = { today: phase() === 'in' ? periodRate(T, T) : null, wNow: periodRate(fw, we < T ? we : T), wPrev: periodRate(addDays(fw, -7), addDays(fw, -1)),
+    mNow: periodRate(cmi.from, cmi.to < T ? cmi.to : T), mPrev: pmi ? periodRate(pmi.from, pmi.to) : null, od: yTasks().filter(isLateTask).length, hab: habitStats(addDays(T, -13), T).rate };
   const wd = DAYS.map(() => ({ d: 0, n: 0 }));
   yTasks().forEach(t => { if (t.kind !== 'day' || t.date < from || t.date > to || (t.status === 'pending' && t.date >= T)) return; const k = parse(t.date).getDay(); wd[k].n++; if (t.status === 'done') wd[k].d++; });
   const best = wd.map((x, i) => ({ i, r: x.n >= 2 ? x.d / x.n : -1 })).sort((a, b) => b.r - a.r)[0];
+  C.best = best && best.r >= 0 ? DAYS[best.i] : '';
+  const dlt = (a, b, lbl) => a == null || b == null ? `<div class="d eq">${lbl}: —</div>` : a > b ? `<div class="d up">↑ ${a - b}% عن ${lbl}</div>` : a < b ? `<div class="d dn">↓ ${b - a}% عن ${lbl}</div>` : `<div class="d eq">نفس مستوى ${lbl}</div>`;
   const bestHab = S.habits.map(h => ({ h, s: streak(h) })).sort((a, b) => b.s - a.s)[0];
   const fails = [...yTasks().filter(t => t.status === 'failed' && dueEnd(t) >= from && dueEnd(t) <= to).map(t => ({ t: t.title, r: t.reason, d: dueEnd(t), k: 'مهمة' })),
     ...mgs.filter(g => g.status === 'failed').map(g => ({ t: g.title, r: g.reason, d: g.ym, k: 'هدف شهري' })),
@@ -904,8 +1003,16 @@ function vDash() {
   const segs = [['منجزة', 'var(--good)', ts.done], ['لم تُنجز', 'var(--bad)', ts.failed], ['متأخرة', 'var(--warn)', ts.overdue], ['قادمة', '#D5CCE3', ts.pending]];
   const tot = segs.reduce((a, s) => a + s[2], 0);
   const g = (v, label, sub, color, track, inner) => `<div class="gauge">${ring(v, 78, 8, color, track, inner || `<div style="font-size:18px;color:var(--ink)">${pct(v)}</div>`)}<div class="gl">${label}</div><div class="gs">${sub}</div></div>`;
-  return `<div class="pagehead"><div><h2>إنجازي 📊</h2><div class="sub">${all ? 'سنة ' + Y + ' كاملة' : mName(ym) + ' ' + Y} — تُحسب تلقائياً من صفحاتك</div></div></div>
-  <div class="hstrip"><button class="mchip ${all ? 'on' : ''}" data-act="dashM" data-m="all">كل السنة</button>${MONTHS.map((mn, i) => `<button class="mchip ${m === pad(i + 1) ? 'on' : ''}" data-act="dashM" data-m="${pad(i + 1)}">${mn}</button>`).join('')}</div>
+  return `<div class="pagehead"><div><h2>إنجازي 📊</h2><div class="sub">مستوى أداءك — يتحسب تلقائياً من صفحاتك</div></div></div>
+  <div class="card"><div class="card-h"><h3>📊 مستوى أدائك</h3></div>
+    <div class="cmp">
+      <div class="cmpi"><div class="k">اليوم</div><div class="v">${pct(C.today)}</div>${dlt(C.today, C.wPrev, 'معدل الأسبوع الماضي')}</div>
+      <div class="cmpi"><div class="k">هذا الأسبوع</div><div class="v">${pct(C.wNow)}</div>${dlt(C.wNow, C.wPrev, 'الأسبوع الماضي')}</div>
+      <div class="cmpi"><div class="k">هذا الشهر</div><div class="v">${pct(C.mNow)}</div>${dlt(C.mNow, C.mPrev, 'الشهر الماضي')}</div>
+    </div></div>
+  <div class="card"><div class="card-h"><h3>💡 ${gt('نصيحتك')}</h3></div>${advice(C).map(x => `<div class="adv"><span>✨</span><span>${esc(x)}</span></div>`).join('')}</div>
+  <div class="sechead" style="margin-top:18px"><h2 style="font-size:19px">التفاصيل</h2><div class="sub">${all ? 'سنة ' + Y + ' كاملة' : mi.name}</div></div>
+  <div class="hstrip"><button class="mchip ${all ? 'on' : ''}" data-act="dashM" data-m="all">كل السنة</button>${MLIST().map(x => `<button class="mchip ${m === x.key ? 'on' : ''}" data-act="dashM" data-m="${x.key}">${x.name}</button>`).join('')}</div>
   <div class="gauges">
     ${g(overall, 'الأداء العام', 'المهام + العادات', 'var(--primary)', 'var(--primary-soft)')}
     ${g(ts.rate, 'إنجاز المهام', `${ts.done} من ${ts.den}`, 'var(--primary2)', 'var(--track)')}
@@ -920,13 +1027,28 @@ function vDash() {
     ${ya != null && phase() === 'in' ? `<div class="ins"><span class="e">${ya >= timeProgress() ? '🚀' : '⏳'}</span><span>تقدّم أهدافك ${ya}% مقابل ${timeProgress()}% من السنة</span></div>` : ''}</div>` : ''}
   <div class="card chart"><div class="card-h"><h3>📈 الإنجاز ${all ? 'لكل شهر' : 'لكل يوم'}</h3></div>${barChart(data, all ? (innerWidth - 70 < 500 ? 2 : 1) : 5)}
     <details class="tbl"><summary>عرض كجدول</summary><table class="dt"><tr><th>${all ? 'الشهر' : 'اليوم'}</th><th>الإنجاز</th></tr>${data.map(d => `<tr><td>${d.label}</td><td>${pct(d.value)}</td></tr>`).join('')}</table></details></div>
-  <div class="card"><div class="card-h"><h3>🏔️ أهداف السنة حسب الجانب</h3></div>${CATS.map(c => { const x = yg.filter(q => q.cat === c.k); return hb(c.i + ' ' + c.n, avgYear(x), x.length + ' أهداف', c.c); }).join('')}</div>
+  <div class="card"><div class="card-h"><h3>🏔️ أهداف السنة حسب القسم</h3></div>${(() => { const cl = S.cats || [], kn = g => cl.find(c => c.k === g.cat) ? g.cat : '', list = cl.concat(yg.some(g => !kn(g)) ? [GENERAL] : []); return list.length ? list.map(c => { const x = yg.filter(q => kn(q) === c.k); return hb(esc(c.i) + ' ' + esc(c.n), avgYear(x), x.length + ' أهداف', c.c); }).join('') : '<div class="empty">ما فيه أهداف</div>'; })()}</div>
   <div class="card"><div class="card-h"><h3>📋 حالة المهام</h3><span class="cnt">${tot} مهمة</span></div>
     ${tot ? `<div class="stack">${segs.filter(s => s[2]).map(s => `<i style="width:${s[2] / tot * 100}%;background:${s[1]}" data-tip="${s[0]}: ${s[2]}"></i>`).join('')}</div>
     <div class="legend">${segs.map(s => `<span><i style="background:${s[1]}"></i>${s[0]} <b>${s[2]}</b></span>`).join('')}</div>` : '<div class="empty">لا توجد مهام في هذه الفترة</div>'}</div>
   ${S.habits.length ? `<div class="card"><div class="card-h"><h3>🔁 الالتزام بكل عادة</h3></div>${S.habits.map(h => { const r = habitStats(from, to, h); return hb((h.emoji || '') + ' ' + esc(h.title), r.rate, r.done + ' مرة من ' + r.poss + ' مستهدفة', 'var(--good)'); }).join('')}</div>` : ''}
   <div class="card"><div class="card-h"><h3>🧩 أسباب عدم الإنجاز</h3></div>
     ${fails.length ? `<p class="small muted" style="margin:-4px 0 10px">${gt('[راجع|راجعي] الأسباب المتكررة — هي مفتاح التحسين')}</p><div class="list">${fails.map(x => `<div class="it failed"><div class="b"><div class="tt">${esc(x.t)} <span class="chip">${x.k}</span></div>${x.r ? `<div class="rs">${esc(x.r)}</div>` : ''}</div></div>`).join('')}</div>` : '<div class="empty"><span class="e">👏</span>ما فيه شي لم يُنجز في هذه الفترة</div>'}</div>`;
+}
+
+function advice(c) {
+  const out = [];
+  if (c.wNow == null && c.mNow == null) return [gt('[ابدأ|ابدئي] بإضافة مهام بسيطة لكل يوم، وبعد أسبوع بتشوف[|ين] هنا تحليل أداءك ومقارنته')];
+  if (c.wNow != null && c.wPrev != null) { const d = c.wNow - c.wPrev;
+    if (d >= 10) out.push(gt(`أداءك هالأسبوع أفضل بـ ${d}% من الأسبوع الماضي 👏 [حافظ|حافظي] على نفس الروتين`));
+    else if (d <= -10) out.push(gt(`أداءك نزل ${-d}% عن الأسبوع الماضي — [خفّف|خفّفي] عدد المهام اليومية و[ركّز|ركّزي] على 3 مهام أساسية بس`)); }
+  if (c.mNow != null && c.mPrev != null && c.mNow - c.mPrev <= -10) out.push(gt('الشهر هذا أقل من اللي قبله — [راجع|راجعي] أهداف الشهر وتأكد[|ي] إنها واقعية وقابلة للتحقيق'));
+  if (c.od >= 3) out.push(gt(`عندك ${c.od} مهام متأخرة — [خصّص|خصّصي] ربع ساعة اليوم [تحسم|تحسمين] فيها: [أنجزها|أنجزيها]، [أجّلها|أجّليها]، أو [احذفها|احذفيها]`));
+  if (c.hab != null && c.hab < 50) out.push(gt('التزامك بالعادات أقل من النص — [ابدأ|ابدئي] بعادة وحدة سهلة و[اربطها|اربطيها] بوقت ثابت كل يوم'));
+  if (c.best) out.push(gt(`أفضل أيامك إنجازاً هو يوم ${c.best} — [حط|حطي] أهم مهامك فيه`));
+  if (c.wNow != null && c.wNow >= 80) out.push(gt('مستواك ممتاز ✨ [جرّب|جرّبي] [ترفع|ترفعين] التحدي بهدف جديد لهالشهر'));
+  if (!out.length) out.push(gt('مستواك ثابت 👍 [خلّ|خلّي] تركيزك على أهم 3 مهام كل يوم، والاستمرارية بتسوي الفرق'));
+  return out.slice(0, 3);
 }
 
 /* ========================= العرض ========================= */
@@ -936,10 +1058,11 @@ function render() {
   $('#bnav').innerHTML = NAV.map(([k, i, n]) => `<button class="${V.view === k ? 'on' : ''}" data-act="go" data-v="${k}"><span class="ic">${i}</span>${n}</button>`).join('');
   let pre = '';
   if (CONFIG.ALLOW_PREVIEW && S.settings.preview) pre = `<div class="banner prev"><span>🧪</span><div class="t">وضع المعاينة: ${dateLabel(S.settings.preview)} ${Y}</div><button class="btn sm" data-act="endPreview">إلغاء</button></div>`;
-  $('#main').innerHTML = pre + VIEWS[V.view]();
+  $('#main').innerHTML = pre + VIEWS[V.view]() + copyLine();
   const n = alerts().length, b = $('#bellBadge'); b.textContent = n; b.classList.toggle('hidden', !n);
   if (V.view === 'plan' && V.tab === 'month') { const on = document.querySelector('#mstrip .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
 }
+const copyLine = () => `<div class="copy">© ${new Date().getFullYear()} ${esc(CONFIG.APP_NAME)} — جميع الحقوق محفوظة لـ ${esc(CONFIG.OWNER)}<br>يُمنع النسخ أو إعادة البيع أو التوزيع بدون إذن</div>`;
 function toast(m) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2000); }
 function confetti() {
   const cs = getComputedStyle(document.documentElement), c = [cs.getPropertyValue('--primary'), '#C9A45C', '#1E8E5E', cs.getPropertyValue('--primary2'), '#D9DDE4'];
@@ -953,8 +1076,18 @@ const celebrate = () => { toast(gt(PRAISE[Math.floor(Math.random() * PRAISE.leng
 function openSheet(html) { $('#sheet').innerHTML = html; $('#ov').classList.remove('hidden'); }
 function closeSheet() { $('#ov').classList.add('hidden'); $('#sheet').innerHTML = ''; if (S) applyTheme(S.settings.theme); if (pendingRem.length) { const l = pendingRem; pendingRem = []; setTimeout(() => showReminders(l), 250); } }
 function field(f) { const h = field0(f); return f.when ? `<div class="fw" data-when="${f.when}">${h}</div>` : h; }
+const WLBL = { none: 'بدون تاريخ', month: 'شهر', day: 'يوم محدد' };
 function field0(f) {
   const v = esc(f.value ?? '');
+  const L = `<label class="${f.red ? 'fl red' : 'fl'}">${f.label}</label>`;
+  if (f.type === 'when') {
+    const w = f.value || { k: f.allow[0] }, m0 = w.m || (w.d ? monthOf(w.d) : monthOf(FOCUS()));
+    return `<label class="fl red">${f.label}</label><div class="whenbox" data-wname="${f.name}" data-d="${w.d || ''}">
+      ${f.allow.length > 1 ? `<div class="seg">${f.allow.map(k => `<label><input type="radio" name="${f.name}_k" value="${k}" ${w.k === k ? 'checked' : ''}>${WLBL[k]}</label>`).join('')}</div>` : `<input type="hidden" name="${f.name}_k" value="${f.allow[0]}">`}
+      <div class="wrow"><select class="inp" name="${f.name}_m" aria-label="الشهر">${MLIST().map(x => `<option value="${x.key}" ${x.key === m0 ? 'selected' : ''}>${x.name}</option>`).join('')}</select>
+      <select class="inp" name="${f.name}_d" aria-label="اليوم"></select></div>${f.hint ? `<div class="small muted" style="margin-top:6px">${f.hint}</div>` : ''}</div>`;
+  }
+  if (f.type === 'time') return `${L}<input class="inp ${f.red ? 'redb' : ''}" type="time" name="${f.name}" value="${v}">`;
   if (f.type === 'theme') return `<label class="fl">${f.label}</label><div class="themes">${Object.entries(THEMES).map(([k, t]) => `<label><input type="radio" name="${f.name}" value="${k}" ${f.value === k ? 'checked' : ''}><span class="sw" style="background:linear-gradient(135deg,${t.p},${t.p2})"></span>${t.n}</label>`).join('')}</div>`;
   if (f.type === 'textarea') return `<label class="fl">${f.label}</label><textarea class="inp" name="${f.name}" ${f.req ? 'required' : ''} placeholder="${f.ph || ''}">${v}</textarea>`;
   if (f.type === 'select') return `<label class="fl">${f.label}</label><select class="inp" name="${f.name}" ${f.toggle ? 'data-toggle' : ''}>${f.options}</select>`;
@@ -972,14 +1105,24 @@ function form({ title, sub, fields, onSave, submit = 'حفظ', del, extra = '' }
   if (del) $('#sdel').onclick = () => { if (confirm('متأكد من الحذف؟')) { del(); closeSheet(); save(); render(); } };
   const first = f.querySelector('input[type=text],textarea'); if (first && window.innerWidth > 760) first.focus();
   f.querySelectorAll('[name=theme]').forEach(r => r.onchange = () => applyTheme(r.value));
+  f.querySelectorAll('.whenbox').forEach(w => {
+    const n = w.dataset.wname, ms = w.querySelector(`[name=${n}_m]`), ds = w.querySelector(`[name=${n}_d]`);
+    const fill = () => { const i = mInfo(ms.value), cur = ds.value || w.dataset.d; let h = '';
+      for (let d = i.from; d <= i.to; d = addDays(d, 1)) h += `<option value="${d}" ${d === cur ? 'selected' : ''}>${dayNum(d)} — ${DAYS[parse(d).getDay()]}</option>`; ds.innerHTML = h; };
+    const kind = () => (w.querySelector(`[name=${n}_k]:checked`) || w.querySelector(`[name=${n}_k]`)).value;
+    const upd = () => { const k = kind(); w.querySelector('.wrow').style.display = k === 'none' ? 'none' : ''; ds.style.display = k === 'day' ? '' : 'none'; };
+    ms.onchange = fill; w.querySelectorAll(`[name=${n}_k]`).forEach(r => r.onchange = upd); fill(); upd();
+  });
   const tg = f.querySelector('[data-toggle]');
   if (tg) { const upd = () => f.querySelectorAll('.fw').forEach(w => w.style.display = w.dataset.when.split(',').includes(tg.value) ? '' : 'none'); tg.onchange = upd; upd(); }
 }
+const readWhen = (f, n) => { const k = f[n + '_k'] || 'none'; return k === 'none' ? { k } : k === 'month' ? { k, m: f[n + '_m'] } : { k, d: f[n + '_d'], m: monthOf(f[n + '_d']) }; };
 function askNotify() { if (PUSH && !S.settings.push && !S.settings.askedPush) { S.settings.askedPush = true; setTimeout(() => openNotify(), 400); } }
 const weekDayOpts = (ws, sel) => `<option value="">أول يوم في الأسبوع</option>` + [...Array(7)].map((_, i) => addDays(ws, i)).filter(inY).map(d => `<option value="${d}" ${d === sel ? 'selected' : ''}>${dateLabel(d)}</option>`).join('');
 const monthGoalOpts = (ym, sel) => `<option value="">— بدون —</option>` + yMonth().filter(g => g.ym === ym).map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>🎯 ${esc(g.title)}</option>`).join('');
 const yearGoalOpts = sel => `<option value="">— بدون —</option>` + yYear().map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>${catOf(g.cat).i} ${esc(g.title)}</option>`).join('');
-const monthOpts = sel => MONTHS.map((m, i) => `<option value="${Y}-${pad(i + 1)}" ${sel === Y + '-' + pad(i + 1) ? 'selected' : ''}>${m} ${Y}</option>`).join('');
+const monthOpts = sel => MLIST().map(x => `<option value="${x.key}" ${sel === x.key ? 'selected' : ''}>${x.name}</option>`).join('');
+const catOpts = sel => (S.cats || []).map(c => `<option value="${c.k}" ${sel === c.k ? 'selected' : ''}>${esc(c.i)} ${esc(c.n)}</option>`).join('') + `<option value="" ${!sel || !(S.cats || []).find(c => c.k === sel) ? 'selected' : ''}>🎯 بدون قسم</option>`;
 
 function taskForm(it, preset = {}) {
   const isNew = !it; it = it || { title: '', details: '', kind: preset.kind, date: preset.date, week: preset.week, monthGoalId: '', star: false };
@@ -990,48 +1133,49 @@ function taskForm(it, preset = {}) {
       { name: 'title', label: 'المهمة', value: it.title, req: true, ph: 'وش تبي تسوي؟' },
       { name: 'details', label: 'تفاصيل (اختياري)', type: 'textarea', value: it.details },
       ...(isNew ? [] : [{ name: 'kind', label: 'النوع', type: 'select', options: `<option value="day" ${it.kind === 'day' ? 'selected' : ''}>يومية — يوم محدد</option><option value="week" ${it.kind === 'week' ? 'selected' : ''}>أسبوعية — خلال الأسبوع</option>` },
-        { name: 'date', label: 'التاريخ (للأسبوعية: أي يوم في الأسبوع)', type: 'date', value: d, req: true, attrs: `min="${Y0}" max="${Y1}"` }]),
-      { name: 'time', label: 'الوقت (اختياري)', type: 'time', value: it.time || '' },
+        { name: 'w', label: 'التاريخ (للأسبوعية: أي يوم داخل الأسبوع)', type: 'when', allow: ['day'], value: { k: 'day', d: clampY(d) } }]),
+      { name: 'time', label: 'الوقت (اختياري)', type: 'time', red: true, value: it.time || '' },
       ...(it.kind === 'week' ? [{ name: 'rday', label: 'يوم التذكير', type: 'select', options: weekDayOpts(it.week, it.rDate) }] : []),
       { name: 'remind', label: '🔔 ذكّرني بالمهمة في وقتها', type: 'check', value: it.remind },
-      { name: 'link', label: 'تخدم أي هدف شهري؟', type: 'select', options: monthGoalOpts(clampY(d).slice(0, 7), it.monthGoalId) },
+      { name: 'link', label: 'تخدم أي هدف شهري؟', type: 'select', options: monthGoalOpts(monthOf(clampY(d)), it.monthGoalId) },
       { name: 'star', label: '⭐ مهمة أساسية (تظهر أول شي)', type: 'check', value: it.star },
     ],
     onSave: f => {
       const t = isNew ? { id: uid(), status: 'pending', reason: '', kind: it.kind, date: it.date, week: it.week } : it;
       t.title = f.title.trim(); t.details = (f.details || '').trim(); t.monthGoalId = f.link; t.star = !!f.star;
       t.remind = !!f.remind; t.time = f.time || (t.remind ? '09:00' : ''); if ('rday' in f) t.rDate = f.rday || ''; delete t.notifiedAt; if (t.remind) askNotify();
-      if (!isNew) { const dt = clampY(f.date || d); t.kind = f.kind; if (f.kind === 'day') { t.date = dt; delete t.week; } else { t.week = weekStartOf(dt); delete t.date; } }
+      if (!isNew) { const dt = clampY(readWhen(f, 'w').d || d); t.kind = f.kind; if (f.kind === 'day') { t.date = dt; delete t.week; } else { t.week = weekStartOf(dt); delete t.date; } }
       if (t.kind === 'day') delete t.week; else delete t.date;
       if (isNew) S.tasks.push(t);
     }, del: isNew ? null : () => { S.tasks.splice(S.tasks.indexOf(it), 1); } });
 }
 function monthForm(it, ym) {
-  const isNew = !it; it = it || { title: '', details: '', ym, yearGoalId: '' };
+  const isNew = !it; it = it || { title: '', details: '', ym };
   form({ title: isNew ? 'هدف جديد لشهر ' + mName(ym) : 'تعديل الهدف الشهري',
     fields: [
       { name: 'title', label: 'الهدف', value: it.title, req: true, ph: 'مثال: أخلص كورس التسويق' },
-      { name: 'details', label: 'خطة التنفيذ (اختياري)', type: 'textarea', value: it.details, ph: 'كيف بتحققه؟ قسّمه لخطوات…' },
-      { name: 'ym', label: 'الشهر', type: 'select', options: monthOpts(it.ym) },
-      { name: 'link', label: 'يخدم أي هدف سنوي؟', type: 'select', options: yearGoalOpts(it.yearGoalId) },
-      { name: 'rdate', label: 'موعد (اختياري) — مثلاً آخر موعد أو يوم التذكير', type: 'date', value: it.rDate || '', attrs: `min="${Y0}" max="${Y1}"` },
-      { name: 'time', label: 'الوقت (اختياري)', type: 'time', value: it.time || '' },
-      { name: 'remind', label: '🔔 ذكّرني بهذا الهدف في موعده', type: 'check', value: it.remind },
+      { name: 'details', label: 'خطة التنفيذ (اختياري)', type: 'textarea', value: it.details, ph: 'كيف بتحققه؟ — وتقدر تقسمه لخطوات بعد الحفظ' },
+      { name: 'w', label: 'متى؟ شهر كامل أو يوم محدد', type: 'when', allow: ['month', 'day'], value: it.rDate ? { k: 'day', d: it.rDate } : { k: 'month', m: it.ym } },
+      { name: 'time', label: 'الوقت (اختياري)', type: 'time', red: true, value: it.time || '' },
+      { name: 'remind', label: '🔔 ذكّرني بهذا الهدف', type: 'check', value: it.remind },
     ],
-    onSave: f => { const g = isNew ? { id: uid(), status: 'pending', reason: '' } : it; g.title = f.title.trim(); g.details = (f.details || '').trim(); g.ym = f.ym; g.yearGoalId = f.link;
-      g.rDate = f.rdate && inY(f.rdate) ? f.rdate : ''; g.remind = !!f.remind; g.time = f.time || (g.remind ? '09:00' : ''); delete g.notifiedAt; if (g.remind) askNotify(); if (isNew) S.monthGoals.push(g); },
+    onSave: f => { const g = isNew ? { id: uid(), status: 'pending', reason: '', subs: [] } : it, w = readWhen(f, 'w');
+      g.title = f.title.trim(); g.details = (f.details || '').trim(); g.ym = w.m; g.rDate = w.k === 'day' ? w.d : '';
+      g.remind = !!f.remind; g.time = f.time || (g.remind ? '09:00' : ''); delete g.notifiedAt; if (g.remind) askNotify(); if (isNew) S.monthGoals.push(g); V.ym = g.ym; },
     del: isNew ? null : () => { S.monthGoals.splice(S.monthGoals.indexOf(it), 1); S.tasks.forEach(t => { if (t.monthGoalId === it.id) t.monthGoalId = ''; }); } });
 }
 function yearForm(it, cat) {
-  const isNew = !it; it = it || { title: '', details: '', cat };
-  form({ title: isNew ? `هدف ${catOf(cat).n} لسنة ${Y}` : 'تعديل الهدف السنوي',
+  const isNew = !it; it = it || { title: '', details: '', cat: cat || '' };
+  form({ title: isNew ? `هدف جديد لسنة ${Y}` : 'تعديل الهدف السنوي',
     fields: [
       { name: 'title', label: 'الهدف', value: it.title, req: true, ph: 'مثال: أحصل على ترقية' },
       { name: 'details', label: 'ليش هذا الهدف مهم لي؟', type: 'textarea', value: it.details },
-      { name: 'cat', label: 'الجانب', type: 'select', options: CATS.map(c => `<option value="${c.k}" ${it.cat === c.k ? 'selected' : ''}>${c.i} ${c.n}</option>`).join('') },
+      ...((S.cats || []).length ? [{ name: 'cat', label: 'القسم', type: 'select', options: catOpts(it.cat) }] : []),
+      { name: 'w', label: 'متى تبي تحققه؟ (اختياري)', type: 'when', allow: ['none', 'month', 'day'], value: it.due || { k: 'none' } },
     ],
-    onSave: f => { const g = isNew ? { id: uid(), year: Y, status: 'pending', reason: '', reviews: {} } : it; g.title = f.title.trim(); g.details = (f.details || '').trim(); g.cat = f.cat; if (isNew) { S.yearGoals.push(g); V.cat = f.cat; } },
-    del: isNew ? null : () => { S.yearGoals.splice(S.yearGoals.indexOf(it), 1); S.monthGoals.forEach(g => { if (g.yearGoalId === it.id) g.yearGoalId = ''; }); } });
+    onSave: f => { const g = isNew ? { id: uid(), year: Y, status: 'pending', reason: '', reviews: {}, subs: [] } : it; g.title = f.title.trim(); g.details = (f.details || '').trim(); g.cat = f.cat || ''; g.due = readWhen(f, 'w');
+      if (isNew) { S.yearGoals.push(g); V.cat = g.cat; setTimeout(() => goalSheet('year', g.id), 350); } },
+    del: isNew ? null : () => { S.yearGoals.splice(S.yearGoals.indexOf(it), 1); } });
 }
 function habitForm(it) {
   const isNew = !it; it = it || { title: '', emoji: '✨' };
@@ -1050,41 +1194,71 @@ function noteForm(it, kind) {
     del: isNew ? null : () => { S.notes.splice(S.notes.indexOf(it), 1); } });
 }
 function habitMonth(h) {
-  const fym = FOCUS().slice(0, 7), n = daysInMonth(fym), off = (parse(fym + '-01').getDay() - S.profile.weekStart + 7) % 7, T = NOW();
+  const mi = mInfo(monthOf(FOCUS())), off = (parse(mi.from).getDay() - S.profile.weekStart + 7) % 7, T = NOW(), days = [];
+  for (let d = mi.from; d <= mi.to; d = addDays(d, 1)) days.push(d);
   const wds = [...Array(7)].map((_, i) => DAYS[(S.profile.weekStart + i) % 7].replace(/^ال/, '').slice(0, 3));
-  openSheet(`<h3>${h.emoji || '✨'} ${esc(h.title)}</h3><div class="small muted">${mName(fym)} ${Y} · التزام الشهر ${pct(habitStats(fym + '-01', fym + '-' + pad(n), h).rate)} · الهدف ${(h.target || 7) === 7 ? 'كل يوم' : h.target + ' في الأسبوع'}</div>
-    <div class="mgrid">${wds.map(w => `<div class="wd">${w}</div>`).join('')}${'<span></span>'.repeat(off)}${[...Array(n)].map((_, i) => { const d = fym + '-' + pad(i + 1); return `<button class="${h.log[d] ? 'on' : ''}" data-act="habitIn" data-id="${h.id}" data-d="${d}" ${d > T || !inY(d) ? 'disabled' : ''}>${i + 1}</button>`; }).join('')}</div>
+  openSheet(`<h3>${h.emoji || '✨'} ${esc(h.title)}</h3><div class="small muted">${mi.name} · التزام الشهر ${pct(habitStats(mi.from, mi.to, h).rate)} · الهدف ${(h.target || 7) === 7 ? 'كل يوم' : h.target + ' في الأسبوع'}</div>
+    <div class="mgrid">${wds.map(w => `<div class="wd">${w}</div>`).join('')}${'<span></span>'.repeat(off)}${days.map(d => `<button class="${h.log[d] ? 'on' : ''}" data-act="habitIn" data-id="${h.id}" data-d="${d}" ${d > T || !inY(d) ? 'disabled' : ''}>${dayNum(d)}</button>`).join('')}</div>
     <div class="menu" style="margin-top:16px"><button data-act="editHabit" data-id="${h.id}">✎ تعديل أو حذف العادة</button></div>
     <div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
 }
 
 function ideaForm(n) {
-  const first = n.title.split('\n')[0].slice(0, 120), f0 = FOCUS();
-  form({ title: '↗ تحويل الفكرة', sub: gt('[اختر|اختاري] وين تبي تحطها'), submit: 'تحويل',
+  const first = n.title.split('\n')[0].slice(0, 120);
+  form({ title: '↗ تحويل الفكرة', sub: gt('[اختر|اختاري] وش تصير ومتى'), submit: 'تحويل',
     fields: [
-      { name: 'to', label: 'تتحول إلى', type: 'select', toggle: true, options: `<option value="day">☀️ مهمة يومية</option><option value="week">🗓️ مهمة أسبوعية</option><option value="month">🎯 هدف شهري</option><option value="year">🏔️ هدف سنوي</option>` },
+      { name: 'to', label: 'تتحول إلى', type: 'select', options: `<option value="task">✅ مهمة</option><option value="goal">🎯 هدف</option>` },
       { name: 'title', label: 'العنوان', value: first, req: true },
-      { name: 'date', label: 'في أي يوم؟', type: 'date', value: f0, attrs: `min="${Y0}" max="${Y1}"`, when: 'day' },
-      { name: 'wdate', label: 'في أي أسبوع؟ (اختر أي يوم داخله)', type: 'date', value: f0, attrs: `min="${Y0}" max="${Y1}"`, when: 'week' },
-      { name: 'ym', label: 'في أي شهر؟', type: 'select', options: monthOpts(f0.slice(0, 7)), when: 'month' },
-      { name: 'cat', label: 'في أي جانب؟', type: 'select', options: CATS.map(c => `<option value="${c.k}">${c.i} ${c.n}</option>`).join(''), when: 'year' },
+      { name: 'w', label: 'في أي تاريخ؟ (اختياري)', type: 'when', allow: ['none', 'month', 'day'], value: { k: 'none' }, hint: 'بدون تاريخ ← تنضاف لأهداف السنة · شهر ← تنضاف لأهداف ذاك الشهر · يوم محدد ← تنحط في يومها' },
+      ...((S.cats || []).length ? [{ name: 'cat', label: 'القسم (لو صارت هدف سنوي)', type: 'select', options: catOpts('') }] : []),
     ],
     onSave: f => {
-      const t = f.title.trim(), base = { id: uid(), title: t, details: n.title, status: 'pending', reason: '' };
-      if (f.to === 'day') { const d = clampY(f.date || f0); S.tasks.push({ ...base, kind: 'day', date: d, monthGoalId: '' }); n.used = 'مهمة ' + shortDate(d); }
-      if (f.to === 'week') { const w = weekStartOf(clampY(f.wdate || f0)); S.tasks.push({ ...base, kind: 'week', week: w, monthGoalId: '' }); n.used = 'مهمة أسبوع ' + shortDate(w < Y0 ? Y0 : w); }
-      if (f.to === 'month') { S.monthGoals.push({ ...base, ym: f.ym, yearGoalId: '' }); n.used = 'هدف ' + mName(f.ym); }
-      if (f.to === 'year') { S.yearGoals.push({ ...base, year: Y, cat: f.cat, reviews: {} }); n.used = 'هدف سنوي ' + catOf(f.cat).n; }
+      const t = f.title.trim(), w = readWhen(f, 'w'), base = { id: uid(), title: t, details: n.title, status: 'pending', reason: '' };
+      if (w.k === 'none') { S.yearGoals.push({ ...base, year: Y, cat: f.cat || '', reviews: {}, subs: [], due: { k: 'none' } }); n.used = 'هدف سنوي'; }
+      else if (w.k === 'month') { S.monthGoals.push({ ...base, ym: w.m, subs: [] }); n.used = 'هدف ' + mName(w.m); }
+      else if (f.to === 'task') { S.tasks.push({ ...base, kind: 'day', date: w.d, monthGoalId: '' }); n.used = 'مهمة ' + shortDate(w.d); }
+      else { S.monthGoals.push({ ...base, ym: w.m, rDate: w.d, subs: [] }); n.used = 'هدف ' + shortDate(w.d); }
       setTimeout(() => toast('✓ تحولت إلى ' + n.used), 50);
     } });
+}
+
+/* ===== الأهداف: التقدم والخطوات ===== */
+function goalSheet(type, id) {
+  const g = find(type, id); if (!g) return; g.subs = g.subs || [];
+  const p = goalProgress(g), n = g.subs.length, dn = g.subs.filter(x => x.done).length;
+  openSheet(`<h3>${esc(g.title)}</h3><div class="small muted">${type === 'year' ? (dueLbl(g) ? '⏳ ' + dueLbl(g) : 'هدف سنوي') : 'هدف شهر ' + mName(g.ym)}</div>
+    <div class="gp"><div class="gpv">${p}%</div><div class="bar"><i style="width:${p}%"></i></div></div>
+    ${n ? `<div class="small muted">التقدم يتحسب تلقائي من الخطوات (${dn} من ${n})</div>`
+      : `<label class="fl">${gt('[حرّك|حرّكي] الشريط عشان [تحدد|تحددين] تقدمك')}</label><div class="rng"><input type="range" id="gpr" min="0" max="100" step="5" value="${p}" oninput="this.nextElementSibling.textContent=this.value+'%'"><output>${p}%</output></div>`}
+    <div class="bsec">🪜 خطوات صغيرة توصلك للهدف</div>
+    <div class="small muted" style="margin-bottom:8px">${gt('كل ما [تخلص|تخلصين] خطوة، يزيد تقدم الهدف تلقائياً')}</div>
+    <div class="list">${g.subs.map((x, i) => `<div class="it ${x.done ? 'done' : ''}"><button class="chk" data-act="subToggle" data-type="${type}" data-id="${id}" data-i="${i}">${x.done ? '✓' : ''}</button><div class="b"><div class="tt">${esc(x.t)}</div></div><button class="more" data-act="subDel" data-type="${type}" data-id="${id}" data-i="${i}" aria-label="حذف">🗑</button></div>`).join('')}</div>
+    <div class="quick"><input class="inp" id="subIn" placeholder="خطوة جديدة…"><button class="btn main" data-act="subAdd" data-type="${type}" data-id="${id}">＋</button></div>
+    <div class="sacts"><button class="btn" data-act="close">تم 👍</button></div>`);
+  const r = $('#gpr'); if (r) r.onchange = () => { g.progress = +r.value; save(); render(); };
+  const si = $('#subIn'); if (si) si.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ACTS.subAdd({ type, id }); } };
+}
+
+/* ===== أقسام الأهداف ===== */
+let catDraft = null;
+function readCats() { const fm = $('#catf'); if (!fm || !catDraft) return; catDraft.forEach((c, i) => { const a = fm.querySelector(`[name=i${i}]`), b = fm.querySelector(`[name=n${i}]`); if (a) c.i = a.value.trim() || '🎯'; if (b) c.n = b.value.trim() || c.n; }); }
+function openCats(keep) {
+  if (!keep) catDraft = (S.cats || []).map(c => ({ ...c }));
+  openSheet(`<h3>🗂️ أقسام الأهداف</h3><div class="small muted">${gt('[سمّ|سمّي] الأقسام بالطريقة اللي تناسبك، [زد|زيدي] أو [احذف|احذفي] — وتقدر[|ين] تخليها بدون أقسام نهائياً')}</div>
+    <form id="catf" style="margin-top:14px" onsubmit="return false">${catDraft.map((c, i) => `<div class="catrow"><input class="inp emo" name="i${i}" value="${esc(c.i)}" maxlength="4" aria-label="أيقونة"><input class="inp" name="n${i}" value="${esc(c.n)}" aria-label="اسم القسم"><button type="button" class="sbtn" data-act="catDel" data-i="${i}" aria-label="حذف">🗑</button></div>`).join('')
+      || `<div class="empty"><span class="e">🎯</span>بدون أقسام — كل أهدافك في قائمة وحدة</div>`}</form>
+    <button class="add-line" data-act="catAdd">＋ قسم جديد</button>
+    <div class="sacts"><button class="btn main" data-act="catSave">حفظ</button><button class="btn ghost" data-act="close">إلغاء</button></div>`);
 }
 
 /* ===== التذكيرات والملخص اليومي ===== */
 const stamp = d => ymd(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
 function remindAt(type, it) {
+  if (type === 'appt') { if (!it.remind || it.status === 'done') return null; let ds = it.date, tm = it.time, bf = +it.before || 0;
+    if (!ds) { if (!it.mk || !mInfo(it.mk)) return null; ds = mInfo(it.mk).from; tm = ''; }
+    if (!tm) { tm = '09:00'; bf = 0; } const d = parse(ds), [h, m] = tm.split(':').map(Number); d.setHours(h, m - bf); return stamp(d); }
   if (!it.remind || !it.time || (it.status && it.status !== 'pending')) return null;
-  if (type === 'appt') { const d = parse(it.date), [h, m] = it.time.split(':').map(Number); d.setHours(h, m - (+it.before || 0)); return stamp(d); }
-  const d = type === 'task' ? (it.kind === 'day' ? it.date : (it.rDate || (it.week < Y0 ? Y0 : it.week))) : (it.rDate || it.ym + '-01');
+  const d = type === 'task' ? (it.kind === 'day' ? it.date : (it.rDate || (it.week < Y0 ? Y0 : it.week))) : (it.rDate || (mInfo(it.ym) ? mInfo(it.ym).from : Y0));
   return d + 'T' + it.time;
 }
 function nowStamp() { const n = new Date(); return realToday() + 'T' + pad(n.getHours()) + ':' + pad(n.getMinutes()); }
@@ -1105,7 +1279,7 @@ function pushNote(title, body) {
 }
 let pendingRem = [];
 const remLine = x => x.type === 'appt'
-  ? `<div class="bl"><span class="tchip">📍 ${fmtT(x.it.time)}</span><span class="t">${esc(x.it.title)}<br><span class="small muted">${x.it.date === realToday() ? 'اليوم' : dateLabel(x.it.date)}${+x.it.before ? ' · ' + beforeLbl(x.it.before) : ''}</span></span><button class="btn sm" data-act="close">تمام</button></div>`
+  ? `<div class="bl"><span class="tchip">📍 ${x.it.time ? fmtT(x.it.time) : 'موعد'}</span><span class="t">${esc(x.it.title)}<br><span class="small muted">${apGroup(x.it)}</span></span><button class="btn sm" data-act="close">تمام</button></div>`
   : `<div class="bl"><span class="tchip">🕘 ${fmtT(x.it.time)}</span><span class="t">${esc(x.it.title)}</span><button class="btn sm main" data-act="remDone" data-type="${x.type}" data-id="${x.it.id}">✓ تم</button></div>`;
 function showReminders(list) {
   openSheet(`<h3>⏰ تذكير</h3><div class="small muted">${gt('لا [تنسى|تنسين]!')}</div><div style="margin-top:12px">${list.map(remLine).join('')}</div>
@@ -1114,24 +1288,24 @@ function showReminders(list) {
 function checkReminders() {
   if (!S || !S.profile.setup) return;
   const due = dueReminders(); if (!due.length) { save(); return; }
-  due.forEach(x => { x.it.notifiedAt = x.at; if (!S.settings.push) pushNote((x.type === 'appt' ? '📍 ' : '⏰ ') + x.it.title, (x.type === 'appt' ? 'موعدك ' : 'حان الوقت · ') + fmtT(x.it.time)); });
+  due.forEach(x => { x.it.notifiedAt = x.at; if (!S.settings.push) pushNote((x.type === 'appt' ? '📍 ' : '⏰ ') + x.it.title, (x.type === 'appt' ? 'موعدك ' + apGroup(x.it) + ' ' : 'حان الوقت · ') + fmtT(x.it.time || '')); });
   save();
   if (!$('#ov').classList.contains('hidden')) { pendingRem = pendingRem.concat(due); toast('⏰ تذكير: ' + due[0].it.title); return; }
   showReminders(due);
 }
 function openBrief() {
-  const T = NOW(), f = FOCUS(), p = perf(), ws = weekStartOf(f), fym = f.slice(0, 7), hour = new Date().getHours();
+  const T = NOW(), f = FOCUS(), p = perf(), ws = weekStartOf(f), fym = monthOf(f), hour = new Date().getHours();
   S.settings.lastBrief = realToday();
   const dueNow = dueReminders(); dueNow.forEach(x => x.it.notifiedAt = x.at); save();
-  const apT = yAppts().filter(a => a.date === f && a.status !== 'done').sort((a, b) => a.time.localeCompare(b.time));
+  const apT = yAppts().filter(a => a.date === f && a.status !== 'done').sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
   const dayT = sortItems(yTasks().filter(t => t.kind === 'day' && t.date === f && t.status === 'pending'));
   const wkT = yTasks().filter(t => t.kind === 'week' && t.week === ws && t.status === 'pending');
   const od = yTasks().filter(isLateTask), hb = S.habits.filter(h => !h.log[T]), mg = yMonth().filter(g => g.ym === fym && g.status === 'pending');
   openSheet(`<h3>${hour < 12 ? '☀️ صباح الخير' : '🌙 مساء الخير'}${S.profile.name ? ' يا ' + esc(S.profile.name) : ''}</h3>
-    <div class="small muted">${dateLabel(f)} · ${hijri(f)}</div>
+    <div class="small muted">${dateLabel(f)} · ${altDate(f)}</div>
     <div class="bq">${esc(quote(p.level))}</div>
     ${dueNow.length ? `<div class="bsec">⏰ تذكيرات حان وقتها</div>${dueNow.map(remLine).join('')}` : ''}
-    ${apT.length ? `<div class="bsec">📍 مواعيدك اليوم (${apT.length})</div>${apT.map(a => `<div class="bl"><span class="tchip">📍 ${fmtT(a.time)}</span><span class="t">${esc(a.title)}</span></div>`).join('')}` : ''}
+    ${apT.length ? `<div class="bsec">📍 مواعيدك اليوم (${apT.length})</div>${apT.map(a => `<div class="bl"><span class="tchip">📍 ${a.time ? fmtT(a.time) : 'اليوم'}</span><span class="t">${esc(a.title)}</span></div>`).join('')}` : ''}
     <div class="bsec">📋 مهامك اليوم (${dayT.length})</div>
     ${dayT.length ? dayT.slice(0, 6).map(t => `<div class="bl">${t.time ? `<span class="tchip">🕘 ${fmtT(t.time)}${t.remind ? ' 🔔' : ''}</span>` : ''}<span class="t">${t.star ? '⭐ ' : ''}${esc(t.title)}</span></div>`).join('') + (dayT.length > 6 ? `<div class="small muted">و${dayT.length - 6} مهام ثانية…</div>` : '')
       : `<div class="bl"><span class="t muted">${gt('ما فيه مهام اليوم — [خطط|خططي] يومك من «اليوم والأسبوع»')}</span></div>`}
@@ -1145,17 +1319,22 @@ function openBrief() {
 
 function apptForm(it, date) {
   const isNew = !it; it = it || { title: '', date: date || FOCUS(), time: '', before: 30, note: '', remind: true };
-  form({ title: isNew ? '📍 موعد جديد' : 'تعديل الموعد', sub: gt('[سجّل|سجّلي] الموعد ويوصلك تذكير قبله'),
+  const w0 = it.date ? { k: 'day', d: it.date } : it.mk ? { k: 'month', m: it.mk } : (isNew ? { k: 'day', d: date || FOCUS() } : { k: 'none' });
+  form({ title: isNew ? '📍 موعد جديد' : 'تعديل الموعد', sub: gt('[حدّد|حدّدي] اللي [تعرفه|تعرفينه] — اليوم كامل، أو الشهر بس، أو بدون تاريخ لين يتحدد'),
     fields: [
       { name: 'title', label: 'وش الموعد؟', value: it.title, req: true, ph: 'مثال: موعد المستشفى، اجتماع، مناسبة…' },
-      { name: 'date', label: 'اليوم', type: 'date', value: it.date, req: true, attrs: `min="${Y0}" max="${Y1}"` },
-      { name: 'time', label: 'الساعة', type: 'time', value: it.time, req: true },
-      { name: 'remind', label: '🔔 ذكّرني', type: 'check', value: it.remind },
-      { name: 'before', label: 'متى يوصلك التذكير؟', type: 'select', options: BEFORE.map(([m, n]) => `<option value="${m}" ${+it.before === m ? 'selected' : ''}>${n}</option>`).join('') },
+      { name: 'w', label: 'التاريخ', type: 'when', allow: ['day', 'month', 'none'], value: w0 },
+      { name: 'time', label: 'الساعة (اختياري — إذا ما تحددت خليها فاضية)', type: 'time', red: true, value: it.time },
+      { name: 'remind', label: '🔔 ذكّرني بالموعد (لازم تحديد يوم أو شهر)', type: 'check', value: it.remind },
+      { name: 'before', label: 'متى يوصلك التذكير؟ (إذا حددتي الساعة)', type: 'select', options: BEFORE.map(([m, n]) => `<option value="${m}" ${+it.before === m ? 'selected' : ''}>${n}</option>`).join('') },
       { name: 'note', label: 'ملاحظة (اختياري)', type: 'textarea', value: it.note, ph: 'المكان، أشياء تجهزها…' },
     ],
-    onSave: f => { const a = isNew ? { id: uid(), status: 'pending' } : it; a.title = f.title.trim(); a.date = clampY(f.date); a.time = f.time; a.remind = !!f.remind; a.before = +f.before || 0; a.note = (f.note || '').trim(); delete a.notifiedAt;
-      if (isNew) S.appts.push(a); if (a.remind) askNotify(); },
+    extra: `<div id="apErr" class="bl hidden" style="background:var(--bad-soft);color:var(--bad);margin-top:12px">⚠️<span class="t">${gt('عشان يوصلك تذكير لازم [تحدد|تحددين] يوم أو شهر للموعد — أو [شيل|شيلي] علامة «ذكّرني»')}</span></div>`,
+    onSave: f => { const a = isNew ? { id: uid(), status: 'pending' } : it, w = readWhen(f, 'w');
+      if (f.remind && w.k === 'none') { const wb = $('#sf .whenbox'); if (wb) { wb.style.borderColor = 'var(--bad)'; wb.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        const er = $('#apErr'); if (er) er.classList.remove('hidden'); return false; }
+      a.title = f.title.trim(); a.date = w.k === 'day' ? w.d : ''; a.mk = w.k === 'month' ? w.m : ''; a.time = f.time || ''; a.remind = !!f.remind; a.before = +f.before || 0; a.note = (f.note || '').trim(); delete a.notifiedAt;
+      if (isNew) S.appts.push(a); if (a.remind && (a.date || a.mk)) askNotify(); },
     del: isNew ? null : () => { S.appts.splice(S.appts.indexOf(it), 1); } });
 }
 function setStatus(type, id, st) {
@@ -1181,6 +1360,7 @@ function moreMenu(type, id) {
     if (phase() === 'in' && (it.kind === 'week' || it.date !== NOW()) && it.status === 'pending') o.push(['today', '↩ نقل لليوم']);
     if (it.kind === 'day' && it.status === 'pending' && it.date < Y1) o.push(['tomorrow', '⏭ تأجيل لليوم اللي بعده']);
   }
+  if (type === 'year' || type === 'month') o.unshift(['goal', '📈 التقدم والخطوات الصغيرة']);
   o.push(['edit', '✎ تعديل']);
   openSheet(`<h3>${esc(it.title)}</h3><div class="menu">${o.map(([k, n]) => `<button data-act="menu" data-k="${k}" data-type="${type}" data-id="${id}">${n}</button>`).join('')}
     <button class="red" data-act="menu" data-k="del" data-type="${type}" data-id="${id}">🗑 حذف</button></div>
@@ -1189,6 +1369,7 @@ function moreMenu(type, id) {
 function menuAction(k, type, id) {
   const it = find(type, id); closeSheet(); if (!it) return;
   if (['done', 'failed', 'pending'].includes(k)) return setStatus(type, id, k);
+  if (k === 'goal') return goalSheet(type, id);
   if (k === 'star') it.star = !it.star;
   if (k === 'today') { it.kind = 'day'; it.date = NOW(); delete it.week; toast('انتقلت لمهام اليوم'); }
   if (k === 'tomorrow') { it.date = addDays(it.date < NOW() && phase() === 'in' ? NOW() : it.date, 1); toast('تأجلت لـ ' + dateLabel(it.date)); }
@@ -1201,7 +1382,19 @@ function menuAction(k, type, id) {
 function openAlerts() {
   const A = alerts(); openAlerts.list = A;
   openSheet(`<h3>🔔 التنبيهات</h3><div style="margin-top:12px">${A.length ? A.map((a, i) => `<button class="alert ${a.lv}" data-act="alertGo" data-i="${i}"><span class="ic">${a.ic}</span><span>${esc(a.text)}</span></button>`).join('')
-    : `<div class="empty"><span class="e">🎉</span>ما فيه تنبيهات — ${gt('[أنت ماشي|أنتِ ماشية]')} صح!</div>`}</div><button class="btn block" style="margin-top:6px" data-act="guide">📋 متى تطلع كل التنبيهات والعبارات؟</button><div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+    : `<div class="empty"><span class="e">🎉</span>ما فيه تنبيهات — ${gt('[أنت ماشي|أنتِ ماشية]')} صح!</div>`}</div><div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+}
+function openWelcomeNotify() {
+  S.settings.askedPush = true; save();
+  const ios = isIOS() && !isStandalone();
+  openSheet(`<div style="text-align:center;font-size:46px;line-height:1.2;margin-top:4px">🔔</div>
+    <h3 style="text-align:center">${gt('[خلّ|خلّي] تذكيراتك توصلك')}</h3>
+    <div class="small muted" style="text-align:center;margin:4px 0 16px;line-height:1.8">${gt('عشان ما [تفوتك|تفوتك] مهمة ولا موعد، [فعّل|فعّلي] التنبيهات ويوصلك إشعار على جوالك في الوقت اللي [تحدده|تحددينه] — حتى لو الأجندة مقفلة')}</div>
+    <div class="bl">⏰<span class="t">تذكير بالمهام في وقتها</span></div>
+    <div class="bl">📍<span class="t">تنبيه قبل مواعيدك</span></div>
+    <div class="bl">🎯<span class="t">تذكير بأهدافك في موعدها</span></div>
+    ${ios ? `<div class="bl" style="background:var(--warn-soft)">📱<span class="t small">${gt('في الآيفون: [أضف|أضيفي] الأجندة للشاشة الرئيسية أول (زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»)، [افتحها|افتحيها] من الأيقونة، وبعدها [فعّل|فعّلي] التنبيهات من ⚙️ الإعدادات')}</span></div>` : ''}
+    <div class="sacts" style="flex-direction:column">${ios ? '' : `<button class="btn main block" data-act="enablePush">🔔 تفعيل التنبيهات</button>`}<button class="btn ghost block" data-act="close">${ios ? 'تمام' : 'لاحقاً'}</button></div>`);
 }
 function openIconHelp() {
   const th = S.settings.theme || 'blue', link = location.origin + location.pathname + '?theme=' + th;
@@ -1250,6 +1443,7 @@ function openSettings(welcome) {
     fields: [
       { name: 'name', label: 'اسمك', value: p.name, ph: 'يظهر في الترحيب' },
       { name: 'gender', label: 'صيغة المخاطبة', type: 'select', options: `<option value="f" ${p.gender !== 'm' ? 'selected' : ''}>مؤنث</option><option value="m" ${p.gender === 'm' ? 'selected' : ''}>مذكر</option>` },
+      { name: 'cal', label: 'التقويم المستخدم في الأجندة', type: 'select', options: `<option value="g" ${calMode() === 'g' ? 'selected' : ''}>ميلادي (يناير، فبراير…)</option>${HN ? `<option value="h" ${calMode() === 'h' ? 'selected' : ''}>هجري (رجب، شعبان…)</option>` : ''}` },
       { name: 'weekStart', label: 'بداية الأسبوع', type: 'select', options: [0, 6, 1].map(d => `<option value="${d}" ${+p.weekStart === d ? 'selected' : ''}>${DAYS[d]}</option>`).join('') },
       { name: 'theme', label: 'لون الأجندة', type: 'theme', value: S.settings.theme || 'blue' },
       ...(welcome ? [] : [{ name: 'brief', label: '☀️ ملخص المهام أول ما أفتح التطبيق (مرة باليوم)', type: 'check', value: S.settings.brief !== false },
@@ -1262,12 +1456,14 @@ function openSettings(welcome) {
       <button type="button" class="btn sm danger" data-act="reset">مسح كل البيانات</button></div>
       <label class="fl">الإشعارات</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${PUSH ? '<button type="button" class="btn sm" data-act="notifyPanel">🔔 إعداد الإشعارات</button>' : ''}</div>
-      <button type="button" class="btn block" style="margin-top:14px" data-act="guide">📋 دليل العبارات التحفيزية والتنبيهات</button>`,
+      ${copyLine()}`,
     onSave: f => {
       const ws = +f.weekStart, ch = ws !== +p.weekStart;
       Object.assign(p, { name: f.name.trim(), gender: f.gender, weekStart: ws, setup: true });
       S.settings.theme = f.theme || 'blue'; S.settings.themeSet = true; applyTheme(S.settings.theme);
       if (!welcome) S.settings.brief = !!f.brief;
+      if (f.cal && f.cal !== calMode()) switchCal(f.cal);
+      if (welcome && PUSH) setTimeout(() => openWelcomeNotify(), 350);
       if (ch) S.tasks.forEach(t => { if (t.kind === 'week') t.week = weekStartOf(t.week); });
       if (!welcome) {
         if (CONFIG.ALLOW_PREVIEW) S.settings.preview = f.preview && inY(f.preview) ? f.preview : '';
@@ -1316,6 +1512,14 @@ const ACTS = {
   iconHelp: () => openIconHelp(),
   copyLink: d => { const t = d.link; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('✓ انسخ الرابط'), () => prompt('انسخي الرابط:', t)); },
   addAppt: d => apptForm(null, d.date),
+  goal: d => goalSheet(d.type, d.id),
+  subAdd: d => { const g = find(d.type, d.id), i = $('#subIn'), t = i && i.value.trim(); if (!g || !t) return; (g.subs = g.subs || []).push({ t, done: false }); save(); render(); goalSheet(d.type, d.id); setTimeout(() => { const x = $('#subIn'); if (x && innerWidth > 760) x.focus(); }, 50); },
+  subToggle: d => { const g = find(d.type, d.id), x = g && g.subs[+d.i]; if (!x) return; x.done = !x.done; if (x.done) { bump(); if (g.subs.every(z => z.done)) { confetti(); toast(gt('كل الخطوات خلصت! 🎉 [علّم|علّمي] الهدف كمنجز')); } else toast('خطوة للأمام 🚀'); } save(); render(); goalSheet(d.type, d.id); },
+  subDel: d => { const g = find(d.type, d.id); if (!g) return; g.subs.splice(+d.i, 1); save(); render(); goalSheet(d.type, d.id); },
+  cats: () => openCats(),
+  catAdd: () => { readCats(); const pl = CAT_PALETTE[catDraft.length % CAT_PALETTE.length]; catDraft.push({ k: 'c' + uid(), n: 'قسم جديد', i: '⭐', c: pl[0], bg: pl[1] }); openCats(true); setTimeout(() => { const ins = document.querySelectorAll('#catf input[name^=n]'); const l = ins[ins.length - 1]; if (l) { l.focus(); l.select(); } }, 60); },
+  catDel: d => { readCats(); const c = catDraft[+d.i], n = yYear().filter(g => g.cat === c.k).length; if (n && !confirm(`فيه ${n} أهداف في «${c.n}» — بتنتقل لـ «عام». متأكد؟`)) return; catDraft.splice(+d.i, 1); openCats(true); },
+  catSave: () => { readCats(); S.cats = catDraft; S.yearGoals.forEach(g => { if (g.cat && !S.cats.find(c => c.k === g.cat)) g.cat = ''; }); V.cat = (S.cats[0] || {}).k || ''; catDraft = null; save(); closeSheet(); render(); toast('✓ تم حفظ الأقسام'); },
   pickRev: d => { V.revYM = d.ym; V.openReview = true; render(); },
   backToday: () => { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); render(); },
   remDone: d => { closeSheet(); setStatus(d.type, d.id, 'done'); },
@@ -1334,7 +1538,7 @@ function toggleHabit(id, d) {
   save(); render();
 }
 const FORMS = {
-  review(f, fd) { const g = find('year', f.dataset.id); g.reviews = g.reviews || {}; g.reviews[f.dataset.ym] = { progress: +fd.get('progress'), effort: fd.get('effort') || '', note: (fd.get('note') || '').trim() }; bump(); V.openReview = true; save(); render(); toast('تم حفظ المتابعة ✓'); },
+  review(f, fd) { const g = find('year', f.dataset.id); g.reviews = g.reviews || {}; g.reviews[f.dataset.ym] = { progress: +fd.get('progress'), effort: fd.get('effort') || '', note: (fd.get('note') || '').trim() }; if (!(g.subs && g.subs.length)) g.progress = +fd.get('progress'); bump(); V.openReview = true; save(); render(); toast('تم حفظ المتابعة ✓'); },
 };
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACTS[el.dataset.act]; if (f) f(el.dataset, el); });
 document.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); FORMS[f.dataset.form](f, new FormData(f)); });
@@ -1356,7 +1560,7 @@ Auth.start(() => {
   $('#app').classList.remove('hidden');
   if (CONFIG.TRIAL_MODE) $('#trialTag').classList.remove('hidden');
   render();
-  const fym = FOCUS().slice(0, 7);
+  const fym = monthOf(FOCUS());
   if (phase() === 'in' && S.settings.lastYM !== fym) setTimeout(() => { S.settings.lastYM = fym; save(); }, 0);
   if (!S.settings.lastYM) S.settings.lastYM = phase() === 'in' ? fym : 'pre';
   save();
