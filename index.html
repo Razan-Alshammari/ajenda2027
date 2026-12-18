@@ -540,24 +540,34 @@ async function testPush() {
 }
 function pushItems() {
   const now = Date.now(), lim = now + 62 * 864e5, out = [], icon = 'icon.png';
+  const toMs = (d, t) => { const x = parse(d), [h, m] = t.split(':').map(Number); x.setHours(h, m, 0, 0); return x.getTime(); };
+  const add = (k, ms, title, body) => { if (ms >= now - 30000 && ms <= lim) out.push({ k, at: ms, icon, title, body }); };
   [['task', S.tasks], ['month', S.monthGoals], ['appt', S.appts]].forEach(([type, arr]) => (arr || []).forEach(it => {
+    if (!it.remind || !it.time || (it.status && it.status !== 'pending')) return;
+    if (type === 'appt') {
+      const ev = toMs(it.date, it.time), bf = +it.before || 0;
+      if (bf) add('appt:' + it.id + ':b', ev - bf * 60000, '📍 ' + it.title, `موعدك ${({ 15: 'بعد ربع ساعة', 30: 'بعد نص ساعة', 60: 'بعد ساعة', 120: 'بعد ساعتين', 1440: 'بكرة' })[bf] || 'قريب'} · الساعة ${fmtT(it.time)}`);
+      add('appt:' + it.id, ev, '📍 ' + it.title, `حان وقت موعدك · ${fmtT(it.time)}`);
+      return;
+    }
     const at = remindAt(type, it); if (!at) return;
-    const [d, t] = at.split('T'), dt = parse(d), [h, m] = t.split(':').map(Number); dt.setHours(h, m, 0, 0);
-    const ms = dt.getTime(); if (ms < now - 30000 || ms > lim) return;
-    out.push({ k: type + ':' + it.id, at: ms, icon, title: (type === 'appt' ? '📍 ' : type === 'month' ? '🎯 ' : '⏰ ') + it.title,
-      body: type === 'appt' ? `موعدك ${it.date === d ? 'اليوم' : dateLabel(it.date)} الساعة ${fmtT(it.time)}` : `حان الوقت · ${fmtT(it.time)}` });
+    const [d, t] = at.split('T');
+    add(type + ':' + it.id, toMs(d, t), (type === 'month' ? '🎯 ' : '⏰ ') + it.title, `حان الوقت · ${fmtT(it.time)}`);
   }));
   return out.sort((a, b) => a.at - b.at).slice(0, 300);
 }
 let lastSync = '', syncT = null;
+function sendSync() {
+  if (!PUSH || !S || !S.settings.push) return;
+  const body = JSON.stringify({ device: deviceId(), items: pushItems() }); if (body === lastSync) return;
+  try { fetch(PUSH + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).then(r => { if (r.ok) lastSync = body; }).catch(() => {}); } catch (e) {}
+}
 function syncPush(now) {
   if (!PUSH || !S || !S.settings.push) return;
-  clearTimeout(syncT);
-  syncT = setTimeout(async () => {
-    const body = JSON.stringify({ device: deviceId(), items: pushItems() }); if (body === lastSync) return;
-    try { const r = await fetch(PUSH + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); if (r.ok) lastSync = body; } catch (e) {}
-  }, now ? 50 : 1500);
+  clearTimeout(syncT); syncT = setTimeout(sendSync, now ? 10 : 250);
 }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(syncT); sendSync(); } });
+window.addEventListener('pagehide', () => { clearTimeout(syncT); sendSync(); });
 function openNotify() {
   const on = S.settings.push && pushSupported() && Notification.permission === 'granted';
   openSheet(`<h3>🔔 الإشعارات</h3><div class="small muted">تذكيرات المهام والمواعيد توصلك على الجوال حتى لو الأجندة مقفلة</div>
