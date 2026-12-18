@@ -7,8 +7,8 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'أجندة', {
     body: d.body || 'عندك تذكير',
-    icon: d.icon || 'icon-blue.png',
-    badge: d.icon || 'icon-blue.png',
+    icon: d.icon || 'icon.png',
+    badge: d.icon || 'icon.png',
     tag: d.tag || undefined,
     dir: 'rtl', lang: 'ar',
     data: { url: './' },

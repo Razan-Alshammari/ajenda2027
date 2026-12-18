@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#1F4E89">
 <meta name="description" content="خطط أهدافك لسنة 2027 وتابع إنجازك يوم بيوم">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-blue.png" id="appleIcon">
-<link rel="icon" type="image/png" href="icon-blue.png" id="favIcon">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="أجندة">
@@ -142,7 +142,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .ap .ab .tt{font-weight:600}
 .ap.done{opacity:.55}.ap.done .tt{text-decoration:line-through}
 .dgrp{font-size:13px;font-weight:700;color:var(--muted);margin:14px 2px 8px}
-.logo-svg{width:46px;height:46px;border-radius:14px;box-shadow:0 4px 12px rgba(16,24,40,.18);display:block}
+.logo-svg{width:46px;height:46px;border-radius:14px;box-shadow:0 2px 10px rgba(16,24,40,.12);border:1px solid var(--line);display:block;background:#fff}
 
 /* ===== Items ===== */
 .list{display:flex;flex-direction:column;gap:8px}
@@ -340,7 +340,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <!-- شاشة الدخول (النسخة النهائية فقط) -->
 <div id="login" class="login hidden">
   <div class="card">
-    <div class="brand" style="margin-bottom:16px"><img src="icon-192.png" alt=""><span class="app-name"></span></div>
+    <div class="brand" style="margin-bottom:16px"><img src="icon.png" alt=""><span class="app-name"></span></div>
     <h3 style="font-size:22px">تسجيل الدخول</h3>
     <p class="muted small">أدخل رقم طلبك من المتجر وكلمة المرور.</p>
     <form id="loginForm">
@@ -355,7 +355,7 @@ textarea.inp{min-height:90px;resize:vertical}
 
 <div id="app" class="hidden">
   <header class="top"><div class="wrap">
-    <div class="brand" data-act="go" data-v="plan" style="cursor:pointer"><svg class="logo-svg" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--primary2)"/></linearGradient></defs><rect width="512" height="512" rx="110" fill="url(#lg)"/><rect x="126" y="132" width="260" height="280" rx="40" fill="#fff"/><path d="M126 172a40 40 0 0 1 40-40h180a40 40 0 0 1 40 40v42H126z" fill="#C9A45C"/><rect x="186" y="102" width="22" height="66" rx="11" fill="#fff" stroke="var(--primary)" stroke-width="6"/><rect x="304" y="102" width="22" height="66" rx="11" fill="#fff" stroke="var(--primary)" stroke-width="6"/><path d="M192 312l42 42 88-94" fill="none" stroke="var(--primary)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="app-name"></span></div>
+    <div class="brand" data-act="go" data-v="plan" style="cursor:pointer"><img class="logo-svg" src="icon.png" alt=""><span class="app-name"></span></div>
     <span id="trialTag" class="trial hidden">تجريبية</span>
     <div class="sp"></div>
     <button class="ibtn" data-act="alerts" aria-label="التنبيهات">🔔<span id="bellBadge" class="badge hidden"></span></button>
@@ -379,7 +379,7 @@ const CONFIG = {
   ALLOW_PREVIEW: true,         // يسمح بـ«وضع المعاينة» من الإعدادات لتجربة أي تاريخ من 2027 (اجعليها false قبل البيع)
   STORE_URL: 'https://your-store.example',
   VERIFY_URL: '',              // (النسخة النهائية) رابط الخادم الذي يتحقق من رقم الطلب
-  PUSH_URL: '',                // رابط خادم الإشعارات (Cloudflare Worker) — مثال: 'https://ajenda-push.xxxx.workers.dev'
+  PUSH_URL: 'https://ajenda-push.edaa-analytics1.workers.dev',                // رابط خادم الإشعارات (Cloudflare Worker) — مثال: 'https://ajenda-push.xxxx.workers.dev'
 };
 
 /* ========================= ثوابت ========================= */
@@ -401,7 +401,6 @@ function applyTheme(k) {
   const t = THEMES[k] || THEMES.blue, r = document.documentElement.style;
   r.setProperty('--primary', t.p); r.setProperty('--primary2', t.p2); r.setProperty('--primary-soft', t.soft); r.setProperty('--bg', t.bg); r.setProperty('--soft', t.bg);
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.p;
-  const kk = THEMES[k] ? k : 'blue'; ['appleIcon', 'favIcon'].forEach(id => { const l = document.getElementById(id); if (l) l.href = 'icon-' + kk + '.png'; });
 }
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -537,10 +536,10 @@ async function enablePush() {
   } catch (e) { alert('ما قدرنا نفعّل الإشعارات. تأكدي من رابط الخادم وإن الجوال متصل بالإنترنت.'); }
 }
 async function testPush() {
-  try { const r = await fetch(PUSH + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId(), icon: 'icon-' + (S.settings.theme || 'blue') + '.png' }) }); toast(r.ok ? '📨 انرسل — بيوصلك خلال ثواني' : 'الجهاز مو مسجّل، فعّلي الإشعارات من جديد'); } catch (e) { toast('تعذّر الاتصال بالخادم'); }
+  try { const r = await fetch(PUSH + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId(), icon: 'icon.png' }) }); toast(r.ok ? '📨 انرسل — بيوصلك خلال ثواني' : 'الجهاز مو مسجّل، فعّلي الإشعارات من جديد'); } catch (e) { toast('تعذّر الاتصال بالخادم'); }
 }
 function pushItems() {
-  const now = Date.now(), lim = now + 62 * 864e5, out = [], icon = 'icon-' + (S.settings.theme || 'blue') + '.png';
+  const now = Date.now(), lim = now + 62 * 864e5, out = [], icon = 'icon.png';
   [['task', S.tasks], ['month', S.monthGoals], ['appt', S.appts]].forEach(([type, arr]) => (arr || []).forEach(it => {
     const at = remindAt(type, it); if (!at) return;
     const [d, t] = at.split('T'), dt = parse(d), [h, m] = t.split(':').map(Number); dt.setHours(h, m, 0, 0);
@@ -651,7 +650,7 @@ function alerts() {
 function browserNotify() {
   if (!S.settings.notify || !('Notification' in window) || Notification.permission !== 'granted' || S.settings.lastNotified === realToday()) return;
   const A = alerts(); if (!A.length) return;
-  try { new Notification(CONFIG.APP_NAME, { body: A.slice(0, 3).map(a => a.text).join('\n'), icon: 'icon-192.png' }); S.settings.lastNotified = realToday(); save(); } catch (e) {}
+  try { new Notification(CONFIG.APP_NAME, { body: A.slice(0, 3).map(a => a.text).join('\n'), icon: 'icon.png' }); S.settings.lastNotified = realToday(); save(); } catch (e) {}
 }
 
 /* ========================= عناصر مشتركة ========================= */
@@ -1090,8 +1089,8 @@ function dueReminders() {
 }
 function pushNote(title, body) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  try { new Notification(title, { body, icon: 'icon-192.png' }); } catch (e) {
-    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification(title, { body, icon: 'icon-192.png' })).catch(() => {});
+  try { new Notification(title, { body, icon: 'icon.png' }); } catch (e) {
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification(title, { body, icon: 'icon.png' })).catch(() => {});
   }
 }
 let pendingRem = [];
@@ -1251,13 +1250,12 @@ function openSettings(welcome) {
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="export">⬇ تصدير بياناتي</button>
       <label class="btn sm" style="cursor:pointer">⬆ استيراد<input type="file" accept=".json,application/json" id="imp" hidden></label>
       <button type="button" class="btn sm danger" data-act="reset">مسح كل البيانات</button></div>
-      <label class="fl">الإشعارات وأيقونة التطبيق</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${PUSH ? '<button type="button" class="btn sm" data-act="notifyPanel">🔔 إعداد الإشعارات</button>' : ''}<button type="button" class="btn sm" data-act="iconHelp">🎨 تغيير لون أيقونة التطبيق</button></div>
+      <label class="fl">الإشعارات</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${PUSH ? '<button type="button" class="btn sm" data-act="notifyPanel">🔔 إعداد الإشعارات</button>' : ''}</div>
       <button type="button" class="btn block" style="margin-top:14px" data-act="guide">📋 دليل العبارات التحفيزية والتنبيهات</button>`,
     onSave: f => {
       const ws = +f.weekStart, ch = ws !== +p.weekStart;
       Object.assign(p, { name: f.name.trim(), gender: f.gender, weekStart: ws, setup: true });
-      if (f.theme && f.theme !== S.settings.theme && p.setup && !welcome) setTimeout(() => openIconHelp(), 300);
       S.settings.theme = f.theme || 'blue'; S.settings.themeSet = true; applyTheme(S.settings.theme);
       if (!welcome) S.settings.brief = !!f.brief;
       if (ch) S.tasks.forEach(t => { if (t.kind === 'week') t.week = weekStartOf(t.week); });

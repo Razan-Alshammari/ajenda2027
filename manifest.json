@@ -7,10 +7,10 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#F4F6FA",
-  "theme_color": "#1F4E89",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "icon-blue.png",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
