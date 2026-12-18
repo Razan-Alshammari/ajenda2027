@@ -121,7 +121,7 @@ main.wrap{padding-top:6px;padding-bottom:calc(130px + env(safe-area-inset-bottom
 .tile .tb i{display:block;height:100%;background:#fff;border-radius:99px}
 
 /* ===== Plan tabs ===== */
-.ptabs{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 10px;margin-bottom:6px;background:var(--bg)}
+.ptabs{position:sticky;top:calc(72px + env(safe-area-inset-top));z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0 10px;margin-bottom:6px;background:var(--bg)}
 .pt{border:0;border-radius:18px;padding:9px 3px;min-width:0;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .15s}
 .pt:active{transform:scale(.96)}
 .pt .pi{font-size:20px;line-height:1.2}
@@ -379,6 +379,7 @@ const CONFIG = {
   ALLOW_PREVIEW: true,         // يسمح بـ«وضع المعاينة» من الإعدادات لتجربة أي تاريخ من 2027 (اجعليها false قبل البيع)
   STORE_URL: 'https://your-store.example',
   VERIFY_URL: '',              // (النسخة النهائية) رابط الخادم الذي يتحقق من رقم الطلب
+  PUSH_URL: '',                // رابط خادم الإشعارات (Cloudflare Worker) — مثال: 'https://ajenda-push.xxxx.workers.dev'
 };
 
 /* ========================= ثوابت ========================= */
@@ -510,7 +511,65 @@ function load() {
   S = s ? { ...d, ...s, profile: { ...d.profile, ...s.profile }, settings: { ...d.settings, ...s.settings } } : d;
   S.mood = S.mood || {}; S.appts = S.appts || [];
 }
-function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY(), JSON.stringify(S)); } catch (e) {} if (S.settings.push) syncPush(); }
+
+/* ===== إشعارات حقيقية (Web Push) ===== */
+const PUSH = String(CONFIG.PUSH_URL || '').replace(/\/$/, '');
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64ToU8 = x => { x = x.replace(/-/g, '+').replace(/_/g, '/'); x += '='.repeat((4 - x.length % 4) % 4); return Uint8Array.from(atob(x), c => c.charCodeAt(0)); };
+const deviceId = () => S.settings.device || (S.settings.device = uid() + uid());
+async function enablePush() {
+  if (!PUSH) { alert('الإشعارات تحتاج ربط خادم الإشعارات أول (PUSH_URL في الكود) — شوفي «دليل الإشعارات».'); return; }
+  if (!pushSupported()) { alert(isIOS() && !isStandalone() ? 'في الآيفون: افتحي الأجندة من أيقونتها في الشاشة الرئيسية، وبعدها فعّلي الإشعارات من الإعدادات.' : 'المتصفح هذا ما يدعم الإشعارات.'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { toast('ما تم السماح بالإشعارات — تقدرين تسمحين لها من إعدادات الجوال'); return; }
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const key = await (await fetch(PUSH + '/vapid')).text();
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
+    const r = await fetch(PUSH + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId(), sub: sub.toJSON() }) });
+    if (!r.ok) throw new Error('subscribe');
+    S.settings.push = true; S.settings.notify = true; lastSync = ''; save(); syncPush(true);
+    closeSheet(); toast('🔔 تم تفعيل الإشعارات'); render();
+  } catch (e) { alert('ما قدرنا نفعّل الإشعارات. تأكدي من رابط الخادم وإن الجوال متصل بالإنترنت.'); }
+}
+async function testPush() {
+  try { const r = await fetch(PUSH + '/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId(), icon: 'icon-' + (S.settings.theme || 'blue') + '.png' }) }); toast(r.ok ? '📨 انرسل — بيوصلك خلال ثواني' : 'الجهاز مو مسجّل، فعّلي الإشعارات من جديد'); } catch (e) { toast('تعذّر الاتصال بالخادم'); }
+}
+function pushItems() {
+  const now = Date.now(), lim = now + 62 * 864e5, out = [], icon = 'icon-' + (S.settings.theme || 'blue') + '.png';
+  [['task', S.tasks], ['month', S.monthGoals], ['appt', S.appts]].forEach(([type, arr]) => (arr || []).forEach(it => {
+    const at = remindAt(type, it); if (!at) return;
+    const [d, t] = at.split('T'), dt = parse(d), [h, m] = t.split(':').map(Number); dt.setHours(h, m, 0, 0);
+    const ms = dt.getTime(); if (ms < now - 30000 || ms > lim) return;
+    out.push({ k: type + ':' + it.id, at: ms, icon, title: (type === 'appt' ? '📍 ' : type === 'month' ? '🎯 ' : '⏰ ') + it.title,
+      body: type === 'appt' ? `موعدك ${it.date === d ? 'اليوم' : dateLabel(it.date)} الساعة ${fmtT(it.time)}` : `حان الوقت · ${fmtT(it.time)}` });
+  }));
+  return out.sort((a, b) => a.at - b.at).slice(0, 300);
+}
+let lastSync = '', syncT = null;
+function syncPush(now) {
+  if (!PUSH || !S || !S.settings.push) return;
+  clearTimeout(syncT);
+  syncT = setTimeout(async () => {
+    const body = JSON.stringify({ device: deviceId(), items: pushItems() }); if (body === lastSync) return;
+    try { const r = await fetch(PUSH + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); if (r.ok) lastSync = body; } catch (e) {}
+  }, now ? 50 : 1500);
+}
+function openNotify() {
+  const on = S.settings.push && pushSupported() && Notification.permission === 'granted';
+  openSheet(`<h3>🔔 الإشعارات</h3><div class="small muted">تذكيرات المهام والمواعيد توصلك على الجوال حتى لو الأجندة مقفلة</div>
+    <div class="bl" style="margin-top:14px;background:${on ? 'var(--good-soft)' : 'var(--warn-soft)'}"><span>${on ? '✅' : '⚠️'}</span><span class="t">${on ? 'الإشعارات مفعّلة على هذا الجهاز' : 'الإشعارات غير مفعّلة'}</span></div>
+    ${!PUSH ? `<div class="small muted" style="margin:8px 2px">ℹ️ للمطوّر: لازم يتعبّى رابط خادم الإشعارات PUSH_URL في الكود.</div>` : ''}
+    ${isIOS() && !isStandalone() ? `<div class="bl"><span>📱</span><span class="t small">في الآيفون الإشعارات تشتغل بس لما تفتحين الأجندة من أيقونتها في الشاشة الرئيسية (iOS 16.4 أو أحدث).</span></div>` : ''}
+    <div class="sacts" style="flex-direction:column">
+      <button class="btn main block" data-act="enablePush">${on ? '↻ إعادة التفعيل' : '🔔 تفعيل الإشعارات'}</button>
+      ${on ? `<button class="btn block" data-act="testPush">📨 أرسل إشعار تجريبي</button>` : ''}
+      <button class="btn ghost block" data-act="close">إغلاق</button></div>`);
+}
 const COL = { task: 'tasks', month: 'monthGoals', year: 'yearGoals', habit: 'habits', note: 'notes', appt: 'appts' };
 const yAppts = () => S.appts.filter(a => inY(a.date));
 const BEFORE = [[0, 'في نفس الوقت'], [15, 'قبلها بربع ساعة'], [30, 'قبلها بنص ساعة'], [60, 'قبلها بساعة'], [120, 'قبلها بساعتين'], [1440, 'قبلها بيوم']];
@@ -648,10 +707,8 @@ function vPlan() {
   let banner = '';
   if (ph === 'in' && S.settings.lastYM && S.settings.lastYM !== fym && !S.settings.dismissed['m' + fym])
     banner = `<div class="banner"><span style="font-size:24px">🎉</span><div class="t"><b>بدأ شهر ${mName(fym)}!</b><br>${mg.length ? `انفتحت لك ${mg.length} من أهدافك المخطط لها` : gt('[خطط|خططي] أهداف هذا الشهر الحين')}</div><button class="btn sm main" data-act="go" data-v="month">افتح</button><button class="btn sm ghost" data-act="dismiss" data-k="m${fym}">✕</button></div>`;
-  const upA = yAppts().filter(x => x.status !== 'done' && x.date >= T).length;
   const tabs = [
     ['days', '☀️', 'اليوم والأسبوع', ph === 'before' ? '1 يناير' : `${dd(dayT)}/${dayT.length}`],
-    ['appts', '📍', 'مواعيدي', upA ? upA + ' قادمة' : 'لا يوجد'],
     ['month', '🎯', 'أهداف الشهر', mName(fym)],
     ['year', '🏔️', 'أهداف السنة', pct(ya)],
   ];
@@ -665,7 +722,7 @@ function vPlan() {
     <div class="hfoot"><span class="lvl">${ph === 'before' ? '🗓️ وضع التخطيط' : LEVELS[p.level].i + ' ' + LEVELS[p.level].n}</span>${p.r7 != null ? `<span class="lvl">📈 إنجاز آخر 7 أيام ${p.r7}%${p.rp != null && p.r7 !== p.rp ? (p.r7 > p.rp ? ' ↑' : ' ↓') : ''}</span>` : ''}</div>
   </section>
   <div class="ptabs">${tabs.map(([k, i, n, st]) => `<button class="pt ${V.tab === k ? 'on' : ''}" data-act="go" data-v="${k}"><span class="pi">${i}</span><b>${n}</b><small>${st}</small></button>`).join('')}</div>
-  <div class="pbody">${({ days: vDays, appts: vAppts, month: vMonth, year: vYear })[V.tab]()}</div>`;
+  <div class="pbody">${({ days: vDays, month: vMonth, year: vYear })[V.tab]()}</div>`;
 }
 
 /* ========================= اليوم والأسبوع ========================= */
@@ -688,7 +745,7 @@ function vDays() {
   <div class="hstrip">${days.map(d => { const ts = yTasks().filter(t => t.kind === 'day' && t.date === d), k = ts.filter(t => t.status === 'done').length;
     return `<button class="dchip ${d === sel ? 'on' : ''} ${d === T ? 'today' : ''}" data-act="pickDay" data-d="${d}" ${inY(d) ? '' : 'disabled'}>
       <div class="dn">${shortDay(d)}</div><div class="dd">${parse(d).getDate()}</div><div class="dh">${hDay(d)}</div><div class="dp"><i style="width:${ts.length ? k / ts.length * 100 : 0}%"></i></div></button>`; }).join('')}</div>
-  ${(() => { const ap = yAppts().filter(x => x.date === sel).sort((a, b) => a.time.localeCompare(b.time)); return ap.length ? `<div class="card"><div class="card-h"><h3>📍 مواعيد ${isToday ? 'اليوم' : 'هذا اليوم'}</h3><span class="cnt">${ap.length}</span></div>${ap.map(apRow).join('')}</div>` : ''; })()}
+  ${apSection(yAppts().filter(x => x.date === sel), 'مواعيد ' + (isToday ? 'اليوم' : shortDay(sel)), sel, 'ما فيه مواعيد في هذا اليوم', false)}
   <div class="card"><div class="card-h"><div><h3>${isToday ? 'مهام اليوم' : dateLabel(sel)}</h3><div class="small muted">${isToday ? dateLabel(sel) + ' · ' : ''}${hijri(sel)}</div></div>
       ${!isToday && ph === 'in' ? `<button class="today-btn" style="margin-inline-start:auto" data-act="backToday">↩ اليوم</button>` : `<span class="cnt">${done} من ${dayT.length}</span>`}</div>
     <div class="bar" style="margin-bottom:14px"><i style="width:${dayT.length ? done / dayT.length * 100 : 0}%"></i></div>
@@ -714,16 +771,11 @@ function apRow(a) {
     <div class="mt small muted" style="margin-top:4px">${a.remind ? '🔔 ' + beforeLbl(a.before) : '🔕 بدون تذكير'}</div></div>
     <button class="more" data-act="more" data-type="appt" data-id="${a.id}" aria-label="خيارات">⋯</button></div>`;
 }
-function vAppts() {
-  const T = NOW(), list = yAppts().slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const up = list.filter(a => a.date >= T && a.status !== 'done'), past = list.filter(a => a.date < T || a.status === 'done').reverse();
-  const grp = {}; up.forEach(a => (grp[a.date] = grp[a.date] || []).push(a));
-  const dl = d => d === T ? 'اليوم — ' + dateLabel(d) : d === addDays(T, 1) ? 'بكرة — ' + dateLabel(d) : dateLabel(d);
-  return `${head('مواعيدي 📍', gt('مواعيد وأشياء ما [تبي|تبين] تنسينها — ويوصلك تذكير قبلها'))}
-  <button class="btn main block" data-act="addAppt" style="margin-bottom:14px">＋ موعد أو تذكير جديد</button>
-  <div class="card">${up.length ? Object.keys(grp).map(d => `<div class="dgrp">${dl(d)} · ${hijri(d)}</div>${grp[d].map(apRow).join('')}`).join('')
-    : `<div class="empty"><span class="e">📍</span>ما عندك مواعيد قادمة</div>`}</div>
-  ${past.length ? `<details class="fold"><summary>🗂️ مواعيد سابقة <span class="pill past">${past.length}</span></summary><div class="in">${past.slice(0, 30).map(a => `<div class="dgrp">${dateLabel(a.date)}</div>` + apRow(a)).join('')}</div></details>` : ''}`;
+function apSection(list, title, addDate, emptyMsg, showDate) {
+  list = list.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  return `<div class="card"><div class="card-h"><h3>📍 ${title}</h3><button class="btn sm" style="margin-inline-start:auto" data-act="addAppt" data-date="${addDate}">＋ موعد</button></div>
+    ${list.length ? list.map(a => (showDate ? `<div class="dgrp">${a.date === NOW() ? 'اليوم' : a.date === addDays(NOW(), 1) ? 'بكرة' : dateLabel(a.date)}</div>` : '') + apRow(a)).join('')
+      : `<div class="small muted" style="padding:4px 2px">${emptyMsg}</div>`}</div>`;
 }
 
 /* ========================= الشهر ========================= */
@@ -742,6 +794,7 @@ function vMonth() {
   <div class="card"><div class="card-h"><h3>🎯 أهداف ${mName(ym)}</h3></div>
     ${listOr(mg.map(g => row('month', g)), '🎯', gt('ما فيه أهداف لهذا الشهر'))}
     <button class="add-line" data-act="addMonth" data-ym="${ym}">＋ هدف جديد لشهر ${mName(ym)}</button></div>
+  ${apSection(yAppts().filter(a => a.date.startsWith(ym)), 'مواعيد ' + mName(ym), ym === NOW().slice(0, 7) ? NOW() : ym + '-01', 'ما فيه مواعيد في هذا الشهر', true)}
 `;
 }
 
@@ -762,6 +815,7 @@ function vYear() {
   <div class="card"><div class="card-h"><h3>${c.i} أهدافي في الجانب ${c.n}</h3></div>
     ${listOr(gs.map(g => row('year', g)), c.i, 'ما فيه أهداف في هذا الجانب بعد')}
     <button class="add-line" data-act="addYear" data-cat="${c.k}" style="color:${c.c};border-color:${c.bg}">＋ هدف ${c.n} جديد</button></div>
+  ${(() => { const up = yAppts().filter(a => a.date >= NOW() && a.status !== 'done').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); return apSection(up.slice(0, 5), 'المواعيد القادمة' + (up.length > 5 ? ` (أول 5 من ${up.length})` : ''), FOCUS(), 'ما عندك مواعيد قادمة', true); })()}
   <details class="fold" ${V.openReview ? 'open' : ''} data-fold="review"><summary>🔎 المتابعة الشهرية — ${mName(ym)} <span class="pill ${reviewed === yg.length && yg.length ? 'now' : 'late'}">${reviewed}/${yg.length}</span></summary><div class="in">
     <div class="hstrip" id="rstrip">${MONTHS.map((m, i) => { const k = Y + '-' + pad(i + 1); return `<button class="mchip ${k === ym ? 'on' : ''}" data-act="pickRev" data-ym="${k}">${m}</button>`; }).join('')}</div>
     <p class="small muted" style="margin:0 0 12px">${gt('كل شهر [اسأل|اسألي] نفسك: هل [أنا قاعد أسعى|أنا قاعدة أسعى] لأهداف سنتي؟')}</p>
@@ -912,7 +966,7 @@ function form({ title, sub, fields, onSave, submit = 'حفظ', del, extra = '' }
   const tg = f.querySelector('[data-toggle]');
   if (tg) { const upd = () => f.querySelectorAll('.fw').forEach(w => w.style.display = w.dataset.when.split(',').includes(tg.value) ? '' : 'none'); tg.onchange = upd; upd(); }
 }
-function askNotify() { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(r => { if (r === 'granted') { S.settings.notify = true; save(); } }); }
+function askNotify() { if (PUSH && !S.settings.push && !S.settings.askedPush) { S.settings.askedPush = true; setTimeout(() => openNotify(), 400); } }
 const weekDayOpts = (ws, sel) => `<option value="">أول يوم في الأسبوع</option>` + [...Array(7)].map((_, i) => addDays(ws, i)).filter(inY).map(d => `<option value="${d}" ${d === sel ? 'selected' : ''}>${dateLabel(d)}</option>`).join('');
 const monthGoalOpts = (ym, sel) => `<option value="">— بدون —</option>` + yMonth().filter(g => g.ym === ym).map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>🎯 ${esc(g.title)}</option>`).join('');
 const yearGoalOpts = sel => `<option value="">— بدون —</option>` + yYear().map(g => `<option value="${g.id}" ${g.id === sel ? 'selected' : ''}>${catOf(g.cat).i} ${esc(g.title)}</option>`).join('');
@@ -1051,7 +1105,7 @@ function showReminders(list) {
 function checkReminders() {
   if (!S || !S.profile.setup) return;
   const due = dueReminders(); if (!due.length) { save(); return; }
-  due.forEach(x => { x.it.notifiedAt = x.at; pushNote((x.type === 'appt' ? '📍 ' : '⏰ ') + x.it.title, (x.type === 'appt' ? 'موعدك ' : 'حان الوقت · ') + fmtT(x.it.time)); });
+  due.forEach(x => { x.it.notifiedAt = x.at; if (!S.settings.push) pushNote((x.type === 'appt' ? '📍 ' : '⏰ ') + x.it.title, (x.type === 'appt' ? 'موعدك ' : 'حان الوقت · ') + fmtT(x.it.time)); });
   save();
   if (!$('#ov').classList.contains('hidden')) { pendingRem = pendingRem.concat(due); toast('⏰ تذكير: ' + due[0].it.title); return; }
   showReminders(due);
@@ -1091,22 +1145,10 @@ function apptForm(it, date) {
       { name: 'before', label: 'متى يوصلك التذكير؟', type: 'select', options: BEFORE.map(([m, n]) => `<option value="${m}" ${+it.before === m ? 'selected' : ''}>${n}</option>`).join('') },
       { name: 'note', label: 'ملاحظة (اختياري)', type: 'textarea', value: it.note, ph: 'المكان، أشياء تجهزها…' },
     ],
-    extra: `<label class="chkline"><input type="checkbox" name="cal">📲 أضفه كمان لتقويم جوالك (يذكرك حتى لو التطبيق مقفل)</label>`,
     onSave: f => { const a = isNew ? { id: uid(), status: 'pending' } : it; a.title = f.title.trim(); a.date = clampY(f.date); a.time = f.time; a.remind = !!f.remind; a.before = +f.before || 0; a.note = (f.note || '').trim(); delete a.notifiedAt;
-      if (isNew) S.appts.push(a); if (a.remind) askNotify(); if (f.cal) setTimeout(() => addToCalendar(a.title, a.date, a.time, a.remind ? a.before : null, a.note), 100); },
+      if (isNew) S.appts.push(a); if (a.remind) askNotify(); },
     del: isNew ? null : () => { S.appts.splice(S.appts.indexOf(it), 1); } });
 }
-function addToCalendar(title, date, time, before, note) {
-  const [h, m] = (time || '09:00').split(':').map(Number), st = date.replace(/-/g, '') + 'T' + pad(h) + pad(m) + '00';
-  const e = parse(date); e.setHours(h, m + 30); const en = ymd(e).replace(/-/g, '') + 'T' + pad(e.getHours()) + pad(e.getMinutes()) + '00';
-  const q = x => String(x || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ajenda//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + uid() + '@ajenda', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
-    'DTSTART:' + st, 'DTEND:' + en, 'SUMMARY:' + q(title), 'DESCRIPTION:' + q(note),
-    ...(before == null ? [] : ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + q(title), 'TRIGGER:-PT' + (+before || 0) + 'M', 'END:VALARM']), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); a.download = 'mawid.ics';
-  document.body.appendChild(a); a.click(); a.remove(); toast('📲 افتح الملف واضغط «إضافة للتقويم»');
-}
-
 function setStatus(type, id, st) {
   const it = find(type, id); if (!it) return;
   if (st === 'failed') {
@@ -1130,7 +1172,6 @@ function moreMenu(type, id) {
     if (phase() === 'in' && (it.kind === 'week' || it.date !== NOW()) && it.status === 'pending') o.push(['today', '↩ نقل لليوم']);
     if (it.kind === 'day' && it.status === 'pending' && it.date < Y1) o.push(['tomorrow', '⏭ تأجيل لليوم اللي بعده']);
   }
-  if (type === 'appt' || (type === 'task' && it.time && it.kind === 'day')) o.push(['cal', '📲 أضف لتقويم جوالك (تذكير حتى لو التطبيق مقفل)']);
   o.push(['edit', '✎ تعديل']);
   openSheet(`<h3>${esc(it.title)}</h3><div class="menu">${o.map(([k, n]) => `<button data-act="menu" data-k="${k}" data-type="${type}" data-id="${id}">${n}</button>`).join('')}
     <button class="red" data-act="menu" data-k="del" data-type="${type}" data-id="${id}">🗑 حذف</button></div>
@@ -1142,7 +1183,6 @@ function menuAction(k, type, id) {
   if (k === 'star') it.star = !it.star;
   if (k === 'today') { it.kind = 'day'; it.date = NOW(); delete it.week; toast('انتقلت لمهام اليوم'); }
   if (k === 'tomorrow') { it.date = addDays(it.date < NOW() && phase() === 'in' ? NOW() : it.date, 1); toast('تأجلت لـ ' + dateLabel(it.date)); }
-  if (k === 'cal') return addToCalendar(it.title, it.date, it.time, type === 'appt' ? (it.remind ? it.before : null) : (it.remind ? 0 : null), it.note || it.details);
   if (k === 'edit') return ({ task: () => taskForm(it), month: () => monthForm(it), year: () => yearForm(it), appt: () => apptForm(it) })[type]();
   if (k === 'del') { if (!confirm('متأكد من الحذف؟')) return; S[COL[type]].splice(S[COL[type]].indexOf(it), 1);
     if (type === 'month') S.tasks.forEach(t => { if (t.monthGoalId === id) t.monthGoalId = ''; });
@@ -1153,6 +1193,20 @@ function openAlerts() {
   const A = alerts(); openAlerts.list = A;
   openSheet(`<h3>🔔 التنبيهات</h3><div style="margin-top:12px">${A.length ? A.map((a, i) => `<button class="alert ${a.lv}" data-act="alertGo" data-i="${i}"><span class="ic">${a.ic}</span><span>${esc(a.text)}</span></button>`).join('')
     : `<div class="empty"><span class="e">🎉</span>ما فيه تنبيهات — ${gt('[أنت ماشي|أنتِ ماشية]')} صح!</div>`}</div><button class="btn block" style="margin-top:6px" data-act="guide">📋 متى تطلع كل التنبيهات والعبارات؟</button><div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
+}
+function openIconHelp() {
+  const th = S.settings.theme || 'blue', link = location.origin + location.pathname + '?theme=' + th;
+  openSheet(`<h3>🎨 أيقونة التطبيق بلون ${THEMES[th].n}</h3>
+    <div class="small muted">الآيفون ما يسمح بتغيير أيقونة تطبيق مضاف من قبل، فنضيفها من جديد بالخطوات هذي:</div>
+    <div style="margin-top:12px">
+      <div class="bl"><b>1</b><span class="t">صدّري نسخة احتياطية من بياناتك (لأن حذف الأيقونة يمسح بياناتها)</span><button class="btn sm" data-act="export">⬇ تصدير</button></div>
+      <div class="bl"><b>2</b><span class="t">انسخي الرابط وافتحيه في <b>Safari</b></span><button class="btn sm" data-act="copyLink" data-link="${esc(link)}">نسخ الرابط</button></div>
+      <div class="bl"><b>3</b><span class="t">احذفي الأيقونة القديمة من الشاشة الرئيسية</span></div>
+      <div class="bl"><b>4</b><span class="t">من Safari: زر المشاركة ⬆ ← «إضافة إلى الشاشة الرئيسية»</span></div>
+      <div class="bl"><b>5</b><span class="t">افتحي الأجندة الجديدة ← الإعدادات ← «استيراد» واختاري النسخة الاحتياطية</span></div>
+    </div>
+    <div class="small muted" style="margin-top:8px;direction:ltr;text-align:left;word-break:break-all">${esc(link)}</div>
+    <div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
 }
 function openGuide() {
   const lv = [
@@ -1177,7 +1231,7 @@ function openGuide() {
   openSheet(`<h3>📋 دليل العبارات والتنبيهات</h3><div class="small muted">العبارة اللي فوق تتغير كل يوم حسب أداء آخر 7 أيام، وتنصاغ مذكر أو مؤنث حسب الإعدادات</div>
     ${lv.map(([k, w]) => `<div class="card" style="margin:12px 0 0;box-shadow:none;background:var(--soft)"><div class="card-h" style="margin-bottom:4px"><h3 style="font-size:16px">${LEVELS[k].i} ${LEVELS[k].n}</h3></div>
       <div class="small muted" style="margin-bottom:8px">تطلع ${w}</div>${QUOTES[k].map(q => `<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${esc(gt(q))}</div>`).join('')}</div>`).join('')}
-    <h3 style="font-size:18px;margin-top:20px">🔔 التنبيهات</h3><div class="small muted" style="margin-bottom:8px">تظهر على الجرس 🔔 فوق، ولو فعّلتي إشعارات المتصفح يجيك ملخصها مرة في اليوم</div>
+    <h3 style="font-size:18px;margin-top:20px">🔔 التنبيهات</h3><div class="small muted" style="margin-bottom:8px">تظهر على الجرس 🔔 فوق. وتذكيرات المهام والمواعيد توصل كإشعار على الجوال لو فعّلتي الإشعارات</div>
     ${al.map(([lv, ic, t, w]) => `<div class="alert ${lv}" style="cursor:default"><span class="ic">${ic}</span><span><b>${t}</b><br><span class="small">${w}</span></span></div>`).join('')}
     <div class="sacts"><button class="btn ghost" data-act="close">إغلاق</button></div>`);
 }
@@ -1190,23 +1244,24 @@ function openSettings(welcome) {
       { name: 'weekStart', label: 'بداية الأسبوع', type: 'select', options: [0, 6, 1].map(d => `<option value="${d}" ${+p.weekStart === d ? 'selected' : ''}>${DAYS[d]}</option>`).join('') },
       { name: 'theme', label: 'لون الأجندة', type: 'theme', value: S.settings.theme || 'blue' },
       ...(welcome ? [] : [{ name: 'brief', label: '☀️ ملخص المهام أول ما أفتح التطبيق (مرة باليوم)', type: 'check', value: S.settings.brief !== false },
-        { name: 'notify', label: '🔔 إشعارات المتصفح للتذكيرات', type: 'check', value: S.settings.notify }]),
+]),
       ...(!welcome && CONFIG.ALLOW_PREVIEW ? [{ name: 'preview', label: '🧪 وضع المعاينة (للتجربة): عيش الأجندة كأن اليوم…', type: 'date', value: S.settings.preview, attrs: `min="${Y0}" max="${Y1}"` }] : []),
     ],
     extra: welcome ? '<p class="small muted" style="margin-top:14px">بياناتك محفوظة على جهازك.</p>' : `<label class="fl">النسخ الاحتياطي</label>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="export">⬇ تصدير بياناتي</button>
       <label class="btn sm" style="cursor:pointer">⬆ استيراد<input type="file" accept=".json,application/json" id="imp" hidden></label>
       <button type="button" class="btn sm danger" data-act="reset">مسح كل البيانات</button></div>
+      <label class="fl">الإشعارات وأيقونة التطبيق</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${PUSH ? '<button type="button" class="btn sm" data-act="notifyPanel">🔔 إعداد الإشعارات</button>' : ''}<button type="button" class="btn sm" data-act="iconHelp">🎨 تغيير لون أيقونة التطبيق</button></div>
       <button type="button" class="btn block" style="margin-top:14px" data-act="guide">📋 دليل العبارات التحفيزية والتنبيهات</button>`,
     onSave: f => {
       const ws = +f.weekStart, ch = ws !== +p.weekStart;
       Object.assign(p, { name: f.name.trim(), gender: f.gender, weekStart: ws, setup: true });
-      S.settings.theme = f.theme || 'blue'; applyTheme(S.settings.theme);
+      if (f.theme && f.theme !== S.settings.theme && p.setup && !welcome) setTimeout(() => openIconHelp(), 300);
+      S.settings.theme = f.theme || 'blue'; S.settings.themeSet = true; applyTheme(S.settings.theme);
       if (!welcome) S.settings.brief = !!f.brief;
       if (ch) S.tasks.forEach(t => { if (t.kind === 'week') t.week = weekStartOf(t.week); });
       if (!welcome) {
-        if (f.notify && 'Notification' in window && Notification.permission !== 'granted') Notification.requestPermission().then(r => { S.settings.notify = r === 'granted'; save(); });
-        S.settings.notify = !!f.notify;
         if (CONFIG.ALLOW_PREVIEW) S.settings.preview = f.preview && inY(f.preview) ? f.preview : '';
       }
       initView();
@@ -1220,7 +1275,7 @@ function openSettings(welcome) {
 
 /* ========================= الأحداث ========================= */
 const ACTS = {
-  go: d => { const v = d.v === 'today' || d.v === 'week' ? 'days' : d.v, tab = ['days', 'appts', 'month', 'year'].includes(v); const was = V.view;
+  go: d => { const v = d.v === 'today' || d.v === 'week' ? 'days' : d.v, tab = ['days', 'month', 'year'].includes(v); const was = V.view;
     if (d.v === 'today') { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); }
     if (tab) { V.view = 'plan'; V.tab = v; } else V.view = v; render();
     const pt = document.querySelector('.ptabs'); if (tab && was === 'plan' && pt && scrollY > pt.offsetTop) scrollTo(0, pt.offsetTop - 78); else if (!tab || was !== 'plan') scrollTo(0, 0); },
@@ -1247,6 +1302,11 @@ const ACTS = {
   dashM: d => { V.dashM = d.m; render(); },
   dismiss: d => { S.settings.dismissed[d.k] = 1; save(); render(); },
   ideaToTask: d => ideaForm(find('note', d.id)),
+  enablePush: () => enablePush(),
+  testPush: () => testPush(),
+  notifyPanel: () => openNotify(),
+  iconHelp: () => openIconHelp(),
+  copyLink: d => { const t = d.link; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('✓ انسخ الرابط'), () => prompt('انسخي الرابط:', t)); },
   addAppt: d => apptForm(null, d.date),
   pickRev: d => { V.revYM = d.ym; V.openReview = true; render(); },
   backToday: () => { V.ws = weekStartOf(FOCUS()); V.day = FOCUS(); render(); },
@@ -1280,7 +1340,11 @@ document.addEventListener('scroll', () => tip.classList.add('hidden'), true);
 
 /* ========================= التشغيل ========================= */
 Auth.start(() => {
-  load(); applyTheme(S.settings.theme); initView();
+  load();
+  const qt = new URLSearchParams(location.search).get('theme');
+  if (qt && THEMES[qt] && (!S.profile.setup || !S.settings.themeSet)) S.settings.theme = qt;
+  applyTheme(S.settings.theme); initView();
+  if (S.settings.push && pushSupported() && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   $('#app').classList.remove('hidden');
   if (CONFIG.TRIAL_MODE) $('#trialTag').classList.remove('hidden');
   render();
